@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Финансовый помощник группы «Вектор». Пять вопросов о показателях за II и III кварталы 2026 года.">
+  <title>Группа «Вектор» — Финансовый помощник</title>
+  <link rel="icon" type="image/svg+xml" href="vector.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cases.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app" aria-label="Финансовый помощник группы «Вектор»">
+    <header class="header">
+      <div class="topline">
+        <a class="brand" href="#" id="home" aria-label="Группа Вектор, сводка">
+          <img class="brand-mark" src="icons/brand.png" alt="" width="44" height="44">
+          <span><strong>Группа «Вектор»</strong><small>Финансовый помощник</small></span>
+        </a>
+        <div class="header-actions">
+          <div class="entity-actions" role="group" aria-label="Действия с группой">
+            <button type="button" class="icon-button mock-control" aria-label="Следствие" aria-disabled="true" data-tooltip="Следствие"><span class="icon" data-icon="network"></span></button>
+            <button type="button" class="icon-button mock-control" aria-label="Пересечения" aria-disabled="true" data-tooltip="Пересечения"><span class="icon" data-icon="union"></span></button>
+            <button type="button" class="icon-button mock-control" aria-label="Документы" aria-disabled="true" data-tooltip="Документы"><span class="icon" data-icon="folder"></span></button>
+            <details class="drop more">
+              <summary aria-label="Ещё действия"><span class="icon" data-icon="more"></span></summary>
+              <div class="drop-panel">
+                <a class="link-button" href="docs/Vector_Group_Q3_2026.pdf" target="_blank" rel="noopener">Открыть отчёт</a>
+                <button class="link-button" type="button" id="reset">Новый диалог</button>
+              </div>
+            </details>
+          </div>
+          <details class="drop period">
+            <summary><span>III квартал 2026</span><span class="icon" data-icon="down"></span></summary>
+            <div class="drop-panel">
+              <strong>Отчётный период</strong>
+              <p>Пять сопоставимых компаний, млн ₽</p>
+              <dl><div><dt>Выручка II кв.</dt><dd>2 135</dd></div><div><dt>Выручка III кв.</dt><dd>2 423</dd></div></dl>
+              <button type="button" class="link-button" data-ask="revenue">Сравнить кварталы</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="search-and-topics">
+        <label class="search-field">
+          <span class="icon" data-icon="search"></span>
+          <input type="search" placeholder="Search" aria-label="Поиск по диалогу" disabled>
+        </label>
+        <nav class="topics" aria-label="Темы диалога">
+          <div class="topic-track" id="topic-track">
+            <button type="button" id="overview-link" class="topic current" aria-current="true">Общее<span class="icon" data-icon="close"></span></button>
+            <button type="button" class="topic" data-ask="tax">Налоги<span class="icon" data-icon="close"></span></button>
+            <button type="button" class="topic" data-ask="revenue">Выручка<span class="icon" data-icon="close"></span></button>
+            <button type="button" class="topic" data-ask="penalty">Пени<span class="icon" data-icon="close"></span></button>
+            <button type="button" class="topic" data-ask="counter">Контрагенты<span class="icon" data-icon="close"></span></button>
+          </div>
+          <details class="drop topic-overflow" id="topic-overflow" hidden>
+            <summary aria-label="Ещё темы"><span class="icon" data-icon="more"></span></summary>
+            <div class="drop-panel overflow-items" id="overflow-items"></div>
+          </details>
+        </nav>
+      </div>
+    </header>
+
+    <div class="dialog-workspace" id="dialog-workspace">
+      <section class="conversation" id="conversation" aria-label="Окно чата" tabindex="0">
+        <section id="overview" class="overview" aria-labelledby="overview-title">
+          <h1 id="overview-title">Сводка по группе «Вектор»</h1>
+          <p class="subtitle">II и III кварталы 2026 · пять сопоставимых компаний</p>
+          <div class="metrics">
+            <div class="metric metric--blue"><span>Выручка</span><strong>2 423 <small>млн ₽</small></strong><span>+13,5% ко II кварталу</span></div>
+            <div class="metric metric--rose"><span>Дебиторская задолженность</span><strong>741 <small>млн ₽</small></strong><span>+334 млн ₽ ко II кварталу</span></div>
+            <div class="metric metric--amber"><span>Налоги вне срока</span><strong>49 <small>млн ₽</small></strong><span>По данным за III квартал</span></div>
+          </div>
+          <p class="coverage"><span class="icon" data-icon="info"></span><span>По «Вектор-Агро» отсутствуют данные за сентябрь. Компания исключена из сопоставимой сводки.</span></p>
+        </section>
+        <div id="history" class="history" role="log" aria-label="Переписка" aria-live="polite" hidden></div>
+      </section>
+      <div class="suggestions" id="suggestions" aria-labelledby="suggestions-title" hidden>
+        <div class="suggestions-header"><h2 id="suggestions-title">Выберите вопрос</h2><button type="button" id="dismiss" class="icon-button" aria-label="Скрыть вопросы" hidden><span class="icon" data-icon="close"></span></button></div>
+        <div class="question-list" id="question-list"></div>
+        <div class="no-results" id="no-results" hidden>По этому запросу нет готового ответа. <button class="link-button" type="button" id="show-all">Показать все вопросы</button></div>
+      </div>
+    </div>
+
+    <section id="ask-area" class="ask-area" aria-label="Ввод вопроса">
+      <div class="composer-group">
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="input-shell" id="input-shell">
+            <button type="button" class="icon-button prompt-toggle" id="prompt-toggle" aria-label="Показать вопросы" aria-controls="suggestions" aria-expanded="true"><span class="icon" data-icon="plus"></span></button>
+            <input id="question-input" type="text" placeholder="Спросите о показателях группы…" aria-label="Найти готовый вопрос о группе Вектор" aria-controls="suggestions">
+            <span class="context"><span class="icon" data-icon="at"></span> Вектор-торг</span>
+          </div>
+          <button class="send" type="submit">Отправить</button>
+        </form>
+        <p class="filter-summary"><strong>Фильтр:</strong> в пределах юридического контура, искать совпадения по всем коннекторам</p>
+      </div>
+      <div class="composer-tools" aria-label="Настройки запроса">
+        <div class="context-tools" role="group" aria-label="Контекст запроса">
+          <button type="button" class="icon-button tool-circle mock-control" aria-label="Фильтры" aria-disabled="true" data-tooltip="Фильтры"><span class="icon" data-icon="filters"></span></button>
+          <button type="button" class="icon-button tool-circle mock-control" aria-label="Даты" aria-disabled="true" data-tooltip="Даты"><span class="icon" data-icon="calendar"></span></button>
+          <button type="button" class="icon-button tool-circle mock-control" aria-label="Коннекторы" aria-disabled="true" data-tooltip="Коннекторы"><span class="icon" data-icon="fork"></span></button>
+          <button type="button" class="icon-button tool-circle mock-control" aria-label="Документы" aria-disabled="true" data-tooltip="Документы"><span class="icon" data-icon="folder"></span></button>
+          <button type="button" class="icon-button tool-circle tool-circle--context mock-control" aria-label="Контекст" aria-disabled="true" data-tooltip="Контекст"><span class="icon" data-icon="at"></span></button>
+        </div>
+        <div class="mode-tools" role="group" aria-label="Режим запроса">
+          <button type="button" class="tool-pills compare mock-control" aria-disabled="true" data-tooltip="Сравнить"><span class="icon" data-icon="compare"></span><span>Сравнить</span><span class="icon" data-icon="down"></span></button>
+          <button type="button" class="icon-button tool-circle tool-circle--depth mock-control" aria-label="Глубина проработки" aria-disabled="true" data-tooltip="Глубина проработки"><span class="icon" data-icon="depth"></span></button>
+        </div>
+        <button type="button" class="tool-pills access mock-control" aria-label="Доступ РКЗ-17, команда" aria-disabled="true" data-tooltip="Уровень доступа"><span>РКЗ-17<small>Команда</small></span><span class="icon" data-icon="lock"></span></button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

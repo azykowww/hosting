@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вектор · Карта расследования</title>
+<link rel="icon" href="vector.svg">
+<link rel="stylesheet" href="board.css">
+<script defer src="cases.js"></script>
+<script defer src="board.js"></script>
+</head>
+<body>
+<main id="map" aria-label="Карта расследования">
+  <div id="world">
+    <svg id="threads" aria-hidden="true"></svg>
+    <section id="main" class="node">
+      <div id="live">
+        <iframe src="chat.html?board" title="Финансовый помощник"></iframe>
+        <button id="grip" title="Перетащите за заголовок · Двойной клик свернёт окно" aria-label="Заголовок приложения"></button>
+        <button id="fold" title="Свернуть" aria-label="Свернуть">−</button>
+      </div>
+      <button id="mini" class="paper yellow" hidden><span class="meta">ВКТ-026 · Финансовый помощник</span><strong>Группа «Вектор»</strong>Почему выручка выросла, а сроки уплаты налогов сорвались?<div class="visual row pair"><b>334 млн ₽ разрыва</b><b>49 млн ₽ вне срока</b></div></button>
+    </section>
+  </div>
+</main>
+<header><img src="icons/brand.png" alt=""><div><strong>Группа «Вектор»</strong><small>ВКТ-026　/　III квартал 2026</small></div></header>
+<nav aria-label="Управление картой">
+<button id="less" aria-label="Отдалить" title="Отдалить">−</button>
+<button id="scale" title="Масштаб 100%">100%</button>
+<button id="more" aria-label="Приблизить" title="Приблизить">+</button>
+<button id="fit" title="Показать всю доску" aria-label="Показать всю доску"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<button id="focus" title="К приложению" aria-label="К приложению"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+<button id="help" title="Управление" aria-label="Управление">?</button>
+</nav>
+<dialog id="viewer"><div id="modalBar"><span></span><button aria-label="Закрыть">×</button></div></dialog>
+<dialog id="tips"><button aria-label="Закрыть">×</button><h2>Как работать с картой</h2>
+<p>Тяните фон, карточку или заголовок приложения. Колесо и щипок меняют масштаб.</p>
+<p>Двойное нажатие на карточку открывает диалог, на заголовок — сворачивает его. Закрыть окно можно клавишей Esc.</p>
+<p>Сплошные линии связывают факты, пунктиром отмечены версии и запросы.</p>
+<button id="reset">Вернуть исходную раскладку</button></dialog>
+</body></html>
