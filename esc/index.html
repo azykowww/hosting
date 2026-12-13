@@ -140,7 +140,7 @@ function orbit(n,offset=0){
 }
 const bodies=[
  {x:326,y:62,R:20.3,fill:peach,rate:.47,ring:orbit(5,pi/5),latitude:0,depth:5.5,radius:21,size:5,
-  meridian:orbit(4,pi*.24)},
+  poles:[[-15,22,10],[20.3,21,5]]},
  {x:326,y:186,R:30.5,fill:gray,rate:-.31,ring:orbit(7,pi/7),latitude:-16,depth:13,radius:27,size:5},
  {x:130,y:130,R:101.5,fill:gray,rate:.119,ring:orbit(8,pi/8),latitude:16,depth:57,radius:102,size:20,inner:orbit(4,pi/4)}
 ];
@@ -163,11 +163,8 @@ function project(b,i,t){
  if(i===2){
   for(const phi of b.inner){const u=phi+roll;add(72*sin(u),-54+40*cos(u),48+65*cos(u),20)}
  }else if(i===0){
-  // Meridian seen edge-on. The larger pole is the leading one.
-  b.meridian.forEach((phase,j)=>{
-   const u=phase+.076*sin(.81*t);
-   add(0,-20*cos(u),20*sin(u),j===0?10:5)
-  })
+  // The aft sphere and all three arm roots share one local coordinate.
+  for(const [y,z,r] of b.poles)add(0,y,z,r)
  }else if(i===1){
   // Fixed nose and rear socket are structural parts, not satellites.
   add(0,-27,31,10);add(0,23,-31,20)
@@ -203,7 +200,11 @@ function body(i){
 let vx=0,vy=0,spin=0,turnIntent=0;
 patrol.angle=0;
 let waypoint=null,heading=0,speed=0,target=null,time=0,origin=[386,264];
-const tau=pi*2,segments=18;
+const tau=pi*2,segments=42;
+// Twelve short links cover the first 2/9 of the arm (formerly four).
+// Evaluate all muscle, taper and drag profiles by arc length.
+const arc=Array.from({length:segments+1},(_,j)=>j<=12?j/54:2/9+(j-12)*7/270);
+const spacing=arc.map((u,j)=>j?u-arc[j-1]:0);
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function limb(len,fan,phase){
  return {len,fan,phase,nodes:[],curl:0,urge:0}
@@ -238,7 +239,7 @@ function repelWall(n){
 }
 function animateArms(p,dt,t){
  const hero=p===player,h=hero?heading:patrol.angle;
- const root=(hero?20.3:43)*stretch(hero?0:1);
+ const root=(hero?bodies[0].poles[1][0]:43)*stretch(hero?0:1);
  const forwardX=-sin(h),forwardY=cos(h);
  const x=p.x+root*forwardX,y=p.y+root*forwardY;
  const dh=h-(p.lastAngle??h),dx=p.x-(p.lastX??p.x),dy=p.y-(p.lastY??p.y);
@@ -247,15 +248,15 @@ function animateArms(p,dt,t){
  const steer=hero?clamp(.65*turnIntent+.35*spin/5,-1,1):clamp(dh/max(dt,.001)*1.7,-1,1);
  p.bank=mix(p.bank||0,steer,1-Math.exp(-dt*11));
  for(const arm of p.arms){
-  const {len,fan,phase,nodes:q}=arm,step=len/segments;
+  const {len,fan,phase,nodes:q}=arm,step=len*spacing[1];
   const inner=max(0,-fan*p.bank),outer=max(0,fan*p.bank);
   arm.urge=mix(arm.urge,p.bank,1-Math.exp(-dt*(6.5+1.6*cos(phase))));
   arm.curl=mix(arm.curl,inner-.55*outer,1-Math.exp(-dt*(inner>.1?10:3.7)));
   if(!q.length){
    for(let j=0;j<=segments;j++){
-    const u=j/segments,a=h+fan*(1-Math.exp(-7*u))+.42*sin(phase-7*u);
-    q.push({x:j?q[j-1].x-step*sin(a):x,y:j?q[j-1].y+step*cos(a):y,
-      vx:0,vy:0,w:j?1+2*u*u:0,bend:0,rest:step});
+    const u=arc[j],ds=len*spacing[j],a=h+fan*(1-Math.exp(-7*u))+.42*sin(phase-7*u);
+    q.push({x:j?q[j-1].x-ds*sin(a):x,y:j?q[j-1].y+ds*cos(a):y,
+      vx:0,vy:0,w:j?1+2*u*u:0,bend:0,rest:ds});
    }
   }
   q[0].x=x;q[0].y=y;
@@ -265,7 +266,7 @@ function animateArms(p,dt,t){
     -.38*arm.urge+.23*sin(2.35*t+phase)+.12*sin(1.13*t+2*phase);
   const drive=(hero?3.7:2.55)*t+phase+.62*sin(.87*t+phase);
   for(let j=1;j<=segments;j++){
-   const n=q[j],u=j/segments,prev=q[j-1],next=q[min(segments,j+1)];
+   const n=q[j],u=arc[j],prev=q[j-1],next=q[min(segments,j+1)];
    // Water entrained by the turning mantle carries the proximal links.
    // Transport their local velocity too, so no fictitious spring kick results.
    const carry=(1-u)**2.4,rotation=dh*carry;
@@ -286,8 +287,8 @@ function animateArms(p,dt,t){
    const flick=(arm.urge-p.bank)*sin(5.2*u-.4)*.37;
    const active=(.18+.26*u)*cos(wave)+.12*sin(phase+2.9*t-u*13)
      +.78*u**4*sin(wave-3*u+phase)+.38*u**5*sin(1.73*t+phase);
-   n.bend=step*(active*(1-grip*(.32-.22*u))+fold+flick);
-   n.rest=step;
+   const hinge=(1-smooth(u/.32))*(.21*sin(drive-12*u)-.28*arm.urge+.34*fan*(1-close));
+   n.bend=18/len*(active*(1-grip*(.32-.22*u))+fold+flick+hinge);
    // Drag is stronger across the strand than along its tangent.
    const wx=11*sin(n.y*.018+t*.84)+5*cos(n.x*.03-t);
    const wy=8*cos(n.x*.015+t*.67)+4*sin(n.y*.031+t);
@@ -299,32 +300,46 @@ function animateArms(p,dt,t){
    const sweep=(hero?980:1250)*power*fan*impulse(beat-.16*u);
    const fanForce=(hero?340:410)*fan*(1-grip);
    const push=flex+release-sweep+fanForce-550*arm.urge*sin(pi*u)+420*fan*outer;
-   const paddle=120+outer*410-inner*240;
+   const paddle=210+outer*295-inner*115+170*(1-u);
    n.x+=dt*(wx+tx*along-ty*cross)+dt*dt*(push*forwardY*-1+forwardX*paddle);
    n.y+=dt*(wy+ty*along+tx*cross)+dt*dt*(push*forwardX+forwardY*paddle);
   }
-  // Alternate distance projections with compliant three-point bending.
-  for(let pass=0;pass<13;pass++){
+  // Local bends remove kinks. Wider stencils distribute the muscle load
+  // over the same physical span even where the joint density changes.
+  for(let pass=0;pass<12;pass++){
    const rootNode=q[1];
-   rootNode.x+=.38*(x-step*sin(stem)-rootNode.x);
-   rootNode.y+=.38*(y+step*cos(stem)-rootNode.y);
-   for(let j=1;j<segments;j++){
-    const a=q[j-1],b=q[j],c=q[j+1];
-    let tx=c.x-a.x,ty=c.y-a.y;
-    const k=b.bend/(Math.sqrt(tx*tx+ty*ty)||1);
-    const strength=(.74-.35*j/segments)/(a.w+4*b.w+c.w);
-    const ex=(a.x+c.x-2*b.x+ty*k)*strength,ey=(a.y+c.y-2*b.y-tx*k)*strength;
-    a.x-=a.w*ex;a.y-=a.w*ey;b.x+=2*b.w*ex;b.y+=2*b.w*ey;c.x-=c.w*ex;c.y-=c.w*ey;
+   rootNode.x+=.28*(x-step*sin(stem)-rootNode.x);
+   rootNode.y+=.28*(y+step*cos(stem)-rootNode.y);
+   for(let tier=0;tier<2;tier++){
+    const stride=tier===0?1:pass%2===0?3:2;
+    for(let j=stride;j<=segments-stride;j++){
+     const a=q[j-stride],b=q[j],c=q[j+stride];
+     const l=arc[j]-arc[j-stride],r=arc[j+stride]-arc[j];
+     const wa=2*r/(l+r),wc=2-wa;
+     const tx=c.x-a.x,ty=c.y-a.y;
+     const k=b.bend*len*len*l*r/(Math.sqrt(tx*tx+ty*ty)||1);
+     const strength=(tier===0?.81:.47)*(1-.32*arc[j])/(wa*wa*a.w+4*b.w+wc*wc*c.w);
+     const ex=(wa*a.x+wc*c.x-2*b.x+ty*k)*strength,ey=(wa*a.y+wc*c.y-2*b.y-tx*k)*strength;
+     a.x-=wa*a.w*ex;a.y-=wa*a.w*ey;b.x+=2*b.w*ex;b.y+=2*b.w*ey;c.x-=wc*c.w*ex;c.y-=wc*c.w*ey;
+    }
    }
    for(let j=segments;j>=1;j--){
     const a=q[j-1],b=q[j],dx=b.x-a.x,dy=b.y-a.y;
     const err=(1-b.rest/(Math.sqrt(dx*dx+dy*dy)||1))/(a.w+b.w);
     a.x+=a.w*dx*err;a.y+=a.w*dy*err;b.x-=b.w*dx*err;b.y-=b.w*dy*err;
    }
-   if(pass%3===0)for(let j=1;j<=segments;j++){
+   if(pass%4===3)for(let j=1;j<=segments;j++){
     const n=q[j],dx=n.x-p.x,dy=n.y-p.y;
     const d=Math.sqrt(dx*dx+dy*dy)||1,r=hero?root:31;
     if(d<r){n.x=p.x+r*dx/d;n.y=p.y+r*dy/d}
+    // Keep the first flexible links behind the socket. The cone
+    // opens gradually so the tip can curl back without wrapping the body.
+    const u=arc[j],axial=(n.x-x)*forwardX+(n.y-y)*forwardY;
+    const floor=len*u*(.66-.82*smooth(u/.72));
+    if(axial<floor){
+     const reaction=(floor-axial)*.56;
+     n.x+=forwardX*reaction;n.y+=forwardY*reaction;
+    }
     repelWall(n)
    }
   }
@@ -337,7 +352,9 @@ function animateArms(p,dt,t){
    const n=q[j];
    const ax=(n.x-n.px)/dt-n.vx,ay=(n.y-n.py)/dt-n.vy;
    const gain=min(1,dt*20500/(hypot(ax,ay)||1));
-   n.vx+=gain*ax;n.vy+=gain*ay
+   n.vx+=gain*ax;n.vy+=gain*ay;
+   const viscous=1/Math.sqrt(1+(n.vx*n.vx+n.vy*n.vy)*dt/45000);
+   n.vx*=viscous;n.vy*=viscous
   }
  }
 }
@@ -348,7 +365,7 @@ function tails(p){
   const sides=[[],[]];
   for(let j=0;j<=segments;j++){
    const a=q[max(j-1,0)],b=q[min(j+1,segments)],dx=b.x-a.x,dy=b.y-a.y;
-   const r=(.23+(p===player?.85:1.04)*(1-j/segments)**1.55)/(hypot(dx,dy)||1);
+   const r=(.23+(p===player?.85:1.04)*(1-arc[j])**1.55)/(hypot(dx,dy)||1);
    sides[0].push([q[j].x+dy*r,q[j].y-dx*r]);sides[1].push([q[j].x-dy*r,q[j].y+dx*r])
   }
   c.beginPath();
