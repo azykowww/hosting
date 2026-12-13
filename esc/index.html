@@ -247,8 +247,11 @@ function animateArms(p,dt,t){
  // Turn intent reaches the muscles before the mantle completes the turn.
  const steer=p.rudder;
  p.bank=mix(p.bank||0,steer,1-Math.exp(-dt*11));
- for(const arm of p.arms){
-  const {len,fan,phase,nodes:q}=arm,step=len*spacing[1];
+ // Fixed socket frame. The first six links are a flexure, not a swivel.
+ for(const [index,arm] of p.arms.entries()){
+  const {len,fan,phase,nodes:q}=arm;
+  const lane=1-2*index/(p.arms.length-1||1);
+  const seat=lane*(hero?.32:.41);
   const inner=max(0,-fan*p.bank),outer=max(0,fan*p.bank);
   arm.urge=mix(arm.urge,p.bank,1-Math.exp(-dt*(6.5+1.6*cos(phase))));
   arm.curl=mix(arm.curl,inner-.55*outer,1-Math.exp(-dt*(inner>.1?10:3.7)));
@@ -256,16 +259,23 @@ function animateArms(p,dt,t){
    for(let j=0;j<=segments;j++){
     const u=arc[j],ds=len*spacing[j],a=h+fan*(1-Math.exp(-7*u))+.42*sin(phase-7*u);
     q.push({x:j?q[j-1].x-ds*sin(a):x,y:j?q[j-1].y+ds*cos(a):y,
-      vx:0,vy:0,w:j?1+2*u*u:0,bend:0,rest:ds});
+      vx:0,vy:0,w:j>6?1+2*u*u:0,bend:0,rest:ds});
    }
   }
   q[0].x=x;q[0].y=y;
   const power=p.effort,beat=p.beat+.055*sin(phase)-.13*arm.curl;
   const close=p.throttle*closure(beat);
-  const stem=h+fan*(.83-.72*close+.23*outer-.28*inner+.4*p.brake)
-    -.38*arm.urge+.23*sin(2.35*t+phase)+.12*sin(1.13*t+2*phase);
+  // Angular stops are relative to the body, even through a full U-turn.
+  const goal=lane*(.61-.40*close+.13*p.brake)-.17*arm.urge+.075*sin(t*2.35+phase);
+  arm.bendAngle=mix(arm.bendAngle??seat,goal,1-Math.exp(-dt*12));
+  for(let j=1;j<=6;j++){
+   const f=smooth((j-1)/5),limit=hero?.135:.075;
+   const a=h+seat+f*clamp(arm.bendAngle-seat,-limit,limit);
+   q[j].x=q[j-1].x-q[j].rest*sin(a);
+   q[j].y=q[j-1].y+q[j].rest*cos(a);
+  }
   const drive=(hero?3.7:2.55)*t+phase+.62*sin(.87*t+phase);
-  for(let j=1;j<=segments;j++){
+  for(let j=7;j<=segments;j++){
    const n=q[j],u=arc[j],prev=q[j-1],next=q[min(segments,j+1)];
    // Water entrained by the turning mantle carries the proximal links.
    // Transport their local velocity too, so no fictitious spring kick results.
@@ -308,12 +318,9 @@ function animateArms(p,dt,t){
   // Local bends remove kinks. Wider stencils distribute the muscle load
   // over the same physical span even where the joint density changes.
   for(let pass=0;pass<12;pass++){
-   const rootNode=q[1];
-   rootNode.x+=.28*(x-step*sin(stem)-rootNode.x);
-   rootNode.y+=.28*(y+step*cos(stem)-rootNode.y);
    for(let tier=0;tier<2;tier++){
     const stride=tier===0?1:pass%2===0?3:2;
-    for(let j=stride;j<=segments-stride;j++){
+    for(let j=7-stride;j<=segments-stride;j++){
      const a=q[j-stride],b=q[j],c=q[j+stride];
      const l=arc[j]-arc[j-stride],r=arc[j+stride]-arc[j];
      const wa=2*r/(l+r),wc=2-wa;
@@ -324,32 +331,39 @@ function animateArms(p,dt,t){
      a.x-=wa*a.w*ex;a.y-=wa*a.w*ey;b.x+=2*b.w*ex;b.y+=2*b.w*ey;c.x-=wc*c.w*ex;c.y-=wc*c.w*ey;
     }
    }
-   for(let j=segments;j>=1;j--){
+   for(let j=segments;j>6;j--){
     const a=q[j-1],b=q[j],dx=b.x-a.x,dy=b.y-a.y;
     const err=(1-b.rest/(Math.sqrt(dx*dx+dy*dy)||1))/(a.w+b.w);
     a.x+=a.w*dx*err;a.y+=a.w*dy*err;b.x-=b.w*dx*err;b.y-=b.w*dy*err;
    }
-   if(pass%4===3)for(let j=1;j<=segments;j++){
+   if(pass%4===3)for(let j=7;j<=segments;j++){
     const n=q[j],dx=n.x-p.x,dy=n.y-p.y;
     const d=Math.sqrt(dx*dx+dy*dy)||1,r=hero?root:31;
     if(d<r){n.x=p.x+r*dx/d;n.y=p.y+r*dy/d}
-    // Keep the first flexible links behind the socket. The cone
-    // opens gradually so the tip can curl back without wrapping the body.
-    const u=arc[j],axial=(n.x-x)*forwardX+(n.y-y)*forwardY;
-    const floor=len*u*(.66-.82*smooth(u/.72));
-    if(axial<floor){
-     const reaction=(floor-axial)*.56;
-     n.x+=forwardX*reaction;n.y+=forwardY*reaction;
-    }
-    repelWall(n)
+    repelWall(n);
+    limitEnvelope(n,j)
    }
   }
-  // Bound transient stretching when the body pins a joint against a wall.
-  for(let j=1;j<=segments;j++){
+  // Body-local half planes prevent winding around the anchor. Neighbouring
+  // lanes are disjoint at the socket, then fan out into shared swimming space.
+  function limitEnvelope(n,j){
+   const u=arc[j],s=forwardX*(n.x-x)+forwardY*(n.y-y);
+   const aft=max(s,len*min(.68*u,.15));
+   const cross=-forwardY*(n.x-x)+forwardX*(n.y-y);
+   const open=smooth((u-.14)/.37);
+   const width=(hero?.145:.087)+1.23*open;
+   const mid=seat*(1-open);
+   const side=clamp(cross,aft*Math.tan(mid-width),aft*Math.tan(mid+width));
+   n.x=x+aft*forwardX-side*forwardY;
+   n.y=y+aft*forwardY+side*forwardX
+  }
+  // The allowed sectors only widen distally. A length correction towards
+  // the preceding point stays inside that sector.
+  for(let j=7;j<=segments;j++){
    const a=q[j-1],n=q[j],dx=n.x-a.x,dy=n.y-a.y,d=Math.sqrt(dx*dx+dy*dy);
    if(d>1.025*n.rest){n.x=a.x+dx*1.025*n.rest/d;n.y=a.y+dy*1.025*n.rest/d}
   }
-  if(dt)for(let j=1;j<=segments;j++){
+  if(dt)for(let j=7;j<=segments;j++){
    const n=q[j];
    const ax=(n.x-n.px)/dt-n.vx,ay=(n.y-n.py)/dt-n.vy;
    const gain=min(1,dt*20500/(hypot(ax,ay)||1));
@@ -510,7 +524,7 @@ function water(p,dt,h){
  const C=cos(h),S=sin(h);
  for(const arm of p.arms){
   const q=arm.nodes;
-  for(let j=1;j<=segments;j++){
+  for(let j=7;j<=segments;j++){
    const n=q[j],u=arc[j],x=n.x-p.x,y=n.y-p.y;
    const lateral=x*C+y*S,aft=-x*S+y*C;
    if(dt&&n.lat!==undefined){
