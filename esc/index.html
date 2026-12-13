@@ -188,7 +188,7 @@ function body(i){
 let vx=0,vy=0,spin=0;
 patrol.angle=0;
 let waypoint=null,heading=0,speed=0,target=null,time=0,origin=[386,264];
-const tau=pi*2,segments=48;
+const tau=pi*2,segments=18;
 const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function limb(len,fan,phase){
  return {len,fan,phase,nodes:[]}
@@ -206,53 +206,117 @@ function impulse(f){
  f-=Math.floor(f);
  return sin(pi*clamp((f-.08)/.37,0,1))**2
 }
+// Planar, active elastic rods. Positions and velocities live in room space.
+// The body drives the root only. No particle follows a prescribed path.
+const waterEdge=[[63,236],[134,165],[383,165],[408,140],[408,83],[590,83],[646,121],[768,121],[913,266],[913,327],[933,347],[933,669],[912,690],[912,849],[849,912],[690,912],[669,933],[181,933],[124,876],[124,792],[63,731],[63,712],[83,692],[83,324],[63,304]];
+function repelWall(n){
+ if(n.x>150&&n.x<865&&n.y>168&&n.y<907)return;
+ let inside=false,best=Infinity,X,Y;
+ for(let i=0,j=waterEdge.length-1;i<waterEdge.length;j=i++){
+  const [a,b]=waterEdge[j],[x,y]=waterEdge[i],dx=x-a,dy=y-b;
+  if((b>n.y)!=(y>n.y)&&n.x<a+dx*(n.y-b)/dy)inside=!inside;
+  const u=clamp(((n.x-a)*dx+(n.y-b)*dy)/(dx*dx+dy*dy),0,1);
+  const px=a+dx*u,py=b+dy*u,d=(n.x-px)**2+(n.y-py)**2;
+  if(d<best){best=d;X=px;Y=py}
+ }
+ if(!inside){n.x=X;n.y=Y}
+}
 function animateArms(p,dt,t){
  const hero=p===player,h=hero?heading:patrol.angle,root=hero?18:41;
- const sx=p.x-root*sin(h),sy=p.y+root*cos(h);
- for(const arm of p.arms){
-  const {len,fan,phase,nodes}=arm,step=len/segments*(1+.055*sin(phase+2.6*t)+.12*p.effort*closure(p.beat-.13));
-  const init=!nodes.length;
-  if(init)nodes.push({x:sx,y:sy});
-  nodes[0].x=sx;nodes[0].y=sy;
-  // Constrained joints follow their predecessor. The free tip retains
-  // momentum across a turn, with a fixed arc length and a diminishing bend radius.
-  for(let j=1;j<=segments;j++){
-   const u=j/segments,prev=nodes[j-1],splay=1-Math.exp(-7*u);
-   // Free swimming waves keep running through the recovery phase.
-   // The short closing stroke acts most strongly at the base.
-   const beat=p.beat-.23*u+.035*sin(phase);
-   const grip=closure(beat)*p.effort;
-   const wave=phase+t*(hero?3.12:2.08)+.48*sin(t*1.04+phase);
-   const ripple=(.29+.59*u)*sin(wave-8*u)+.25*sin(.71*wave-14*u)
-     +.21*cos(t*1.41+phase-2*u)+.88*u**4*sin(1.34*wave-11*u);
-   const steering=hero?clamp(spin*.18,-1,1):.2*sin(.7*t);
-   const sweep=fan*splay*(1+.18*p.effort-.88*grip);
-   const angle=h+sweep+ripple*(1-grip*(.63-.37*u))
-     -steering*u*(.68+.26*fan)+.14*sin(phase+t*1.7);
-   if(init)nodes.push({a:angle,x:0,y:0});
-   const node=nodes[j];
-   // Relax towards the muscle angle, with a delayed tip and bounded
-   // curvature. Integrate along the tangent, preserving segment length.
-   const lag=.017+u*u*(hero?.19:.27);
-   const diff=atan2(sin(angle-node.a),cos(angle-node.a));
-   node.a+=diff*(1-Math.exp(-dt/lag));
-   if(j>1){
-    const bend=node.a-prev.a,limit=.16+.18*u*u;
-    node.a=prev.a+clamp(atan2(sin(bend),cos(bend)),-limit,limit);
+ const forwardX=-sin(h),forwardY=cos(h);
+ for(const {len,fan,phase,nodes:q} of p.arms){
+  const step=len/segments,spread=fan*(hero?3.5:4.8);
+  const x=p.x+root*forwardX-spread*forwardY,y=p.y+root*forwardY+spread*forwardX;
+  if(!q.length){
+   for(let j=0;j<=segments;j++){
+    const u=j/segments,a=h+fan*(1-Math.exp(-7*u))+.42*sin(phase-7*u);
+    q.push({x:j?q[j-1].x-step*sin(a):x,y:j?q[j-1].y+step*cos(a):y,
+      vx:0,vy:0,w:j?1+2*u*u:0,bend:0,rest:step});
    }
-   node.x=prev.x-step*sin(node.a);node.y=prev.y+step*cos(node.a);
+  }
+  q[0].x=x;q[0].y=y;
+  const power=p.effort,beat=p.beat+.038*sin(phase),close=power*closure(beat);
+  const stem=h+fan*(.89-.67*close)+.24*sin(2.35*t+phase);
+  const drive=(hero?3.65:2.52)*t+phase+.53*sin(.87*t+phase);
+  for(let j=1;j<=segments;j++){
+   const n=q[j],u=j/segments,prev=q[j-1],next=q[min(segments,j+1)];
+   n.px=n.x;n.py=n.y;
+   let tx=next.x-prev.x,ty=next.y-prev.y;
+   const inv=1/(Math.sqrt(tx*tx+ty*ty)||1);tx*=inv;ty*=inv;
+   const grip=power*closure(beat-.26*u);
+   const wave=drive-8.3*u;
+   // A travelling muscle contraction changes rest curvature, not positions.
+   n.bend=step*((.16+.25*u)*cos(wave)+.14*sin(phase+2.9*t-u*13)
+     +.74*u**4*sin(wave-3*u+phase)+.36*u**5*sin(1.73*t+phase))*(1-grip*(.46-.31*u));
+   n.rest=step*(1+.055*grip-.04*power*sin(tau*(beat-.2*u)));
+   // Drag is stronger across the strand than along its tangent.
+   const wx=11*sin(n.y*.018+t*.84)+5*cos(n.x*.03-t);
+   const wy=8*cos(n.x*.015+t*.67)+4*sin(n.y*.031+t);
+   const vx=n.vx-wx,vy=n.vy-wy;
+   const along=(vx*tx+vy*ty)*Math.exp(-dt*2.7);
+   const cross=(-vx*ty+vy*tx)*Math.exp(-dt*(5.6+u*2));
+   const flex=(hero?380:530)*sin(wave+.7)*(1-.48*grip);
+   const sweep=(hero?980:1250)*power*fan*impulse(beat-.16*u);
+   const push=flex-sweep+(hero?240:380)*fan*(1-grip);
+   n.x+=dt*(wx+tx*along-ty*cross)+dt*dt*(push*forwardY*-1+forwardX*120);
+   n.y+=dt*(wy+ty*along+tx*cross)+dt*dt*(push*forwardX+forwardY*120);
+  }
+  // Alternate distance projections with compliant three-point bending.
+  for(let pass=0;pass<10;pass++){
+   const rootNode=q[1];
+   rootNode.x+=.38*(x-step*sin(stem)-rootNode.x);
+   rootNode.y+=.38*(y+step*cos(stem)-rootNode.y);
+   for(let j=1;j<segments;j++){
+    const a=q[j-1],b=q[j],c=q[j+1];
+    let tx=c.x-a.x,ty=c.y-a.y;
+    const k=b.bend/(Math.sqrt(tx*tx+ty*ty)||1);
+    const strength=(.74-.35*j/segments)/(a.w+4*b.w+c.w);
+    const ex=(a.x+c.x-2*b.x+ty*k)*strength,ey=(a.y+c.y-2*b.y-tx*k)*strength;
+    a.x-=a.w*ex;a.y-=a.w*ey;b.x+=2*b.w*ex;b.y+=2*b.w*ey;c.x-=c.w*ex;c.y-=c.w*ey;
+   }
+   for(let j=segments;j>=1;j--){
+    const a=q[j-1],b=q[j],dx=b.x-a.x,dy=b.y-a.y;
+    const err=(1-b.rest/(Math.sqrt(dx*dx+dy*dy)||1))/(a.w+b.w);
+    a.x+=a.w*dx*err;a.y+=a.w*dy*err;b.x-=b.w*dx*err;b.y-=b.w*dy*err;
+   }
+   if(pass%3===0)for(let j=1;j<=segments;j++){
+    const n=q[j],dx=n.x-p.x,dy=n.y-p.y;
+    const d=Math.sqrt(dx*dx+dy*dy)||1,r=hero?20:31;
+    if(d<r){n.x=p.x+r*dx/d;n.y=p.y+r*dy/d}
+    repelWall(n)
+   }
+  }
+  // Bound transient stretching when the body pins a joint against a wall.
+  for(let j=1;j<=segments;j++){
+   const a=q[j-1],n=q[j],dx=n.x-a.x,dy=n.y-a.y,d=Math.sqrt(dx*dx+dy*dy);
+   if(d>1.06*n.rest){n.x=a.x+dx*1.06*n.rest/d;n.y=a.y+dy*1.06*n.rest/d}
+  }
+  if(dt)for(let j=1;j<=segments;j++){
+   const n=q[j];
+   n.vx=clamp((n.x-n.px)/dt,-650,650);
+   n.vy=clamp((n.y-n.py)/dt,-650,650)
   }
  }
 }
 function tails(p){
- c.save();c.lineCap='round';c.lineJoin='round';c.shadowColor='#ad75aa99';c.shadowBlur=2.1*ratio;
- c.strokeStyle='#39305f';
- for(const {nodes} of p.arms){
-  for(let i=0;i<4;i++){
-   const a=nodes[i*12];c.beginPath();c.moveTo(a.x,a.y);
-   for(let j=1;j<=12;j++){const v=nodes[i*12+j];c.lineTo(v.x,v.y)}
-   c.lineWidth=(p===player?1.12:1.24)-.215*i;c.stroke()
+ c.save();c.shadowColor='#ad75aa99';c.shadowBlur=1.8*ratio;c.fillStyle='#39305f';
+ for(const {nodes:q} of p.arms){
+  // Smooth tapered outline through the simulated cross sections.
+  const sides=[[],[]];
+  for(let j=0;j<=segments;j++){
+   const a=q[max(j-1,0)],b=q[min(j+1,segments)],dx=b.x-a.x,dy=b.y-a.y;
+   const r=(.23+(p===player?.85:1.04)*(1-j/segments)**1.55)/(hypot(dx,dy)||1);
+   sides[0].push([q[j].x+dy*r,q[j].y-dx*r]);sides[1].push([q[j].x-dy*r,q[j].y+dx*r])
   }
+  c.beginPath();
+  for(const side of [sides[0],sides[1].reverse()]){
+   c.lineTo(...side[0]);
+   for(let i=1;i<segments;i++){
+    const [x,y]=side[i],[a,b]=side[i+1];c.quadraticCurveTo(x,y,(x+a)/2,(y+b)/2)
+   }
+   c.lineTo(...side[segments])
+  }
+  c.closePath();c.fill()
  }
  c.restore()
 }
@@ -473,12 +537,15 @@ function draw(t){
   c.save();c.setLineDash([2,4]);oval(focus.x,focus.y,focus.r+12,null,ink,.9);c.restore()
  }
 }
-let last;
+let last,accumulator=0;
+const stepTime=1/120;
 function frame(stamp){
- const dt=last===undefined?0:min(.06,(stamp-last)/1000);last=stamp;time+=dt;
- // Keep the joint solver stable on low-refresh and high-refresh displays.
- const steps=max(1,Math.ceil(dt*120));
- for(let n=1;n<=steps;n++)move(dt/steps,time-dt+dt*n/steps);
+ if(last===undefined)move(0,0);
+ else accumulator+=min(.085,(stamp-last)/1000);
+ last=stamp;
+ while(accumulator>=stepTime){
+  time+=stepTime;move(stepTime,time);accumulator-=stepTime;
+ }
  draw(time);requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame);
