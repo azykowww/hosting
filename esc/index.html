@@ -197,9 +197,9 @@ function body(i){
  }else for(let [x,y,z,r,R,G,B] of b.parts)oval(x-b.x,y-b.y,r,'rgb('+[R,G,B]+')');
  c.restore()
 }
-let vx=0,vy=0,spin=0,turnIntent=0;
+
 patrol.angle=0;
-let waypoint=null,heading=0,speed=0,target=null,time=0,origin=[386,264];
+let waypoint=null,heading=0,target=null,time=0,origin=[386,264];
 const tau=pi*2,segments=42;
 // Twelve short links cover the first 2/9 of the arm (formerly four).
 // Evaluate all muscle, taper and drag profiles by arc length.
@@ -245,7 +245,7 @@ function animateArms(p,dt,t){
  const dh=h-(p.lastAngle??h),dx=p.x-(p.lastX??p.x),dy=p.y-(p.lastY??p.y);
  p.lastAngle=h;p.lastX=p.x;p.lastY=p.y;
  // Turn intent reaches the muscles before the mantle completes the turn.
- const steer=hero?clamp(.65*turnIntent+.35*spin/5,-1,1):clamp(dh/max(dt,.001)*1.7,-1,1);
+ const steer=p.rudder;
  p.bank=mix(p.bank||0,steer,1-Math.exp(-dt*11));
  for(const arm of p.arms){
   const {len,fan,phase,nodes:q}=arm,step=len*spacing[1];
@@ -261,8 +261,8 @@ function animateArms(p,dt,t){
   }
   q[0].x=x;q[0].y=y;
   const power=p.effort,beat=p.beat+.055*sin(phase)-.13*arm.curl;
-  const close=power*closure(beat);
-  const stem=h+fan*(.83-.48*close+.23*outer-.28*inner)
+  const close=p.throttle*closure(beat);
+  const stem=h+fan*(.83-.72*close+.23*outer-.28*inner+.4*p.brake)
     -.38*arm.urge+.23*sin(2.35*t+phase)+.12*sin(1.13*t+2*phase);
   const drive=(hero?3.7:2.55)*t+phase+.62*sin(.87*t+phase);
   for(let j=1;j<=segments;j++){
@@ -279,7 +279,7 @@ function animateArms(p,dt,t){
    n.px=n.x;n.py=n.y;
    let tx=next.x-prev.x,ty=next.y-prev.y;
    const inv=1/(Math.sqrt(tx*tx+ty*ty)||1);tx*=inv;ty*=inv;
-   const grip=power*closure(beat-.27*u);
+   const grip=p.throttle*closure(beat-.27*u);
    const wave=drive-8.3*u+.6*arm.curl;
    // Curl the inner side, open the outside paddle. A travelling bend
    // releases towards the tip after the body has changed direction.
@@ -299,8 +299,9 @@ function animateArms(p,dt,t){
    const release=power*impulse(beat-.4-.18*u)*fan*(hero?620:450);
    const sweep=(hero?980:1250)*power*fan*impulse(beat-.16*u);
    const fanForce=(hero?340:410)*fan*(1-grip);
-   const push=flex+release-sweep+fanForce-550*arm.urge*sin(pi*u)+420*fan*outer;
-   const paddle=210+outer*295-inner*115+170*(1-u);
+   const scull=p.rudder*(hero?4200:3400)*(.23+impulse(beat-.11*u))*(.4+u);
+   const push=flex+release-sweep+fanForce-scull+420*fan*outer+fan*p.brake*820;
+   const paddle=210+outer*295-inner*115+170*(1-u)+p.throttle*impulse(beat-.13*u)*2300;
    n.x+=dt*(wx+tx*along-ty*cross)+dt*dt*(push*forwardY*-1+forwardX*paddle);
    n.y+=dt*(wy+ty*along+tx*cross)+dt*dt*(push*forwardX+forwardY*paddle);
   }
@@ -413,11 +414,6 @@ function residents(dt,t){
  const length=220+2.6*sin(.71*t);
  judge.x=855-length*cos(.779-swing);
  judge.y=207+length*sin(.779-swing);
- patrol.beat+=dt*(.51+.105*sin(.68*t));
- patrol.effort=.45+.21*sin(.71*t);
- patrol.angle=.27*sin(.61*t)+.095*sin(.98*t)+.05*sin(tau*patrol.beat);
- patrol.x=346+42*sin(t*.29)+12*sin(.63*t)+3.5*sin(1.29*t);
- patrol.y=565+28*sin(.43*t)+6*cos(tau*(patrol.beat-.04))+5*sin(.92*t);
 }
 const voices=[
  ['//03~/','&?%#Встать.>>','>>Суд#уже в вас.*#','+@&+'],
@@ -471,50 +467,107 @@ function approach(p){
  let a=atan2(player.y-p.y,player.x-p.x);
  swim(p.x+(p.r+52)*cos(a),p.y+(p.r+52)*sin(a))
 }
+// Plan a stroke, never a body transform. Distances are room units, time is seconds.
+function swimmer(p,mass,inertia,pace){
+ Object.assign(p,{mass,inertia,pace,vx:0,vy:0,omega:0,throttle:0,rudder:0,
+  brake:0,force:0,side:0,moment:0,turnSide:1,blocked:0,area:0})
+}
+swimmer(player,1,1110,222);
+swimmer(patrol,2.4,5700,36);
+let routeIndex=0,restUntil=1.6;
+const route=[[410,471],[278,413],[183,556],[309,719],[452,653],[351,530]];
+function pilot(p,goal,h,dt){
+ const hero=p===player,speed=hypot(p.vx,p.vy);
+ const dx=goal?goal[0]-p.x:0,dy=goal?goal[1]-p.y:0,d=hypot(dx,dy);
+ const along=(p.vx*dx+p.vy*dy)/max(d,.001);
+ // Predict cross-track drift while the next stroke builds pressure.
+ const look=min(.34,d/(speed+35)*.6);
+ const course=atan2(dx-p.vx*look,-dy+p.vy*look);
+ let error=atan2(sin(course-h),cos(course-h));
+ if(abs(error)>3.01)error=p.turnSide*abs(error);
+ else if(abs(error)>.15)p.turnSide=Math.sign(error);
+ const reach=hero?5:13;
+ const remaining=max(0,d-reach*.45);
+ const stopping=max(0,along)*.19+max(0,along)**2/(hero?1120:280);
+ const align=smooth((cos(error)-.42)/.58);
+ const cruise=min(p.pace,Math.sqrt(remaining*(hero?820:205)),remaining*(hero?3.5:2));
+ const want=goal?cruise*(.008+.992*align):0;
+ const brake=goal?max(smooth((stopping-remaining+6)/24),smooth((speed-want)/95)*(.85-.54*smooth((d-85)/150))):smooth(speed/3);
+ const drive=goal?clamp((want-.68*speed)/(.48*p.pace),0,1)*(1-brake)*smooth(d/90+.15)*(1-.82*smooth(abs(p.omega)/1.65)):0;
+ const rudder=goal?clamp(error*2.15-p.omega*.43,-1,1)*smooth(d/reach):0;
+ p.throttle=mix(p.throttle,drive,1-Math.exp(-dt*12));
+ p.rudder=mix(p.rudder,rudder,1-Math.exp(-dt*14));
+ p.brake=mix(p.brake,brake,1-Math.exp(-dt*10));
+ p.effort=max(p.throttle,abs(p.rudder),p.brake*.66);
+ p.beat+=dt*(hero?.75+.61*p.effort:.45+.32*p.effort);
+ return !!goal&&d<reach&&speed<(hero?23:16);
+}
+// Resolve the changing paddle surface against the water. Samples use actual
+// link velocities in the rotating body frame. A cupped power stroke resists
+// flow, while the feathered return stroke lets water through.
+function water(p,dt,h){
+ let thrust=0,side=0,moment=0,area=0;
+ const C=cos(h),S=sin(h);
+ for(const arm of p.arms){
+  const q=arm.nodes;
+  for(let j=1;j<=segments;j++){
+   const n=q[j],u=arc[j],x=n.x-p.x,y=n.y-p.y;
+   const lateral=x*C+y*S,aft=-x*S+y*C;
+   if(dt&&n.lat!==undefined){
+    const sweep=clamp((lateral-n.lat)/dt,-380,380);
+    const extension=clamp((aft-n.aft)/dt,-380,380);
+    const weight=spacing[j]*u*(1-.5*u);
+    const scoop=max(0,-sweep*Math.sign(arm.fan));
+    const slip=max(0,extension*.72+scoop*.56);
+    const lift=weight*slip*(1.9+.008*slip)*p.throttle;
+    const scull=weight*sweep*(.92+.003*abs(sweep))*max(0,p.rudder*Math.sign(sweep));
+    thrust+=lift;
+    side-=scull;
+    moment+=aft*scull-lateral*lift*.055;
+    area+=weight*(.5+abs(lateral)/arm.len)
+   }
+   n.lat=lateral;n.aft=aft
+  }
+ }
+ p.force=1450*Math.tanh(thrust*7.7/1450);p.side=side*.45;const limit=p===player?31000:79000;p.moment=limit*Math.tanh(moment*3.1/limit);
+ p.area=area;
+}
+function integrate(p,h,dt){
+ const C=cos(h),S=sin(h);
+ const ahead=p.vx*S-p.vy*C,cross=p.vx*C+p.vy*S;
+ const drag=(p===player?1:.86)+abs(ahead)*.003+p.brake*p.area*6.5;
+ const lift=.78*p.omega*min(1,p.area*1.6);
+ const axial=p.force/p.mass-ahead*drag-cross*lift;
+ const transverse=p.side/p.mass+ahead*lift-cross*(5.5+p.brake*5);
+ p.vx+=dt*(axial*S+transverse*C);
+ p.vy+=dt*(-axial*C+transverse*S);
+ p.omega+=dt*(p.moment/p.inertia-p.omega*(4.6+.6*abs(p.omega)));
+ const nx=p.x+p.vx*dt,ny=p.y+p.vy*dt;
+ const [x,y]=constrain(nx,ny);
+ // Remove only the component pushing into the wall.
+ const wall=hypot(nx-x,ny-y);
+ if(wall>1e-6){
+  const a=(nx-x)/wall,b=(ny-y)/wall,k=max(0,p.vx*a+p.vy*b);
+  p.vx-=a*k;p.vy-=b*k;p.blocked+=dt
+ }else p.blocked=max(0,p.blocked-2*dt);
+ p.x=x;p.y=y;
+ return h+dt*p.omega
+}
 function move(dt,t){
  residents(dt,t);
- const aim=waypoint||target;
- const dx=aim?aim[0]-player.x:0,dy=aim?aim[1]-player.y:0,d=hypot(dx,dy);
- const effort=aim?smooth(d/90):0;
- player.effort=mix(player.effort,effort,1-Math.exp(-dt*(effort>player.effort?9:4)));
- player.beat+=dt*(.73+.39*player.effort+.09*sin(t*1.7));
- // Keep linear momentum independent of the direction the mantle faces.
- // A turn loads the outside arms and bends the glide into an arc.
- if(aim){
-  const course=atan2(dx,-dy);
-  const phase=tau*player.beat;
-  const sway=(.105*sin(phase*.5)+.055*sin(phase+.6)+.06*sin(t*2.1))*effort;
-  const error=atan2(sin(course-heading),cos(course-heading));
-  const lead=smooth(d/50);
-  const turn=6.1*Math.tanh(1.33*(error+sway))*lead;
-  turnIntent=turn/6.8;
-  spin=mix(spin,turn,1-Math.exp(-dt*12));
-  heading+=spin*dt;
-  const push=impulse(player.beat);
-  const drive=min(221,d*4.15)*(1+effort*(1.46*push-.265));
-  const drift=atan2(sin(heading-course),cos(heading-course));
-  const bend=lead*(clamp(.65*drift,-1.23,1.23)+.22*sway+.17*sin(.5*phase+.3));
-  const dir=course+bend;
-  const response=1-Math.exp(-dt*(4.4+push*2.2+6*(1-effort)));
-  vx=mix(vx,drive*sin(dir),response);
-  vy=mix(vy,-drive*cos(dir),response);
-  speed=hypot(vx,vy);
-  const [x,y]=constrain(player.x+dt*vx,player.y+dt*vy);
-  if(!waypoint&&d>3&&speed>10&&hypot(x-player.x,y-player.y)<dt*speed*.06){
-   waypoint=[mix(player.x,508,.26),mix(player.y,508,.26)];
-  }
-  player.x=x;player.y=y;
-  if(waypoint&&d<14)waypoint=null;
-  else if(d<1.6&&!waypoint){target=null;speed=0}
- }else{
-  turnIntent=0;
-  spin=mix(spin,.12*cos(1.36*t)+.08*sin(.73*t),1-Math.exp(-dt*5));
-  heading+=spin*dt;
-  vx=mix(vx,3.8*cos(.94*t)+1.2*sin(2*t),1-Math.exp(-dt*4));
-  vy=mix(vy,4.1*cos(1.12*t)+1.4*sin(1.75*t),1-Math.exp(-dt*4));
-  [player.x,player.y]=constrain(player.x+vx*dt,player.y+vy*dt);
+ if(pilot(player,waypoint||target,heading,dt)){
+  if(waypoint)waypoint=null;else target=null;
  }
+ if(player.blocked>.32&&target&&!waypoint){
+  waypoint=[mix(player.x,508,.26),mix(player.y,508,.26)];player.blocked=0
+ }
+ if(pilot(patrol,t>restUntil?route[routeIndex]:null,patrol.angle,dt)){
+  routeIndex=(routeIndex+1)%route.length;restUntil=t+1.6
+ }
+ heading=integrate(player,heading,dt);
+ patrol.angle=integrate(patrol,patrol.angle,dt);
  animateArms(player,dt,t);animateArms(patrol,dt,t);
+ water(player,dt,heading);water(patrol,dt,patrol.angle)
 }
 function drawPlayer(t){
  tails(player);body(0);
@@ -547,7 +600,7 @@ function show(p,pin=false){
  }
  function display(s){note.hidden=false;note.textContent=s}
  add('Осмотр',()=>display(p.detail));add('Реплика',()=>display('«'+p.line+'»'));
- if(p===player)add(target?'Стоп':'К центру',()=>{if(target){speed=vx=vy=0;waypoint=target=null;closeMenu()}else swim(508,508)});
+ if(p===player)add(target?'Стоп':'К центру',()=>{if(target){waypoint=target=null;closeMenu()}else swim(508,508)});
  else add('Подплыть',()=>approach(p));
  position()
 }
