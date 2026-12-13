@@ -146,29 +146,55 @@ for(const p of people){
 let scale,ratio;
 function resize(){
  if(stage.hidden)return;
- scale=stage.clientWidth/1016;ratio=min(2.25,max(1,devicePixelRatio*scale*1.13));
+ scale=stage.clientWidth/1016;ratio=min(2.5,max(1.1,devicePixelRatio*scale*1.2));
  cv.width=cv.height=Math.round(1016*ratio);c.setTransform(ratio,0,0,ratio,0,0);
 }
 new ResizeObserver(()=>{resize();position()}).observe(stage);resize();
-// Cache each vector disc once at high resolution, including its fine
-// chromatic rim. Depth sorting and projected centres provide the 3D cue.
+// Bake the old sphere shader once per radius and pigment. Keep its lighting
+// in screen space while the orbit moves. Halos go behind the whole body.
 const sprites=new Map();
-function disc(x,y,r,color='#d2d2d2'){
- const key=color+'@'+r,extent=r+2.5;
- let sprite=sprites.get(key);
+function sphereSprite(r,color){
+ const key=color+'@'+r;
+ if(sprites.has(key))return sprites.get(key);
+ const extent=Math.ceil(r+5),d=3,n=2*extent*d;
+ const tile=()=>{
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=n;return canvas
+ };
+ const face=tile(),halo=tile(),g=face.getContext('2d'),h=halo.getContext('2d');
+ const pixels=g.createImageData(n,n);
+ const pigment=[1,3,5].map(k=>parseInt(color.slice(k,k+2),16)),line=[36,30,73];
+ for(let y=0,k=0;y<n;y++)for(let x=0;x<n;x++,k+=4){
+  const u=(x+.5)/d-extent,v=(y+.5)/d-extent,q=u*u+v*v,edge=r-Math.sqrt(q);
+  if(edge<=-.58)continue;
+  const light=255*.007*(-.25*u-.65*v+.3*Math.sqrt(max(0,r*r-q)))/r;
+  const paper=smooth((edge-.03)/.58);
+  for(let i=0;i<3;i++)pixels.data[k+i]=mix(line[i],pigment[i]+light,paper);
+  pixels.data[k+3]=255*smooth((edge+.58)/.62)
+ }
+ g.putImageData(pixels,0,0);
+ h.globalAlpha=.21;h.shadowBlur=2*d;
+ h.shadowColor='#fc563e';h.drawImage(face,0,-d);
+ h.shadowColor='#5548f9';h.drawImage(face,0,d);
+ const sprite={face,halo,extent,pixels};sprites.set(key,sprite);return sprite
+}
+// Static workshop shells and beads share their original violet penumbra.
+const shells=new Map();
+function disc(x,y,r,ry=r){
+ const key=r+'@'+ry,w=r+5,h=ry+5,d=4;
+ let sprite=shells.get(key);
  if(!sprite){
   sprite=document.createElement('canvas');
-  sprite.width=sprite.height=Math.ceil(extent*2*(r<32?4:2.5));
-  const g=sprite.getContext('2d'),d=sprite.width/(2*extent);
-  g.scale(d,d);g.translate(extent,extent);
-  g.beginPath();g.arc(0,0,r,0,2*pi);
-  g.lineWidth=.72;g.strokeStyle=ink;
-  g.shadowBlur=1.3*d;g.shadowColor='#fb60465c';g.shadowOffsetY=-.65*d;g.stroke();
-  g.shadowColor='#6752fa6b';g.shadowOffsetY=.7*d;g.stroke();
-  g.shadowColor='transparent';g.fillStyle=color;g.fill();g.stroke();
-  sprites.set(key,sprite)
+  sprite.width=Math.ceil(2*w*d);sprite.height=Math.ceil(2*h*d);
+  const g=sprite.getContext('2d');
+  g.scale(sprite.width/(2*w),sprite.height/(2*h));
+  g.beginPath();g.ellipse(w,h,r,ry,0,0,2*pi);
+  g.lineWidth=r===ry?.68:.74;g.strokeStyle=ink;
+  g.shadowColor='#ad75aa85';g.shadowBlur=2*d;
+  g.fillStyle='#d2d2d2';g.fill();g.stroke();
+  shells.set(key,sprite)
  }
- c.drawImage(sprite,x-extent,y-extent,2*extent,2*extent)
+ c.drawImage(sprite,x-w,y-h,2*w,2*h)
 }
 const gray='#d2d2d2',peach='#ffdec7',gold='#ff9f44';
 // Rings are defined in the resident's own frame. Their tilt projects the
@@ -179,8 +205,8 @@ function orbit(n,offset=0){
 const bodies=[
  {x:326,y:62,R:20.3,fill:peach,rate:.47,ring:orbit(5,pi/5),latitude:0,depth:5.5,radius:21,size:5,
   poles:[[-15,22,10],[20.3,21,5]]},
- {x:326,y:186,R:30.5,fill:gray,rate:-.31,ring:orbit(4,pi/4),latitude:-16,depth:13,radius:27,size:5},
- {x:130,y:130,R:101.5,fill:gray,rate:.119,ring:orbit(4,pi/4),latitude:16,depth:57,radius:102,size:20,inner:orbit(2,0)}
+ {x:326,y:186,R:30.5,fill:gray,rate:-.31,ring:orbit(7,pi/7),latitude:-16,depth:13,radius:27,size:5},
+ {x:130,y:130,R:101.5,fill:gray,rate:.119,ring:orbit(8,pi/8),latitude:16,depth:57,radius:102,size:20,inner:orbit(4,pi/4)}
 ];
 let tilt=0;
 function axis(i){return i===0?heading:i===1?patrol.angle:.865+tilt}
@@ -213,6 +239,34 @@ function oval(x,y,r,fill,stroke=ink,width=.7,ry=r,a=0){
  c.beginPath();c.ellipse(x,y,r,ry,a,0,pi*2);if(fill){c.fillStyle=fill;c.fill()}
  if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
 }
+// Only a bead crossing the silhouette needs a depth test. Compare the
+// compressed front surfaces on its small tile, leaving the full stage alone.
+const masks=new Map();
+function visibleFace(sprite,dx,dy,z,r,R){
+ if(z>=.24*R||r===R)return sprite.face;
+ const n=sprite.face.width,d=n/(2*sprite.extent);
+ let mask=masks.get(n);
+ if(!mask){
+  const tile=document.createElement('canvas');
+  tile.width=tile.height=n;
+  const g=tile.getContext('2d');
+  mask={tile,g,image:g.createImageData(n,n)};masks.set(n,mask)
+ }
+ const {tile,g,image}=mask;
+ image.data.set(sprite.pixels.data);
+ for(let j=0,k=3;j<n;j++){
+  const y=(j+.5-n/2)/d,yy=y*y,Y=(y+dy)**2;
+  for(let i=0;i<n;i++,k+=4){
+   if(!image.data[k])continue;
+   const x=(i+.5-n/2)/d,bodyDepth=R*R-Y-(x+dx)**2;
+   if(bodyDepth<=0)continue;
+   const front=z/.24+Math.sqrt(max(0,r*r-x*x-yy));
+   if(front*front<bodyDepth)image.data[k]=0
+  }
+ }
+ g.putImageData(image,0,0);
+ return tile
+}
 function body(i){
  const p=people[i],b=bodies[i];
  c.save();c.translate(p.x,p.y);
@@ -220,7 +274,15 @@ function body(i){
   const dilation=stretch(i);
   c.rotate(axis(i));c.scale(1/dilation,dilation);c.rotate(-axis(i))
  }
- for(const [x,y,z,r,color] of project(b,i,time))disc(x-b.x,y-b.y,r,color);
+ const parts=project(b,i,time).map(([x,y,z,r,color])=>{
+  const sprite=sphereSprite(r,color),d=sprite.extent;
+  return {sprite,x:x-b.x-d,y:y-b.y-d,w:2*d,z,r}
+ });
+ for(const {sprite,x,y,w} of parts)c.drawImage(sprite.halo,x,y,w,w);
+ for(const {sprite,x,y,w,z,r} of parts){
+  const face=z>0?visibleFace(sprite,x+w/2,y+w/2,z,r,b.R):sprite.face;
+  c.drawImage(face,x,y,w,w)
+ }
  c.restore()
 }
 
@@ -462,7 +524,7 @@ function bead(b){disc(b.x,b.y,b.r)}
 function shell(rx,ry,rows,belt=false){
  const sorted=rows.flat().sort((a,b)=>a.z-b.z);
  for(const b of sorted)if(b.z<0)bead(b);
- oval(0,0,rx,'#d2d2d2',ink,.74,ry);
+ disc(0,0,rx,ry);
  if(belt){
   c.beginPath();c.ellipse(0,-11,101,51,0,0,pi);
   c.bezierCurveTo(-101,-21,-89,-21,-89,-11);
