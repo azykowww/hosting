@@ -308,6 +308,17 @@ function visibleFace(sprite,dx,dy,z,r,R){
  g.putImageData(image,0,0);
  return tile
 }
+function paintSpheres(spheres,ox,oy,R){
+ const parts=spheres.map(([x,y,z,r,color])=>{
+  const sprite=sphereSprite(r,color),d=sprite.extent;
+  return {sprite,x:x-ox-d,y:y-oy-d,w:2*d,z,r}
+ });
+ for(const {sprite,x,y,w} of parts)c.drawImage(sprite.halo,x,y,w,w);
+ for(const {sprite,x,y,w,z,r} of parts){
+  const face=z>0?visibleFace(sprite,x+w/2,y+w/2,z,r,R):sprite.face;
+  c.drawImage(face,x,y,w,w)
+ }
+}
 function body(i){
  const p=people[i],b=bodies[i];
  c.save();c.translate(p.x,p.y);
@@ -315,15 +326,7 @@ function body(i){
   const dilation=stretch(i);
   c.rotate(axis(i));c.scale(1/dilation,dilation);c.rotate(-axis(i))
  }
- const parts=project(b,i,time).map(([x,y,z,r,color])=>{
-  const sprite=sphereSprite(r,color),d=sprite.extent;
-  return {sprite,x:x-b.x-d,y:y-b.y-d,w:2*d,z,r}
- });
- for(const {sprite,x,y,w} of parts)c.drawImage(sprite.halo,x,y,w,w);
- for(const {sprite,x,y,w,z,r} of parts){
-  const face=z>0?visibleFace(sprite,x+w/2,y+w/2,z,r,b.R):sprite.face;
-  c.drawImage(face,x,y,w,w)
- }
+ paintSpheres(project(b,i,time),b.x,b.y,b.R);
  c.restore()
 }
 
@@ -741,63 +744,180 @@ function drawSeed(t){
  }
  c.restore()
 }
-function drawCounter(t){
- const travel=48*(t-1.6*(1-Math.exp(-t/1.6)))+2.6*(1-cos(t*1.7));
- const fade=smooth(t/2);
- c.save();c.lineCap='round';c.lineJoin='round';
- c.beginPath();
- for(let i=0;i<chain.length;i++){
-  const q=chain[i],s=q.d+travel+fade*3*sin(2*t+i*.85);
-  const [cx,cy]=sampleTrail(s),[px,py]=sampleTrail(s-9),[nx,ny]=sampleTrail(s+9);
+// The trail guides steering only. A fixed world-space contact transmits
+// force until the end of stance. With no feet down, drag stops the chain.
+const gait={distance:0,speed:0,clock:0,contacts:0};
+const stance=.63;
+const ledges=[[41,285],[204,122],[366,122],[407,81],[609,81],[650,122],[853,122],[955,224],[955,284],[935,284],[935,732],[955,732],[894,793],[691,793],[650,834],[650,935],[366,935],[366,834],[325,793],[203,793],[61,650],[41,650],[81,610],[81,406],[41,366],[61,366],[41,346]];
+function foothold(q,j,advance){
+ // Look ahead to the middle of stance, and spread neighbours along
+ // the edge instead of stacking their feet at the same corner.
+ const s=q.s+advance;
+ const [x,y]=sampleTrail(s),[a,b]=sampleTrail(s-18),[u,v]=sampleTrail(s+18);
+ const angle=atan2(v-b,u-a),nx=sin(angle),ny=-cos(angle);
+ const reach=31+4.05*q.r;
+ const spread=(j-1.5)*(.33*q.r+6);
+ const aimX=x-ny*spread+nx*min(36,reach*.25),aimY=y+nx*spread+ny*min(36,reach*.25);
+ let best=Infinity,point=null;
+ for(let k=0;k<ledges.length;k++){
+  const [X,Y]=ledges[k],[U,V]=ledges[(k+1)%ledges.length];
+  const dx=U-X,dy=V-Y;
+  const length=hypot(dx,dy);
+  const projected=((aimX-X)*dx+(aimY-Y)*dy)/length;
+  if(projected < -reach || projected>length+reach)continue;
+  for(const shift of [0,11,-11,22,-22]){
+   const h=clamp(clamp(projected,0,length)+shift,2,length-2)/length;
+   const px=X+dx*h,py=Y+dy*h,rx=px-x,ry=py-y;
+   const along=rx*nx+ry*ny;
+   if(along<q.r*.56||rx*rx+ry*ry>reach*reach)continue;
+   let cost=(px-aimX)**2+(py-aimY)**2+1.9*(rx*ny-ry*nx+spread)**2;
+   if(cost>=best)continue;
+   for(const joint of chain){
+    if(!joint.feet)continue;
+    for(const f of joint.feet){
+     const other=f.next||f.pin;
+     if(!other)continue;
+     const dist=(other.x-px)**2+(other.y-py)**2;
+     if(dist<121)cost+=65*(121-dist)
+    }
+   }
+   if(cost<best){point={x:px,y:py};best=cost}
+  }
+ }
+ return point
+}
+function crawl(dt,t){
+ const g=gait,rate=.91+.105*sin(.87*t)+.06*sin(1.59*t);
+ g.clock+=dt*rate;
+ const fade=smooth(t/1.35);
+ let drive=0,weight=0,contacts=0;
+ for(let i=10;i>=0;i--){
+  const q=chain[i],lag=10-i;
+  const beat=g.clock-.157*lag;
+  q.s=q.d+g.distance+fade*3.2*sin(tau*beat-.9);
+  const [cx,cy]=sampleTrail(q.s),[px,py]=sampleTrail(q.s-18),[nx,ny]=sampleTrail(q.s+18);
   const angle=atan2(ny-py,nx-px),C=cos(angle),S=sin(angle);
-  const flex=fade*(5.2*sin(1.38*t+i*.88)+2.1*sin(2.34*t+i*1.14));
-  const x=cx-flex*S,y=cy+flex*C;
-  q.x=x;q.y=y;q.angle=angle;
-  // Four outer filaments and one or two shorter inner ones per joint.
-  // Stagger the strokes and bend the tips along the wall on contact.
+  const wave=fade*(4.4*sin(1.67*t-lag*.68)+2.5*sin(tau*beat));
+  // The smaller trailing sections get closer to the wall after uncoiling.
+  const tuck=smooth((q.s-startDistance-90)/220)*(1-q.r/64)*33;
+  q.angle=angle;q.x=cx+S*(tuck-wave);q.y=cy-C*(tuck-wave);
+  // Keep the joint buried in the next shell at the outside of a bend.
+  const next=chain[i+1];
+  if(next){
+   const dx=q.x-next.x,dy=q.y-next.y,limit=.94*(q.r+next.r);
+   const length=hypot(dx,dy);
+   if(length>limit){q.x=next.x+dx*limit/length;q.y=next.y+dy*limit/length}
+  }
+  if(!q.feet)q.feet=Array.from({length:4},()=>({}));
+  for(let j=0;j<4;j++){
+   const foot=q.feet[j],clock=beat+[0,.49,.13,.62][j]+.022*sin(i*3+j);
+   const step=Math.floor(clock),p=clock-step;
+   if(foot.step===undefined||step!==foot.step){
+    foot.pin=foot.step===undefined?foothold(q,j,(.32-p)*46):foot.next;
+    foot.step=step;foot.next=null;foot.planned=false;
+    foot.x=q.x;foot.y=q.y;foot.start=g.distance;foot.startPhase=p;
+   }
+   foot.p=p;
+   if(p>=stance){
+    if(!foot.planned){
+     foot.next=foothold(q,j,(1-stance+stance/2)*g.speed/rate);
+     foot.planned=true
+    }
+    continue
+   }
+   if(!foot.pin)continue;
+   contacts++;
+   const load=sin(pi*p/stance)**2;
+   // A loaded foot pushes its joint through a power stroke. Extension
+   // beyond the stroke length unloads it rather than dragging the tip.
+   const progress=.53*(g.distance-foot.start)+.47*((q.x-foot.x)*C+(q.y-foot.y)*S);
+   const stroke=(p-foot.startPhase)*55;
+   const lever=hypot(foot.pin.x-q.x,foot.pin.y-q.y);
+   const normal=((foot.pin.x-q.x)*S-(foot.pin.y-q.y)*C)/lever;
+   const grip=clamp(1.55-lever/(38+4.05*q.r),.1,1)*clamp(normal,0,1);
+   const w=q.r*grip;
+   drive+=w*load*clamp(55*rate+5*(stroke-progress),0,93);
+   weight+=w
+  }
+ }
+ g.contacts=contacts;
+ const force=drive*2/max(65,weight);
+ g.speed+=dt*(force*fade-g.speed)*4.7;
+ g.distance+=dt*g.speed;
+ patrol.x=chain[10].x;patrol.y=chain[10].y
+}
+function drawLegs(t){
+ c.save();c.lineCap='round';c.lineJoin='round';c.beginPath();
+ const fade=smooth(t/1.25);
+ for(let i=0;i<chain.length;i++){
+  const q=chain[i],{x,y,r,angle}=q,C=cos(angle),S=sin(angle);
   const turn=angle-q.restAngle,A=cos(turn),B=sin(turn);
   const p={x,y},control=[];
   for(let j=0;j<q.limbs.length;j++){
-   const arm=q.limbs[j],phase=i*2.7+j*1.51;
+   const arm=q.limbs[j],phase=i*2.7+j*1.51,foot=q.feet[j];
+   let reach=0,tipX=0,tipY=0,lift=0,push=0;
+   if(foot){
+    const u=clamp((foot.p-stance)/(1-stance),0,1),v=smooth(u);
+    const start=foot.pin||foot.next,end=foot.next||foot.pin;
+    if(start){
+     reach=fade*mix(foot.pin?1:0,foot.next?1:0,v);
+     lift=sin(pi*u)**2;
+     push=sin(pi*min(1,foot.p/stance))**2;
+     tipX=mix(start.x,end.x,v);tipY=mix(start.y,end.y,v);
+     const pull=lift*min(.48,44/hypot(tipX-x,tipY-y));
+     tipX=mix(tipX,x,pull);tipY=mix(tipY,y,pull)
+    }
+   }
    c.moveTo(x,y);
    for(let k=0;k<12;k+=2){
     const u=(k+2)/12;
-    const wave=fade*u*q.r*(.23*sin(u*7-1.72*t+phase)+.1*sin(2*t-i*.68-u*4));
-    p.x=x+A*arm[k]-B*arm[k+1]+C*wave;
-    p.y=y+B*arm[k]+A*arm[k+1]+S*wave;
-    // Keep tips planted briefly during the backward half of a stroke.
+    const wave=fade*u*r*(.28*sin(u*7-1.72*t+phase)+.12*sin(2*t-i*.68-u*4));
     const drag=fade*u*u*(14+9*sin(2*t-i*.78+j*.52));
-    p.x-=C*drag;p.y-=S*drag;
-    repelWall(p);
+    p.x=x+A*arm[k]-B*arm[k+1]+C*(wave-drag);
+    p.y=y+B*arm[k]+A*arm[k+1]+S*(wave-drag);
+    if(reach){
+     const f=k===10?0:sin(pi*u);
+     const arch=f*((j-1.5)*.24*r+(.54*r+10)*sin(4.4*u+.45*j-.55)*(.95-.58*push)+lift*19-13*push);
+     const curl=f*(9*cos(5*u+phase-t*3)+lift*10*sin(6*u-2));
+     p.x=mix(p.x,mix(x,tipX,u)+C*arch-S*curl,reach);
+     p.y=mix(p.y,mix(y,tipY,u)+S*arch+C*curl,reach);
+    }
+    if(k!==10||reach<1||lift>0)repelWall(p);
     control[k%6]=p.x;control[k%6+1]=p.y;
     if(k%6===4)c.bezierCurveTo(...control)
    }
   }
  }
- c.strokeStyle='#9e708a40';c.lineWidth=1.6;c.stroke();
- c.strokeStyle=ink;c.lineWidth=.62;c.stroke();
+ c.strokeStyle='#9e708a40';c.lineWidth=1.65;c.stroke();
+ c.strokeStyle=ink;c.lineWidth=.73;c.stroke();
+ // Thicken the very tip only while it bears weight.
+ c.beginPath();
+ for(const q of chain)for(const foot of q.feet){
+  if(!foot.pin||foot.p>=stance)continue;
+  const size=fade*1.25*sin(pi*foot.p/stance);
+  c.moveTo(foot.pin.x+size,foot.pin.y);c.arc(foot.pin.x,foot.pin.y,size,0,tau)
+ }
+ c.fillStyle=ink;c.fill();c.restore()
+}
+function drawCounter(t){
+ drawLegs(t);
  for(let i=0;i<chain.length;i++){
-  const q=chain[i],r=q.r,n=9;
-  c.save();c.translate(q.x,q.y);c.rotate(q.angle);
+  const q=chain[i],r=q.r,C=cos(q.angle),S=sin(q.angle);
   const phase=i*2.39+q.rate*t+.08*sin(.9*t+i);
-  for(let layer=0;layer<2;layer++){
-   if(layer)disc(0,0,r);
-   for(let j=0;j<n;j++){
-    const a=phase+tau*j/n,z=cos(a);
-    if((z>=0)!==!!layer)continue;
-    disc(-r*(.18+.44*z),r*sin(a),r*.19)
-   }
+  const parts=[[0,0,0,r,gray]];
+  for(let j=0;j<9;j++){
+   const a=phase+tau*j/9,z=cos(a),x=-r*(.14+.48*z),y=r*sin(a);
+   parts.push([C*x-S*y,S*x+C*y,r*z,r*.19,gray])
   }
-  if(i===10)disc(46.6,5.5,34.925);
+  if(i===10)parts.push([46.6*C-5.5*S,46.6*S+5.5*C,80,34.925,gray]);
+  c.save();c.translate(q.x,q.y);
+  paintSpheres(parts.sort((a,b)=>a[2]-b[2]),0,0,r);
   c.restore()
  }
- c.restore();
- const head=chain[10];patrol.x=head.x;patrol.y=head.y;
  drawSeed(t)
 }
-
 function residents(dt,t){
- if(counter)return;
+ if(counter){crawl(dt,t);return}
  if(loom){updateWorkshop(dt,t);return}
  // A pendulum under load. The wall anchor stays fixed while the head
  // lags the pull of the joint, dwelling at the ends of the swing.
