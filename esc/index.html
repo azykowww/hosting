@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESC_ / 18.09 — Право ответа</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffac49' stroke='%23241e49'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color:#241e49;background:#f0f0f0;font:12px 'Courier New',monospace}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main{width:min(100vw,100dvh);aspect-ratio:1;position:relative;cursor:crosshair;touch-action:none;user-select:none}
+canvas,svg,#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg{fill:none;stroke:#241e49;stroke-width:.9}
+svg text{stroke:none;fill:#241e49;font:bold 10px monospace}
+.name{position:absolute;white-space:pre;font:bold max(9px,.8vmin)/1.1 Arial,sans-serif;text-shadow:0 0 3px #f0f0f0,0 0 3px #f0f0f0}
+.name b{margin-right:6px;vertical-align:top}.name span{display:inline-block}
+.name:first-child b,.name:first-child strong{color:#f65b00}.name:first-child span{font-weight:400;color:#353535}
+aside{position:absolute;background:#f0f0f0f7;border:1px solid;width:min(226px,90%);cursor:default;box-shadow:3px 3px #241e4920;padding:10px;line-height:1.35;z-index:2}
+aside[hidden],p[hidden]{display:none}
+header{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+mark{background:#ffcfb4;color:inherit;padding:1px 4px}
+small{display:block;font-size:10px;margin:6px 0 9px}
+nav{display:flex;flex-wrap:wrap;gap:3px}
+button{color:inherit;font:inherit;font-size:11px;border:1px solid;background:transparent;padding:5px;cursor:pointer;flex:1}
+header button{border:0;flex:none;padding:0 3px;font-size:16px;line-height:16px}
+button:hover,button:focus-visible,button[aria-pressed=true]{background:#241e49;color:#fff;outline:0}
+p{margin:9px 0 0;border-top:1px dotted;padding-top:8px}
+</style>
+</head>
+<body>
+<main aria-label="Поле 18.09. Щёлкните в комнате, чтобы плыть. Наведите курсор на Резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs>
+<pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern>
+<path id="room" d="M61 306V235L133 163H382L406 139V81L447 41H569L647 119H769L915 265V326L955 366V650L914 691V850L850 914H691L650 955H366L345 935H180L122 877V793L61 732Z"/>
+<path id="cross" d="M-5-5L5 5M-5 5L5-5"/>
+</defs>
+<use href="#room" stroke="none" fill="url(#grid)"/>
+<path d="M61 285V235L133 163H382L406 139V81L427 61M589 61L647 119H769L915 265V326L955 366M955 650L914 691V850L850 914H691L650 955M366 955L345 935H180L122 877V793L61 732"/>
+<path d="M427 81L467 41H549L589 81Z M41 285L81 325V691L41 731Z M935 366L975 406V610L935 650Z M366 975L406 935H610L650 975Z" fill="#f0f0f0"/>
+<g id="locks"></g>
+<g stroke="none" fill="#ff6732">
+<path opacity=".24" d="M467 0h82v20h-82zM0 467h20v82H0zM996 467h20v82h-20zM467 996h82v20h-82z"/>
+<path opacity=".15" d="M0 396h20v71H0zM0 549h20v71H0zM996 396h20v71h-20zM996 549h20v71h-20zM396 996h71v20h-71zM549 996h71v20h-71z"/>
+<path opacity=".085" d="M0 325h20v71H0zM0 620h20v71H0z"/>
+</g>
+<g text-anchor="middle">
+<text x="508" y="34" xml:space="preserve">18.09  /  LOCK  /  18.12</text>
+<text x="508" y="989" xml:space="preserve">18.09  /  BUS  /  18.08</text>
+<text transform="translate(34 508) rotate(-90)" xml:space="preserve">18.09  /  BUS  /  18.04</text>
+<text transform="translate(989 508) rotate(-90)" xml:space="preserve">18.09  /  BUS  /  18.07</text>
+</g>
+<text x="474" y="14">f1</text><text x="474" y="1010">f1</text><text x="403" y="1010">f2</text>
+<g transform="rotate(-90)"><text x="-345" y="14">f3</text><text x="-416" y="14">f2</text><text x="-487" y="14">f1</text><text x="-416" y="1010">f2</text><text x="-487" y="1010">f1</text></g>
+</svg>
+<canvas></canvas><div id="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), stage=$('main'), cv=$('canvas'), c=cv.getContext('2d'),
+ ink='#241e49', orange='#ff6200', pi=Math.PI, {sin,cos,hypot,atan2,min,max,abs}=Math;
+const clamp=(x,a,b)=>max(a,min(x,b)), mix=(a,b,u)=>a+(b-a)*u;
+function crosses(x,y,n,dx,dy){for(let i=0;i<n;i++)$('#locks').insertAdjacentHTML('beforeend','<use href="#cross" x="'+(x+i*dx)+'" y="'+(y+i*dy)+'"/>')}
+crosses(427,61,2,162,0);crosses(478,61,4,20,0);crosses(366,955,2,284,0);crosses(427,955,9,20.25,0);
+crosses(61,285,2,0,447);crosses(61,348,15,0,22.86);crosses(955,366,2,0,284);crosses(955,427,9,0,20.25);
+const people=[
+ {id:'01',name:'jack_desert',role:'Лев Орлов',info:'pure organic code\ndestination unknown',brief:'Резидент · код 07% · 3M',detail:'Тело 3×3. Здоровье 6/6. Три жгутика и два защитных кольца. Последний шар удерживает оболочку.',line:'Я отключил охлаждение. За Лиду я не отвечал.',x:386,y:264,r:38,dx:29,dy:-75},
+ {id:'13',name:'patrol_sY',role:'Конвой',info:'justice machine\npatrol 18.09',brief:'Судебная машина · патруль',detail:'Считывает последнюю реплику по пути к Судье. Может засвидетельствовать отказ, но не выдать постановление.',line:'Исправления в начале записи до зала не доходят.',x:346,y:565,r:36,dx:44,dy:-51},
+ {id:'72',name:'judge_hammer',role:'Судья',info:'justice machine\nstatic 18.09',brief:'Арбитр · сила 10 · защита 10',detail:'Скрепляет признание и передачу кода одной печатью. Только Судья может разъединить подписи.',line:'Признать первое и обжаловать второе? Какое расточительство. У вас осталась одна подпись.',x:640,y:426,r:112,dx:-48,dy:-154}
+];
+const [player,patrol,judge]=people;
+for(const p of people){
+ const l=document.createElement('div'); l.className='name';
+ l.innerHTML='<b>'+p.id+'</b><span><strong>'+p.name+'</strong>\n'+p.info+'</span>';$('#labels').append(l);p.label=l;
+}
+let scale,ratio;
+function resize(){
+ scale=stage.clientWidth/1016;ratio=min(2.5,max(1.45,devicePixelRatio*scale*1.35));
+ cv.width=cv.height=Math.round(1016*ratio);c.setTransform(ratio,0,0,ratio,0,0);
+}
+new ResizeObserver(()=>{resize();position()}).observe(stage);resize();
+// Orthographic sphere impostors. Solve the front intersection of each view
+// ray in the fragment shader. Centres rotate in 3D, including the far side.
+const atlas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(800,520):document.createElement('canvas');atlas.width=800;atlas.height=520;
+let gl=atlas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true});
+const vertex=`#version 300 es
+layout(location=0) in vec4 ball;
+layout(location=1) in vec3 tint;
+out vec2 uv;
+flat out vec3 color;
+flat out vec2 zr;
+void main(){
+ vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;
+ uv=q*(ball.w+2.);
+ vec2 xy=(ball.xy+uv)/vec2(400.,260.);
+ gl_Position=vec4(xy*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+ color=tint;zr=ball.zw;
+}`;
+const fragment=`#version 300 es
+precision highp float;
+in vec2 uv;
+flat in vec3 color;
+flat in vec2 zr;
+out vec4 outColor;
+void main(){
+ float r=zr.y,d=length(uv),edge=r-d;
+ if(edge<-.62) discard;
+ float front=sqrt(max(0.,r*r-dot(uv,uv)));
+ // Compress shell depth so the raised discs keep a complete ink rim.
+ gl_FragDepth=.5-(zr.x+front*.24)/512.;
+ vec3 normal=vec3(uv,front)/r;
+ vec3 paper=color/255.+.007*dot(normal,vec3(-.25,-.65,.3));
+ vec3 line=vec3(36.,30.,73.)/255.;
+ float a=smoothstep(-.58,.04,edge);
+ vec3 col=mix(line,paper,smoothstep(.03,.61,edge));
+ outColor=vec4(col*a,a);
+}`;
+let buffer,surface;
+function init(){
+ const prog=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+  let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
+  gl.attachShader(prog,s);
+ }
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+ for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i?3:4,gl.FLOAT,false,28,16*i);gl.vertexAttribDivisor(i,1)}
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+}
+if(gl)try{init()}catch(e){console.warn(e);gl=null}
+atlas.addEventListener('webglcontextrestored',init);
+const gray=[210,210,210],peach=[255,222,199],gold=[255,159,68];
+const bodies=[
+ {x:326,y:62,R:20.3,fill:peach,spots:[[0,-13,10],[-14,14,5],[14,13,5],[0,5,5],[-18,-5,5,-1],[18,-5,5,-1],[0,20,5,-1]]},
+ {x:326,y:186,R:30.5,fill:gray,spots:[[0,-27,10],[-10,-4,5],[10,-4,5],[-26,-14,5],[26,-14,5],[-17,-22,5,-1],[18,-22,5,-1],[0,23,20,-1]]},
+ {x:130,y:130,R:101.5,fill:gray,spots:[[-89,-41,20],[-98,21,20],[-57,82,20],[30,97,20],[-41,28,20],[-36,-28,20],[20,41,20],[-10,91,20,-1],[-57,-73,20,-1],[66,65,20,-1],[-72,47,20,-1]]}
+];
+// Shell centres lie just outside the membrane. Roll about the swimming
+// axis, then yaw the whole local frame into the direction of travel.
+function project(b,i,t){
+ const a=i===0?heading:i===1?.18*sin(t*.4):-.12*sin(t*.2);
+ const roll=i===0?t*.61:i===1?-t*.33:t*.155;
+ const pitch=.2*sin(t*.37+i*pi);
+ let spheres=[[b.x,b.y,0,b.R,...b.fill]];
+ for(const [x,y,r,side=1] of b.spots){
+  let z=side*Math.sqrt(max(0,(b.R+r*.14)**2-x*x-y*y));
+  let u=x*cos(roll)+z*sin(roll),v=z*cos(roll)-x*sin(roll);
+  let w=y*cos(pitch)-v*sin(pitch),depth=v*cos(pitch)+y*sin(pitch);
+  spheres.push([b.x+u*cos(a)-w*sin(a),b.y+u*sin(a)+w*cos(a),depth,r,...(i?gray:gold)]);
+ }
+ return spheres.sort((a,b)=>a[2]-b[2]);
+}
+function render(t){
+ bodies.forEach((b,i)=>b.parts=project(b,i,t));
+ if(!gl||gl.isContextLost())return;
+ const data=new Float32Array(bodies.flatMap(b=>b.parts).flat());
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);
+ gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,data.length/7);
+ surface=atlas.transferToImageBitmap?atlas.transferToImageBitmap():atlas;
+}
+function oval(x,y,r,fill,stroke=ink,width=.7,ry=r,a=0){
+ c.beginPath();c.ellipse(x,y,r,ry,a,0,pi*2);if(fill){c.fillStyle=fill;c.fill()}
+ if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
+}
+function body(i){
+ const p=people[i],b=bodies[i],d=i===2?128:60;
+ c.save();c.translate(p.x,p.y);
+ if(gl&&!gl.isContextLost()){
+  const blit=y=>c.drawImage(surface,(b.x-d)*2,(b.y-d)*2,d*4,d*4,-d,-d+y,d*2,d*2);
+  c.globalAlpha=.21;c.shadowBlur=2*ratio;c.shadowColor='#fc563e';blit(-1);
+  c.shadowColor='#5548f9';blit(1);c.globalAlpha=1;c.shadowBlur=0;blit(0);
+ }else for(let [x,y,z,r,R,G,B] of b.parts)oval(x-b.x,y-b.y,r,'rgb('+[R,G,B]+')');
+ c.restore()
+}
+// Each filament integrates a travelling bend along its length. A delayed
+// copy of the heading and thrust gives the tips inertia during turns.
+let waypoint=null,heading=0,speed=0,target=null,time=0,origin=[386,264];
+const wake=Array.from({length:96},()=>[0,0]);let lastSample=0;
+function filament(p,t,k,len,fan,width,root){
+ let x=p.x-root*sin(heading*(p===player)),y=p.y+root*cos(heading*(p===player));
+ const points=[[x,y]],phase=k*1.94+t*(p===player?2.45:1.55);
+ for(let j=1;j<=48;j++){
+  const u=j/48,[angle,push]=p===player?wake[Math.floor(60*u)]:[.18*sin(t*.4-u),0];
+  const sweep=fan*(1-Math.exp(-7*u))*(1-push*.82);
+  const a=angle+sweep+(.25+.52*u)*sin(phase-8*u)+.2*sin(phase*.71-14*u)+.18*cos(t+k);
+  const step=len/48*(1+.06*sin(phase-6*u))*(1+.28*push);
+  x-=step*sin(a);y+=step*cos(a);points.push([x,y]);
+ }
+ c.beginPath();c.moveTo(...points[0]); for(const point of points)c.lineTo(...point);
+ c.strokeStyle='#39305f';c.lineWidth=width;c.stroke();
+}
+function tails(t){
+ c.save();c.shadowColor='#ad75aa99';c.shadowBlur=2.7*ratio;c.lineCap='round';c.lineJoin='round';
+ [[172,1.12],[205,.04],[132,-.23],[141,-1.08],[150,.23]].forEach(([l,f],k)=>filament(patrol,t,k,l,f,.82,26));
+ c.restore();
+}
+function cables(t){
+ const x=judge.x+68,y=judge.y-54;
+ c.save();c.translate(x,y);
+ oval(0,0,22,'#d2d2d2',ink,.72,42.5,-.65);
+ oval(5,-5,10,ink,ink,.6,15.5,-.65);
+ c.lineJoin='round';c.strokeStyle=ink;
+ // The distal ends are tethered to the sloping wall. Interior control
+ // points travel in different phases so the cables braid and separate.
+ const cords=[[806,163,13,0],[827,184,13,1.9],[810,167,6,3.8]];
+ for(const [ex,ey,width,q] of cords){
+  let dx=ex-x-6,dy=ey-y+6;
+  c.beginPath();
+  for(let i=0;i<=100;i++){
+   let u=i/100,f=sin(pi*u),s=t*.96+q;
+   let a=dx*u+f*(22+17*sin(s-u*9)+5*cos(2*s-u*13))+10*sin(3*pi*u);
+   let b=dy*u+f*(13*sin(s*.87+u*6)+5*sin(u*13+s));
+   c.lineTo(6+a,-6+b);
+  }
+  c.lineWidth=width;c.stroke();
+ }
+ c.restore()
+}
+const voices=[
+ ['//03~/','&?%#Встать.>>','>>Суд#уже в вас.*#','+@&+'],
+ ['       %+^..//','..*<%Подпись*одна...','..Виновных двое...','..Так экономнее.<%','       //       '],
+ ['*#!%#','*?$$А кто сидит,+@','+@когда вы встаёте?&+','%+..//'],
+ ['// 03:16:46','+&На ленте вдох.','В деле — «да».*#','..//'],
+ ['// 72 +','..У вас осталась','одна подпись.>>','*%//'],
+ ['>> D08','..Дважды — это я.','+@&+']
+];
+const zones=[[230,318],[702,662],[315,813],[527,205],[798,762],[504,683],[219,443],[650,839],[258,226]];
+function signals(t){
+ c.save();c.textAlign='center';c.textBaseline='middle';
+ const size=max(8,9/scale);c.font=size+'px "Roboto Mono",monospace';
+ let tick=Math.floor(t*13);
+ for(let i=0;i<3;i++){
+  const clock=t+i*1.83+1.3, cycle=Math.floor(clock/10),life=clock%10;
+  let a=clamp(min(life/1.1,(7.9-life)/1.4),0,1);if(!a)continue;
+  const [x,y]=zones[(i+cycle*4)%zones.length],lines=voices[(i+cycle*2)%voices.length];
+  const fade=clamp((hypot(player.x-x,player.y-y)-45)/55,0,1);
+  c.fillStyle=ink;c.globalAlpha=a*(.49+.07*sin(t*2+i))*fade;
+  lines.forEach((s,j)=>{
+   const line=s.split('').map((ch,k)=> (1-a)>.02&&abs(sin(tick*32+j*4+k*74))<1-a?'%#&/+^*'[abs(tick+j+k)%7]:ch).join('');
+   c.fillText(line,x,y+(j-(lines.length-1)/2)*size*1.08)
+  });
+ }
+ c.restore()
+}
+// Inset navigable polygon keeps the centre of the capsule off the walls.
+const boundary=[[85,312],[85,245],[143,187],[392,187],[430,149],[430,105],[598,105],[637,143],[759,143],[891,275],[891,336],[911,356],[911,660],[890,681],[890,840],[840,890],[681,890],[636,911],[376,911],[190,911],[146,867],[146,783],[85,722],[105,700],[105,316]];
+function inside(x,y){
+ let ok=false;
+ for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
+  let [u,v]=boundary[i],[a,b]=boundary[j];
+  if((v>y)!=(b>y)&&x<(a-u)*(y-v)/(b-v)+u)ok=!ok;
+ }return ok
+}
+function constrain(x,y){
+ if(inside(x,y))return [x,y];
+ let d=Infinity,pt;
+ boundary.forEach(([a,b],i)=>{
+  let [u,v]=boundary[(i+1)%boundary.length],dx=u-a,dy=v-b;
+  let q=clamp(((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy),0,1),X=a+dx*q,Y=b+dy*q;
+  let dist=hypot(X-x,Y-y);if(dist<d){pt=[X,Y];d=dist}
+ });return pt
+}
+function swim(x,y){
+ waypoint=null;target=constrain(x,y);origin=target;closeMenu();
+}
+function approach(p){
+ let a=atan2(player.y-p.y,player.x-p.x);
+ swim(p.x+(p.r+52)*cos(a),p.y+(p.r+52)*sin(a))
+}
+function move(dt,t){
+ patrol.x=346+34*sin(t*.2)+11*sin(.39*t);patrol.y=565+21*sin(.31*t);
+ judge.x=640+5*sin(t*.36);judge.y=426+7*sin(t*.33);
+ if(target){
+  const aim=waypoint||target;
+  const dx=aim[0]-player.x,dy=aim[1]-player.y,d=hypot(dx,dy);
+  const diff=atan2(dx,-dy)-heading,delta=atan2(sin(diff),cos(diff));
+  heading+=clamp(delta*(1-Math.exp(-12*dt)),-5.7*dt,5.7*dt);
+  let desired=min(242,Math.sqrt(640*d),d*4.8)*max(0,cos(delta))**3;
+  speed=mix(speed,desired,1-Math.exp(-dt*6.2));
+  let adv=min(d,speed*dt)*max(0,cos(delta));
+  if(waypoint&&d<14)waypoint=null;
+  else if(d<1.6){[player.x,player.y]=target;target=null;speed=0}
+  else{
+   const remaining=atan2(dx,-dy)-heading;
+   const turn=heading+atan2(sin(remaining),cos(remaining))*clamp(1-d/45,0,1);
+   const nx=player.x+adv*sin(turn),ny=player.y-adv*cos(turn);
+   const [xx,yy]=constrain(nx,ny);
+   if(adv>.05&&hypot(xx-player.x,yy-player.y)<adv*.04&&!waypoint){
+    waypoint=[mix(player.x,508,.26),mix(player.y,508,.26)];
+   }
+   player.x=xx;player.y=yy;
+  }
+ }
+ if(!target){player.y+=dt*1.8*cos(t*1.1);player.x+=dt*1.05*cos(t*.85)}
+ while(t-lastSample>1/60){wake.pop();wake.unshift([heading,speed/242]);lastSample+=1/60}
+}
+function drawPlayer(t){
+ c.save();c.lineJoin='round';c.shadowColor='#8365b591';c.shadowBlur=2*ratio;
+ [[62,.24],[65,-.65],[102,-1.38]].forEach(([len,f],k)=>filament(player,t,k,len,f,.8,15));
+ c.restore();body(0);
+ c.save();c.translate(player.x,player.y);
+ c.globalAlpha=.55;oval(0,0,47.5+1.5*sin(t*2),null,orange,.66);
+ c.globalAlpha=1;oval(0,0,38.5+.65*sin(t*2),null,orange,.72);
+ if(target){c.rotate(heading);c.beginPath();c.moveTo(-4,-43);c.lineTo(0,-49);c.lineTo(4,-43);c.strokeStyle=orange;c.lineWidth=1.2;c.stroke()}
+ c.restore()
+}
+const box=$('aside'),note=$('aside p'),menu=$('nav');
+let focus=null,pinned=false,leaveAt=0,pointer=null;
+function closeMenu(){focus=null;pinned=false;box.hidden=true;leaveAt=0}
+function position(){
+ if(!focus)return;
+ const side=stage.clientWidth,w=box.offsetWidth,h=box.offsetHeight,center=focus.x*scale;
+ const gap=focus.r*scale+10;
+ box.style.left=clamp(center+gap+w>side-4?center-gap-w:center+gap,4,side-w-4)+'px';
+ box.style.top=clamp(focus.y*scale-36,4,side-h-4)+'px'
+}
+function show(p,pin=false){
+ if(focus===p){pinned=pinned||pin;leaveAt=0;return}
+ closeMenu();focus=p;pinned=pin;box.hidden=false;
+ $('header span').innerHTML='<mark>'+p.id+'</mark> '+p.role;
+ $('small').textContent=p.brief;note.hidden=true;menu.replaceChildren();
+ function add(label,fn){
+  const b=document.createElement('button');b.textContent=label;b.onclick=()=>{
+   pinned=true;for(const child of menu.children)child.removeAttribute('aria-pressed');
+   b.setAttribute('aria-pressed','true');fn();position()
+  };menu.append(b)
+ }
+ function display(s){note.hidden=false;note.textContent=s}
+ add('Осмотр',()=>display(p.detail));add('Реплика',()=>display('«'+p.line+'»'));
+ if(p===player)add(target?'Стоп':'К центру',()=>{if(target){speed=0;target=null;closeMenu()}else swim(508,508)});
+ else add('Подплыть',()=>approach(p));
+ position()
+}
+$('header button').onclick=closeMenu;
+function coords(e){let r=stage.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]}
+function hit(x,y){return people.find(p=>hypot(p.x-x,p.y-y)<p.r+6)}
+stage.addEventListener('pointermove',e=>{
+ pointer=coords(e);if(box.contains(e.target)){leaveAt=0;return}
+ const p=hit(...pointer);stage.style.cursor=p?'pointer':'crosshair';
+ if(p&&!pinned)show(p);
+ else if(!p&&focus&&!pinned&&!leaveAt)leaveAt=time+.44
+});
+stage.addEventListener('pointerleave',()=>{pointer=null;if(!pinned)closeMenu()});
+stage.addEventListener('click',e=>{
+ if(box.contains(e.target))return;
+ let xy=coords(e),p=hit(...xy);
+ if(p===player){if(pinned&&focus===player)closeMenu();else show(p,true)}
+ else if(p)approach(p);
+ else swim(...xy)
+});
+window.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeMenu();
+ if(['1','2','3'].includes(e.key))show(people[Number(e.key)-1],true)
+});
+function draw(t){
+ c.clearRect(0,0,1016,1016);signals(t);
+ if(target){
+  const [x,y]=origin;c.save();c.strokeStyle=orange;c.lineWidth=.85;
+  c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.moveTo(x,y-5);c.lineTo(x,y+5);c.stroke();
+  c.globalAlpha=.7;oval(x,y,8+2*sin(5*t),null,orange,.7);c.restore();
+ }
+ render(t);tails(t);body(1);body(2);cables(t);drawPlayer(t);
+ if(surface!==atlas)surface?.close();
+ for(const p of people){
+  let x=p.x+p.dx,y=p.y+p.dy;
+  if(x+max(96,112/scale)>1016)x=p.x-35-96/scale;
+  if(y<8)y=p.y+54;
+  if(p===player&&x>650&&x<829&&y<360&&y>118){
+   x=clamp(p.x+16-60/scale,30,990-110/scale);y=p.y+58;
+  }
+  if(p===player&&hypot(x+40-judge.x,y+12-judge.y)<153)y=p.y+56;
+  if(p!==player&&hypot(player.x-x-33,player.y-y-12)<78)y=p.y+p.r+18;
+  p.label.style.background=p===player&&x<842&&x>595&&y<385&&y>115?'#f0f0f0df':'';
+  p.label.style.transform='translate('+x*scale+'px,'+y*scale+'px)';
+ }
+ if(focus&&!pinned&&pointer&&!box.matches(':hover')&&hit(...pointer)!==focus&&!leaveAt)leaveAt=t+.5;
+ if(leaveAt&&t>leaveAt&&!pinned)closeMenu();
+ if(focus){
+  c.save();c.setLineDash([2,4]);oval(focus.x,focus.y,focus.r+12,null,ink,.9);c.restore()
+ }
+}
+let last;
+function frame(stamp){
+ const dt=last===undefined?0:min(.06,(stamp-last)/1000);last=stamp;time+=dt;
+ move(dt,time);draw(time);requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>
