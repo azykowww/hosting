@@ -11,6 +11,7 @@
 body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
 main{width:min(100vw,100dvh);aspect-ratio:1;position:relative;cursor:crosshair;touch-action:none;user-select:none}
 canvas,svg,.labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas{transform:translateZ(0)}
 svg{fill:none;stroke:#241e49;stroke-width:.9}
 svg text{stroke:none;fill:#241e49;font:bold 10px monospace}
 .name{position:absolute;white-space:pre;font:bold max(9px,.8vmin)/1.1 Arial,sans-serif;text-shadow:0 0 3px #f0f0f0,0 0 3px #f0f0f0}
@@ -145,62 +146,31 @@ for(const p of people){
 let scale,ratio;
 function resize(){
  if(stage.hidden)return;
- scale=stage.clientWidth/1016;ratio=min(2.5,max(1.45,devicePixelRatio*scale*1.35));
+ scale=stage.clientWidth/1016;ratio=min(2.25,max(1,devicePixelRatio*scale*1.13));
  cv.width=cv.height=Math.round(1016*ratio);c.setTransform(ratio,0,0,ratio,0,0);
 }
 new ResizeObserver(()=>{resize();position()}).observe(stage);resize();
-// Orthographic sphere impostors. Solve the front intersection of each view
-// ray in the fragment shader. Centres rotate in 3D, including the far side.
-const atlas=typeof OffscreenCanvas==='function'?new OffscreenCanvas(800,520):document.createElement('canvas');atlas.width=800;atlas.height=520;
-let gl=atlas.getContext('webgl2',{alpha:true,antialias:false,premultipliedAlpha:true});
-const vertex=`#version 300 es
-layout(location=0) in vec4 ball;
-layout(location=1) in vec3 tint;
-out vec2 uv;
-flat out vec3 color;
-flat out vec2 zr;
-void main(){
- vec2 q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;
- uv=q*(ball.w+2.);
- vec2 xy=(ball.xy+uv)/vec2(400.,260.);
- gl_Position=vec4(xy*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
- color=tint;zr=ball.zw;
-}`;
-const fragment=`#version 300 es
-precision highp float;
-in vec2 uv;
-flat in vec3 color;
-flat in vec2 zr;
-out vec4 outColor;
-void main(){
- float r=zr.y,d=length(uv),edge=r-d;
- if(edge<-.62) discard;
- float front=sqrt(max(0.,r*r-dot(uv,uv)));
- // Compress shell depth so the raised discs keep a complete ink rim.
- gl_FragDepth=.5-(zr.x+front*.24)/512.;
- vec3 normal=vec3(uv,front)/r;
- vec3 paper=color/255.+.007*dot(normal,vec3(-.25,-.65,.3));
- vec3 line=vec3(36.,30.,73.)/255.;
- float a=smoothstep(-.58,.04,edge);
- vec3 col=mix(line,paper,smoothstep(.03,.61,edge));
- outColor=vec4(col*a,a);
-}`;
-let buffer,surface;
-function init(){
- const prog=gl.createProgram();
- for(const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
-  let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
-  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
-  gl.attachShader(prog,s);
+// Cache each vector disc once at high resolution, including its fine
+// chromatic rim. Depth sorting and projected centres provide the 3D cue.
+const sprites=new Map();
+function disc(x,y,r,color='#d2d2d2'){
+ const key=color+'@'+r,extent=r+2.5;
+ let sprite=sprites.get(key);
+ if(!sprite){
+  sprite=document.createElement('canvas');
+  sprite.width=sprite.height=Math.ceil(extent*2*(r<32?4:2.5));
+  const g=sprite.getContext('2d'),d=sprite.width/(2*extent);
+  g.scale(d,d);g.translate(extent,extent);
+  g.beginPath();g.arc(0,0,r,0,2*pi);
+  g.lineWidth=.72;g.strokeStyle=ink;
+  g.shadowBlur=1.3*d;g.shadowColor='#fb60465c';g.shadowOffsetY=-.65*d;g.stroke();
+  g.shadowColor='#6752fa6b';g.shadowOffsetY=.7*d;g.stroke();
+  g.shadowColor='transparent';g.fillStyle=color;g.fill();g.stroke();
+  sprites.set(key,sprite)
  }
- gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
- gl.useProgram(prog);buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
- for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i?3:4,gl.FLOAT,false,28,16*i);gl.vertexAttribDivisor(i,1)}
- gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ c.drawImage(sprite,x-extent,y-extent,2*extent,2*extent)
 }
-if(gl)try{init()}catch(e){console.warn(e);gl=null}
-atlas.addEventListener('webglcontextrestored',init);
-const gray=[210,210,210],peach=[255,222,199],gold=[255,159,68];
+const gray='#d2d2d2',peach='#ffdec7',gold='#ff9f44';
 // Rings are defined in the resident's own frame. Their tilt projects the
 // front and far halves at different heights, including behind the shell.
 function orbit(n,offset=0){
@@ -209,8 +179,8 @@ function orbit(n,offset=0){
 const bodies=[
  {x:326,y:62,R:20.3,fill:peach,rate:.47,ring:orbit(5,pi/5),latitude:0,depth:5.5,radius:21,size:5,
   poles:[[-15,22,10],[20.3,21,5]]},
- {x:326,y:186,R:30.5,fill:gray,rate:-.31,ring:orbit(7,pi/7),latitude:-16,depth:13,radius:27,size:5},
- {x:130,y:130,R:101.5,fill:gray,rate:.119,ring:orbit(8,pi/8),latitude:16,depth:57,radius:102,size:20,inner:orbit(4,pi/4)}
+ {x:326,y:186,R:30.5,fill:gray,rate:-.31,ring:orbit(4,pi/4),latitude:-16,depth:13,radius:27,size:5},
+ {x:130,y:130,R:101.5,fill:gray,rate:.119,ring:orbit(4,pi/4),latitude:16,depth:57,radius:102,size:20,inner:orbit(2,0)}
 ];
 let tilt=0;
 function axis(i){return i===0?heading:i===1?patrol.angle:.865+tilt}
@@ -220,9 +190,9 @@ function stretch(i){
 }
 function project(b,i,t){
  const a=axis(i),roll=t*b.rate;
- const spheres=[[b.x,b.y,0,b.R,...b.fill]];
+ const spheres=[[b.x,b.y,0,b.R,b.fill]];
  function add(x,y,z,r){
-  spheres.push([b.x+x*cos(a)-y*sin(a),b.y+x*sin(a)+y*cos(a),z,r,...(i?gray:gold)])
+  spheres.push([b.x+x*cos(a)-y*sin(a),b.y+x*sin(a)+y*cos(a),z,r,i?gray:gold])
  }
  for(const phi of b.ring){
   const u=phi+roll;
@@ -239,30 +209,18 @@ function project(b,i,t){
  }
  return spheres.sort((a,b)=>a[2]-b[2])
 }
-function render(t){
- bodies.forEach((b,i)=>b.parts=loom&&i?[]:project(b,i,t));
- if(!gl||gl.isContextLost())return;
- const data=new Float32Array(bodies.flatMap(b=>b.parts).flat());
- gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);
- gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,data.length/7);
- surface=atlas.transferToImageBitmap?atlas.transferToImageBitmap():atlas;
-}
 function oval(x,y,r,fill,stroke=ink,width=.7,ry=r,a=0){
  c.beginPath();c.ellipse(x,y,r,ry,a,0,pi*2);if(fill){c.fillStyle=fill;c.fill()}
  if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
 }
 function body(i){
- const p=people[i],b=bodies[i],d=i===2?128:60;
+ const p=people[i],b=bodies[i];
  c.save();c.translate(p.x,p.y);
  if(i<2){
   const dilation=stretch(i);
   c.rotate(axis(i));c.scale(1/dilation,dilation);c.rotate(-axis(i))
  }
- if(gl&&!gl.isContextLost()){
-  const blit=y=>c.drawImage(surface,(b.x-d)*2,(b.y-d)*2,d*4,d*4,-d,-d+y,d*2,d*2);
-  c.globalAlpha=.21;c.shadowBlur=2*ratio;c.shadowColor='#fc563e';blit(-1);
-  c.shadowColor='#5548f9';blit(1);c.globalAlpha=1;c.shadowBlur=0;blit(0);
- }else for(let [x,y,z,r,R,G,B] of b.parts)oval(x-b.x,y-b.y,r,'rgb('+[R,G,B]+')');
+ for(const [x,y,z,r,color] of project(b,i,time))disc(x-b.x,y-b.y,r,color);
  c.restore()
 }
 
@@ -313,7 +271,7 @@ function repelWall(n){
 }
 function animateArms(p,dt,t){
  const hero=p===player,h=hero?heading:p.angle;
- const root=loom&&!hero?(p===spore?28:41):(hero?bodies[0].poles[1][0]:43)*stretch(hero?0:1);
+ const root=loom&&!hero?(p===spore?28:43):(hero?bodies[0].poles[1][0]:43)*stretch(hero?0:1);
  const forwardX=-sin(h),forwardY=cos(h);
  const x=p.x+root*forwardX,y=p.y+root*forwardY;
  const dh=h-(p.lastAngle??h),dx=p.x-(p.lastX??p.x),dy=p.y-(p.lastY??p.y);
@@ -448,7 +406,7 @@ function animateArms(p,dt,t){
  }
 }
 function tails(p){
- c.save();c.shadowColor='#ad75aa99';c.shadowBlur=1.8*ratio;c.fillStyle='#39305f';
+ c.save();c.fillStyle='#39305f';c.beginPath();
  for(const {nodes:q} of p.arms){
   // Smooth tapered outline through the simulated cross sections.
   const sides=[[],[]];
@@ -457,7 +415,7 @@ function tails(p){
    const r=(.23+(p===player?.85:1.04)*(1-arc[j])**1.55)/(hypot(dx,dy)||1);
    sides[0].push([q[j].x+dy*r,q[j].y-dx*r]);sides[1].push([q[j].x-dy*r,q[j].y+dx*r])
   }
-  c.beginPath();
+  c.moveTo(...sides[0][0]);
   for(const side of [sides[0],sides[1].reverse()]){
    c.lineTo(...side[0]);
    for(let i=1;i<segments;i++){
@@ -465,9 +423,9 @@ function tails(p){
    }
    c.lineTo(...side[segments])
   }
-  c.closePath();c.fill()
+  c.closePath()
  }
- c.restore()
+ c.fill();c.restore()
 }
 // Fixed wall shoe. Only the socket and the cable interiors move.
 function cables(t){
@@ -500,7 +458,7 @@ function beads(count,angle,radius,depth,offset,size){
   return {x:radius*sin(a),y:offset+depth*cos(a),z:cos(a),r:size}
  })
 }
-function bead(b){oval(b.x,b.y,b.r,'#d2d2d2',ink,.68)}
+function bead(b){disc(b.x,b.y,b.r)}
 function shell(rx,ry,rows,belt=false){
  const sorted=rows.flat().sort((a,b)=>a.z-b.z);
  for(const b of sorted)if(b.z<0)bead(b);
@@ -540,7 +498,7 @@ function curve(start,controls,width=.8){
 }
 function drawKeeper(t){
  const a=spindle.angle,k=spindle.pull;
- const rows=[a,-a].map(rot=>beads(12,rot,spoolRadius,21,-35,14.2));
+ const rows=[a,-a].map(rot=>beads(6,rot,spoolRadius,21,-35,14.2));
  const thread=(j,front)=>{
   const b=rows[0][j],d=rows[1][j];
   const x=b.x,y=b.y,X=d.x,Y=span+d.y;
@@ -557,8 +515,8 @@ function drawKeeper(t){
   c.save();c.beginPath();c.rect(-145,span-76,290,95);c.clip();path();c.restore()
  };
  c.save();c.translate(325,271);
- c.shadowBlur=2*ratio;c.shadowColor='#ad75aa85';
- for(let j=0;j<12;j++)thread(j,false);
+
+ for(let j=0;j<rows[0].length;j++)thread(j,false);
  // Five strands trail from the lower disk.
  for(let j=0;j<5;j++){
   const phi=(j-2)*.69-a*.36;
@@ -570,11 +528,11 @@ function drawKeeper(t){
  }
  for(let i=0;i<2;i++){
   c.save();c.translate(0,i*span);
-  const underside=beads(8,i?-a:a,80,28,38,13.4);
+  const underside=beads(4,i?-a:a,80,28,38,13.4);
   for(const b of underside)bead(b);
   shell(91,69,[rows[i]],true);c.restore();
  }
- for(let j=0;j<12;j++)thread(j,true);
+ for(let j=0;j<rows[0].length;j++)thread(j,true);
  oval(0,-60,35,'#d2d2d2',ink,.72,16);
  oval(0,-67,19,ink,ink,.5,7);
  const q=5*sin(t*.8)+3*a;
@@ -583,23 +541,34 @@ function drawKeeper(t){
  curve([-74,-149],[[-74,-123,1,-132+q,-2,-70]],12);
  c.restore()
 }
+// Draw the far and near halves on opposite sides of the two shells.
+// A thick elliptical tube with a shaded underside leaves a real aperture.
+function shuttleRing(front){
+ const from=front?0:pi,to=from+pi;
+ c.save();c.lineCap='round';
+ for(const [y,width,color] of [[0,7.8,ink],[0,6.45,'#adabbf'],[-.7,5.05,'#d6d5dc'],[-1.3,1.05,'#f1f0f4']]){
+  c.beginPath();c.ellipse(0,y,26.8,8.6,0,from,to);
+  c.lineWidth=width;c.strokeStyle=color;c.stroke()
+ }
+ c.restore()
+}
 function drawShuttle(t){
  tails(patrol);c.save();c.translate(patrol.x,patrol.y);c.rotate(patrol.angle);
- c.shadowBlur=1.5*ratio;c.shadowColor='#ae709688';
- oval(0,0,26.5,'#d2d2d2',ink,.75,9);
- oval(0,0,21,'#f0f0f0',ink,.65,5);
+
+ shuttleRing(false);
  for(const i of [-1,1]){
   const phase=-i*(.89*t+.09*sin(t*1.3));
-  c.save();c.translate(0,22*i);
-  shell(25,20.5,[-1,1].map(side=>beads(12,phase,26,6,side*9,3.8)));
+  c.save();c.translate(0,23*i);
+  shell(25,20.5,[-1,1].map(side=>beads(6,phase,26,6,side*9,3.8)));
   c.restore()
  }
+ shuttleRing(true);
  c.restore()
 }
 function drawSpore(t){
  tails(spore);c.save();c.translate(spore.x,spore.y);c.rotate(spore.angle);
- c.shadowBlur=2*ratio;c.shadowColor='#986a9566';
- shell(24,28.5,[beads(12,t*.65,24.5,6,-13,3.8),beads(12,-t*.65,24.5,6,11,3.8)]);
+
+ shell(24,28.5,[beads(6,t*.65,24.5,6,-13,3.8),beads(6,-t*.65,24.5,6,11,3.8)]);
  c.globalAlpha=.68;oval(0,0,47.5+sin(2*t),null,orange,.66);
  c.globalAlpha=1;oval(0,0,38.5,null,orange,.72);c.restore()
 }
@@ -842,11 +811,11 @@ function draw(t){
   c.beginPath();c.moveTo(x-5,y);c.lineTo(x+5,y);c.moveTo(x,y-5);c.lineTo(x,y+5);c.stroke();
   c.globalAlpha=.7;oval(x,y,8+2*sin(5*t),null,orange,.7);c.restore();
  }
- render(t);
+
  if(loom){drawKeeper(t);drawShuttle(t);drawSpore(t)}
  else{tails(patrol);body(1);body(2);cables(t)}
  drawPlayer(t);
- if(surface!==atlas)surface?.close();
+
  for(const p of people){
   let x=p.x+p.dx,y=p.y+p.dy;
   if(x+max(96,112/scale)>1016)x=p.x-35-96/scale;
