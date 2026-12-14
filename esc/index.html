@@ -210,7 +210,8 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <canvas></canvas><div class="labels"></div>
 <aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
 </main>
-<script src="workshop.js"></script>
+<script src="filaments.js"></script>
+<script src="workshop.js?v=15"></script>
 <script>
 'use strict';
 function createRoom(stage,loom){
@@ -422,15 +423,15 @@ function visibleFace(sprite,dx,dy,z,r,R){
  g.putImageData(image,0,0);
  return tile
 }
-function paintSpheres(spheres,ox,oy,R){
+function paintSpheres(spheres,ox,oy,R,ctx=c){
  const parts=spheres.map(([x,y,z,r,color])=>{
   const sprite=sphereSprite(r,color),d=sprite.extent;
   return {sprite,x:x-ox-d,y:y-oy-d,w:2*d,z,r}
  });
- for(const {sprite,x,y,w} of parts)c.drawImage(sprite.halo,x,y,w,w);
+ for(const {sprite,x,y,w} of parts)ctx.drawImage(sprite.halo,x,y,w,w);
  for(const {sprite,x,y,w,z,r} of parts){
   const face=z>0?visibleFace(sprite,x+w/2,y+w/2,z,r,R):sprite.face;
-  c.drawImage(face,x,y,w,w)
+  ctx.drawImage(face,x,y,w,w)
  }
 }
 function body(i){
@@ -1035,7 +1036,7 @@ function drawCounter(t){
 }
 // These scene studies keep their playback state when the left rail switches rooms.
 const m=playback;
-const tips=choir?[[49.3,17.9,68.9,-68.8,96.8,-72.5],[37.9,-42.1,88.6,-1.7,110.8,-54.4],[79.1,21.6,57.8,-26.7,103.7,-31.6],[78.1,9.2,25.5,-88.3,119.2,-100.2],[46.2,-47.5,66.4,-88.7,140.1,-54.8],[80.8,19.4,68.9,-89.2,136.0,-35.6],[90.5,30.5,83.2,-145.1,216.4,-62.5],[65.0,-114.3,130.7,6.7,182.1,-51.9],[99.6,-11.6,88.3,-129.9,162.8,-101.4],[80.2,-37.6,97.4,116.3,191.0,70.3],[66.0,54.0,119.2,-23.7,176.8,45.7],[102.8,-37.0,72.8,115.3,148.0,82.7],[64.3,-45.4,134.2,77.2,211.8,0.2],[88.6,74.2,131.6,-47.2,232.8,-16.8],[91.5,8.7,137.7,83.6,190.7,23.2],[64.0,-74.8,86.9,57.4,166.4,57.0],[74.6,12.5,102.3,-48.6,152.0,24.1],[85.6,-46.6,49.9,77.1,142.3,63.7],[44.9,-115.2,118.2,26.2,202.3,-59.0],[82.0,0.6,86.9,-121.1,173.5,-73.3],[95.4,-96.3,113.0,21.0,180.6,-25.3],[62.5,-84.6,84.3,35.9,139.6,-46.5],[95.0,20.3,70.5,-61.0,125.7,7.6],[56.8,-69.0,83.1,41.5,135.5,-17.4]]:null;
+const feelWall=choir?choirTouch(c,ink,waterEdge,508,488):null;
 if(voice)for(const p of people.slice(1))if(p.root){
  const lengths=p.lengths|| (p===spore?[101,103,112,83,94]:air?[100,86,124,91,97]:choir?[83,69,76]:[63,77,64]);
  p.arms=lengths.map((len,i)=>limb(len,(1-2*i/(lengths.length-1))*(mic&&p!==spore?.35:1.04),i*1.65+.3))
@@ -1074,7 +1075,7 @@ function updateVoices(dt,t){
   patrol.y=363+21*sin(.53*t)+7*sin(t*1.33);
   patrol.angle=.22*sin(.54*t)+.06*sin(1.43*t)
  }else if(choir){
-  patrol.x=508+8*sin(.27*t);patrol.y=488+6*sin(.4*t);
+  patrol.angle=t*tau/240;
   judge.y=584+6*sin(.77*t);judge.angle=.1*sin(.65*t)
  }else{
   patrol.y=428+4*sin(1.1*t);patrol.angle=.09*sin(.61*t);
@@ -1136,35 +1137,44 @@ function bud(p,t,strong){
  }
  c.restore()
 }
+// The eight identical beads repeat every 45°. Cache this small orbit
+// at subpixel phase intervals, leaving the muscles and outline continuous.
+const choirOrbits=[];
+function drawChoirOrbit(angle){
+ const turns=angle*4/pi,index=Math.round(112*(turns-Math.floor(turns)))%112;
+ let cell=choirOrbits[index];
+ if(!cell){
+  cell=document.createElement('canvas');cell.width=cell.height=192;
+  const g=cell.getContext('2d');g.setTransform(2,0,0,2,96,96);
+  const satellites=[[0,0,0,35.88,gray]];
+  for(let k=0;k<8;k++){
+   const v=(k+index/112)*pi/4;
+   satellites.push([5+17*cos(v),35*sin(v),36*cos(v),7.3,gray])
+  }
+  paintSpheres(satellites.sort((a,b)=>a[2]-b[2]),0,0,35.88,g);
+  choirOrbits[index]=cell
+ }
+ c.drawImage(cell,-48,-48,96,96)
+}
 // Eight bellows compress on seven shared beats. On the eighth, only
 // the small bud answers. A travelling bend runs out along each filament.
 function drawChoir(t){
  const cycle=t/beatLength,beat=Math.floor(cycle)%8,u=cycle%1;
  const common=beat<7?pulse(u):0;
  const solo=beat===7?pulse(u):0;
- c.save();c.translate(patrol.x,patrol.y);c.rotate(.042*sin(t*.42));c.lineCap='round';
+ // The sockets and their roots share one fixed axis. The room stays still.
+ c.save();c.translate(patrol.x,patrol.y);c.rotate(patrol.angle);
  for(let i=0;i<8;i++){
-  const a=.245+i*pi/4,load=beat<7?pulse(u-.009*i):0;
+  const a=.245+i*pi/4+.013*sin(t*.54+i),load=beat<7?pulse(u-.009*i):0;
   const d=151+12*load+3.5*sin(t*.94-i*.88);
-  c.save();c.rotate(a+.036*sin(t*.77+i));
-  c.beginPath();
-  for(let j=0;j<3;j++){
-   const [x1,y1,x2,y2,x3,y3]=tips[i*3+j],ph=i*1.12+j*2.15;
-   const wave=(f)=>f*(19*sin(t*1.48+ph-5*f)+8*sin(t*2.15-i*.7-8*f)+16*pulse(u-.45*f)*(beat<7?1:0));
-   c.moveTo(d,0);c.bezierCurveTo(d+x1,y1+wave(.3),d+x2-8*load,y2+wave(.68),d+x3-12*load+6*sin(t+ph),y3+wave(1))
-  }
-  c.strokeStyle='#a26a9540';c.lineWidth=1.55;c.stroke();
-  c.strokeStyle=ink;c.lineWidth=.69;c.stroke();
+  c.save();c.setTransform(ratio,0,0,ratio,0,0);
+  feelWall(t,i,patrol.angle+a,d,load);c.restore();
+  c.save();c.rotate(a);
   disc(d,0,13);disc(d-21,4,21.27);
   c.save();c.translate(d-33,3);c.rotate(-pi/2);
   belt(0,0,30.5,12,false,5);disc(0,-7,28.89);belt(0,0,30.5,12,true,5);c.restore();
   c.translate(95+6*load,0);
-  const satellites=[];
-  for(let k=0;k<8;k++){
-   const v=k*pi/4+(.31+.025*i)*t*(i%2?1:-1);
-   satellites.push([5+17*cos(v),35*sin(v),36*cos(v),7.3,gray])
-  }
-  orbitBody(35.88,satellites);c.restore()
+  drawChoirOrbit((.31+.025*i)*t*(i%2?1:-1));c.restore()
  }
  for(let j=0;j<8;j++)disc(76*cos(.61+j*pi/4),76*sin(.61+j*pi/4),18.73);
  c.scale(1+.036*common,1+.036*common);

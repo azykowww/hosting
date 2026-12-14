@@ -5,6 +5,7 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
  const {sin,cos,min,max,PI:pi}=Math,tau=2*pi;
  const paper='#f0f0f0',metal='#d3d3d6',white='#f6f6f8';
  let now=0,channel=0,digits='',correct=false,issued=false,collected=false,start=-100,selected=-1,feed=-100;
+ const arms=press?foundryArms(c,ink,bar):null;
  const bays=[[325,325],[325,406],[650,325],[650,406],[447,528],[528,528]];
  const [player]=people;people.length=1;
  function object(id,title,x,y,r,detail,action,extra={}){
@@ -90,15 +91,15 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
    issued=false;collected=true;return 'Ключ K16 получен. Назначение — реле в «Счётчике».'
   }
   if(issued)return 'Забери готовый K16 справа от матрицы.';
-  if(t-start<5.6)return 'Отливка идёт. Дождись выдачи ключа.';
-  if(p.inlet!==undefined){selected=p.inlet;feed=t;return 'Сплав подан. Матрица готова к отливке.'}
-  start=t;collected=false;return 'Три подачи, один оттиск. Забери K16 на выходе справа.'
+  if(arms.busy)return 'Отливка идёт. Дождись выдачи ключа.';
+  if(p.inlet!==undefined){arms.feed(p.inlet);return 'Подача сплава. Запусти отливку на T08.'}
+  arms.run();collected=false;return 'Три подачи, один оттиск. Забери K16 на выходе справа.'
  }
  // A damped suspension lets the chassis lead and the load settle after braking.
  let tilt=0,omega=0,grip=0,berth=0,berthSpeed=0;
  function update(dt,t){
   now=t;
-  if(press){if(t-start>=5.6&&start>=0&&!collected)issued=true;return}
+  if(press){if(arms.advance(dt,t))issued=true;return}
   const p=carrier,u=t%(dock?13:12);
   const approach=smooth((u-1)/3.7)-smooth((u-7)/4.3);
   const prevX=p.x,prevY=p.y;
@@ -315,7 +316,19 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
   for(let k=0;k<4;k++)roll(729+(k%2)*45,445+Math.floor(k/2)*45,k<load);
   printAt('OUT    /    ALLOY  × 4',713,541,8);
   const p=carrier;tails(p);align(p.x,p.y,p.angle);
-  align(0,-59-4*grip);spin(17.5,9,4.2,-t*.58);disc(0,-2,5.5);c.restore();
+  // Keep the small satellites and hub, with no solid sphere behind them.
+  align(0,-55-3*grip);
+  const beads=[];
+  for(let i=0;i<9;i++){
+   const a=tau*i/9-t*.58;
+   beads.push([17.5*sin(a),9*cos(a),17.5*cos(a),4.2])
+  }
+  beads.push([0,-2,0,5.5]);
+  for(const [x,y,z,r] of beads.sort((a,b)=>a[2]-b[2])){
+   c.save();c.translate(x,y);const scale=1+z*.008;
+   c.scale(scale,scale);disc(0,0,r);c.restore()
+  }
+  c.restore();
   panel(-46,-43,92,90,19,metal);
   for(const a of [-1,1])for(const b of [-1,1]){
    const y=b*(22+grip*2)+1;
@@ -325,10 +338,10 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
   if(pickup>0&&pickup<1)roll(mix(774,p.x+22,pickup)+35*sin(pi*pickup),mix(490,p.y+25,pickup))
  }
  function drawPress(t){
-  const e=t-start,running=e<5.6;
+  const running=arms.busy,e=running&&arms.count<3?0:t-arms.cast+3.18;
   const stamp=running?smooth((e-3.18)/.42)-smooth((e-3.8)/.85):0;
   const impact=running&&e>3.6?Math.exp(-(e-3.6)*5)*sin((e-3.6)*24):0;
-  const count=running?clamp(Math.floor(e+.12),0,3):3;
+  const count=running?arms.count:3;
   displayUnit(762,204,'T08    /    FOUNDRY','0'+count,count);
   for(let i=-2;i<=2;i++){
    const col=i===0?orange:ink;
@@ -350,32 +363,17 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
   if(issued)oval(752,488,32+2*sin(4*t),null,orange,.93);
   for(let j=0;j<3;j++){
    const X=j===1?417:456,Y=394+94*j,sy=325+162.5*j;
-   const idle=(t+3.27+(1-j)*1.76)%8.4;
-   const tracked=selected===j&&t-feed<2;
-   const age=running?e-j:tracked?(t-feed)*.55:idle/2.1;
-   const drawIn=running||tracked?smooth(age/.92):smooth((age-1.2)/.68);
-   const full=(running||tracked)?drawIn<1:age<1.88||age>2.23;
-   // After each handoff the empty tendrils unfurl towards the next billet.
-   const recoil=running||tracked?smooth((age-.92)/.75):smooth((age-1.88)/.35);
-   const travel=drawIn*(1-recoil);
-   const px=mix(264,X,travel),py=mix(sy,Y,travel)-16*sin(pi*travel);
    printAt('0'+(j+1),205,sy+3,9);
    oval(264,sy,41,metal);oval(264,sy,38,paper);
    c.setLineDash([2,2]);oval(264,sy,34,null,ink,.65);c.setLineDash([]);
    line(258,sy,270,sy);line(264,sy-6,264,sy+6);
    for(const side of [-1,1])panel(248,sy+side*24-2,32,4,1,metal);
-   for(let k=0;k<4;k++){
-    const s=(k-1.5),bend=14*sin(t*1.9+k*.77+j*1.7);
-    const x=px,y=py;
-    const dx=X-x,dy=Y-y;
-    curve([X,Y],[[X-dx*.29,Y-42*(1-j)+s*18+bend,x+dx*.7,y+s*22-bend,x+dx*.45,y+s*15+dy*.38],[x+dx*.22,y+s*11+bend,x+dx*.12,y+s*13,x+12,y+s*4]],.86)
-   }
-   if(full)bar(px,py,.12*sin(pi*drawIn));
+   const lift=arms.draw(j,t,X,Y,sy);
    const a=j===1?0:(1-j)*pi/4;
    align(X,Y,a);
    for(let k=0;k<5;k++){
     const size=[10,15,20,26.7,31.75][k];
-    const compression=4*sin(2.4*t-j-.6*k)+7*sin(drawIn*pi);
+    const compression=4*sin(2.4*t-j-.6*k)+7*lift;
     align(k*11+compression,0);
     if(k===2||k===3)spin(size,6,size*.21,t*(j===1?-.53:.42)+k,-2);
     else disc(0,0,size);
