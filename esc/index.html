@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ESC_ / 18.09 — Право ответа</title>
+<title>ESC_ / 18.01 — Ночная смена</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffac49' stroke='%23241e49'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ header button{border:0;flex:none;padding:0 3px;font-size:16px;line-height:16px}
 button:hover,button:focus-visible,button[aria-pressed=true]{background:#241e49;color:#fff;outline:0}
 p{margin:9px 0 0;border-top:1px dotted;padding-top:8px}
 :root{--rail:clamp(170px,14vw,210px)}
-#rooms{position:fixed;left:clamp(14px,1.8vw,36px);top:clamp(22px,6vh,70px);width:var(--rail);z-index:3;font:12px/1.3 monospace}
+#rooms{max-height:90dvh;overflow-y:auto;position:fixed;left:clamp(14px,1.8vw,36px);top:clamp(22px,6vh,70px);width:var(--rail);z-index:3;font:12px/1.3 monospace}
 .field{font-weight:bold;letter-spacing:1px;padding:0 10px 12px;border-bottom:1px solid #241e4940}
 .field span{color:#ee5a24;padding:0 4px}
 #rooms a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;padding:11px 9px;border-bottom:1px solid #241e4924}
@@ -51,6 +51,9 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <body>
 <div id="rooms" role="navigation" aria-label="Комнаты поля 18">
  <div class="field">ESC_ <span>/</span> ПОЛЕ 18</div>
+ <a href="#18.01"><b>18.01</b>Ночная смена</a>
+ <a href="#18.02"><b>18.02</b>Цена металла</a>
+ <a href="#18.03"><b>18.03</b>Оттиск</a>
  <a href="#18.04"><b>18.04</b>Счётчик</a>
  <a href="#18.05"><b>18.05</b>Немой эфир</a>
  <a href="#18.07"><b>18.07</b>Хор согласия</a>
@@ -174,10 +177,44 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <canvas></canvas><div class="labels"></div>
 <aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
 </main>
+<main hidden data-room="18.01" aria-label="Ночная смена. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs><pattern id="grid01" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern></defs><path fill="url(#grid01)" stroke="none" d="M125 292L265 152H773L873 255V623L646 777V917H231L125 759Z"/><image href="field/156153-Walls.svg" x="58.1" y="56.9" width="899.702" height="900.972"/><image href="field/156261-T05ShellConnection.svg" x="221.5" y="121.5" width="127.127" height="83.544"/><image href="field/156664-01Routing.svg" x="243.84" y="203.2" width="487.68" height="365.76"/>
+<g transform=""><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.01  /  BUS  /  18.08</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.01  /  BUS  /  18.02</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.01  /  BUS  /  18.05</text></g>
+</svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<main hidden data-room="18.02" aria-label="Цена металла. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs><pattern id="grid02" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern></defs><path fill="url(#grid02)" stroke="none" d="M133 250L267 127H709V213H787L911 330V749L745 851H606V916H333L145 691Z"/><image href="field/157268-Walls.svg" x="58.1" y="56.9" width="899.702" height="901.065"/><image href="field/158237-Connector5.svg" x="331" y="217" width="88.9" height="115.57"/><image href="field/157761-DischargeSealAndQueue.svg" x="569" y="406" width="244.157" height="121.92"/><image href="field/157873-D08RimFragment.svg" x="224" y="427" width="81.915" height="81.915"/><image href="field/157873-Scrap1.svg" x="264" y="552" width="40.64" height="40.64"/>
+<g transform=""><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.02  /  BUS  /  18.03</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.02  /  LOCK  /  18.10</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.02  /  BUS  /  18.01</text></g>
+</svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<main hidden data-room="18.03" aria-label="Оттиск. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs><pattern id="grid03" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern></defs><path fill="url(#grid03)" stroke="none" d="M123 281L273 163H760L861 265V812H612V914H411V847H173L123 787Z"/><image href="field/158396-Walls.svg" x="58.1" y="56.9" width="899.702" height="900.972"/><image href="field/159313-Connector5.svg" x="575" y="189" width="102.235" height="102.235"/>
+<g transform=""><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.03  /  BUS  /  18.04</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.03  /  BUS  /  18.02</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+</svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<script src="workshop.js"></script>
 <script>
 'use strict';
 function createRoom(stage,loom){
-const field=stage.dataset.room.slice(-2),air=field==='05',choir=field==='07',mic=field==='12',voice=air||choir||mic;
+const field=stage.dataset.room.slice(-2),air=field==='05',choir=field==='07',mic=field==='12',industrial=['01','02','03'].includes(field),voice=industrial||air||choir||mic;
 const counter=stage.dataset.room==='18.04';
 const $=q=>stage.querySelector(q), cv=$('canvas'), c=cv.getContext('2d'),
  ink='#241e49', orange='#ff6200', pi=Math.PI, {sin,cos,hypot,atan2,min,max,abs}=Math;
@@ -222,7 +259,8 @@ const playback={order:'',last:-10,started:-1,quiet:false,separate:false,read:new
 function actor(id,name,role,x,y,r,dx,dy,info,detail,line,extra={}){
  return {id,name,role,x,y,r,dx,dy,info,brief:info.replace('\n',' · '),detail,line,angle:0,beat:0,rudder:0,throttle:.34,brake:0,effort:.32,...extra}
 }
-if(voice){
+const factory=industrial?workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,oval,panel,line,printAt,curve,tails,animateArms,pulse,smooth:x=>smooth(x),clamp,mix}):null;
+if(voice&&!industrial){
  const organic='pure organic code\ndestination 18.'+field;
  Object.assign(people[0],air?{x:483,y:745}:choir?{x:344,y:765}:{x:262,y:311});
  people.length=1;
@@ -437,7 +475,7 @@ function impulse(f){
 }
 // Planar, active elastic rods. Positions and velocities live in room space.
 // The body drives the root only. No particle follows a prescribed path.
-const waterEdge=voice?{"05":[[81,406],[61,366],[61,285],[143,203],[265,203],[305,163],[305,122],[346,81],[671,81],[731,61],[825,155],[793,201],[793,242],[833,285],[897,285],[914,302],[914,326],[935,347],[935,671],[894,712],[894,874],[813,955],[669,955],[649,935],[366,935],[345,955],[305,915],[305,794],[265,752],[163,752],[61,650],[81,610]],"07":[[81,406],[61,366],[163,264],[305,264],[345,224],[345,142],[406,81],[610,81],[671,142],[671,224],[711,264],[853,264],[955,366],[935,406],[935,610],[955,650],[914,691],[812,691],[752,752],[752,854],[650,955],[630,935],[386,935],[366,955],[264,854],[264,752],[204,691],[102,691],[61,650],[81,610]],"12":[[81,406],[61,366],[122,305],[122,141],[202,61],[345,61],[366,81],[650,81],[670,81],[690,102],[914,102],[935,123],[935,609],[888,656],[888,737],[790,835],[660,835],[610,885],[610,934],[589,935],[426,935],[406,955],[203,955],[122,874],[122,711],[61,650],[81,610]]}[field]:counter?[[43,287],[206,124],[365,124],[408,83],[608,83],[651,124],[852,124],[953,225],[953,301],[933,282],[933,734],[897,791],[692,791],[648,835],[648,933],[368,933],[368,835],[324,791],[205,791],[63,649],[83,609],[83,406],[43,343]]:loom?[[63,225],[164,124],[306,124],[347,83],[669,83],[710,124],[832,124],[913,205],[913,327],[933,347],[933,669],[852,750],[690,750],[648,792],[648,933],[368,933],[368,792],[326,750],[164,750],[63,649],[63,629],[83,610],[83,406],[63,386]]:[[63,236],[134,165],[383,165],[408,140],[408,83],[590,83],[646,121],[768,121],[913,266],[913,327],[933,347],[933,669],[912,690],[912,849],[849,912],[690,912],[669,933],[181,933],[124,876],[124,792],[63,731],[63,712],[83,692],[83,324],[63,304]];
+const waterEdge=voice?{"01":[[81,406],[61,366],[61,183],[122,122],[305,122],[346,81],[671,81],[691,102],[873,102],[914,143],[914,325],[935,346],[935,670],[852,753],[752,753],[691,814],[691,914],[650,955],[630,935],[386,935],[366,955],[203,955],[122,874],[122,712],[61,650],[81,609]],"02":[[81,406],[61,366],[122,305],[122,142],[203,61],[345,61],[366,81],[650,81],[671,61],[752,61],[813,122],[813,203],[874,203],[955,284],[955,366],[935,406],[935,610],[955,650],[955,832],[894,894],[712,894],[650,955],[630,935],[386,935],[366,955],[264,955],[224,915],[224,833],[184,833],[142,792],[142,731],[61,650],[81,610]],"03":[[81,406],[61,366],[61,183],[122,122],[305,122],[346,81],[650,81],[671,61],[812,61],[894,143],[894,305],[955,366],[935,406],[935,610],[955,650],[914,691],[914,874],[874,914],[691,914],[650,955],[630,935],[386,935],[366,955],[325,914],[142,914],[102,874],[102,691],[61,650],[81,610]],"05":[[81,406],[61,366],[61,285],[143,203],[265,203],[305,163],[305,122],[346,81],[671,81],[731,61],[825,155],[793,201],[793,242],[833,285],[897,285],[914,302],[914,326],[935,347],[935,671],[894,712],[894,874],[813,955],[669,955],[649,935],[366,935],[345,955],[305,915],[305,794],[265,752],[163,752],[61,650],[81,610]],"07":[[81,406],[61,366],[163,264],[305,264],[345,224],[345,142],[406,81],[610,81],[671,142],[671,224],[711,264],[853,264],[955,366],[935,406],[935,610],[955,650],[914,691],[812,691],[752,752],[752,854],[650,955],[630,935],[386,935],[366,955],[264,854],[264,752],[204,691],[102,691],[61,650],[81,610]],"12":[[81,406],[61,366],[122,305],[122,141],[202,61],[345,61],[366,81],[650,81],[670,81],[690,102],[914,102],[935,123],[935,609],[888,656],[888,737],[790,835],[660,835],[610,885],[610,934],[589,935],[426,935],[406,955],[203,955],[122,874],[122,711],[61,650],[81,610]]}[field]:counter?[[43,287],[206,124],[365,124],[408,83],[608,83],[651,124],[852,124],[953,225],[953,301],[933,282],[933,734],[897,791],[692,791],[648,835],[648,933],[368,933],[368,835],[324,791],[205,791],[63,649],[83,609],[83,406],[43,343]]:loom?[[63,225],[164,124],[306,124],[347,83],[669,83],[710,124],[832,124],[913,205],[913,327],[933,347],[933,669],[852,750],[690,750],[648,792],[648,933],[368,933],[368,792],[326,750],[164,750],[63,649],[63,629],[83,610],[83,406],[63,386]]:[[63,236],[134,165],[383,165],[408,140],[408,83],[590,83],[646,121],[768,121],[913,266],[913,327],[933,347],[933,669],[912,690],[912,849],[849,912],[690,912],[669,933],[181,933],[124,876],[124,792],[63,731],[63,712],[83,692],[83,324],[63,304]];
 function repelWall(n){
  if(loom&&n.x>110&&n.x<900&&n.y>160&&n.y<725)return;
  if(counter&&n.x>160&&n.x<865&&n.y>200&&n.y<740)return;
@@ -999,12 +1037,13 @@ function drawCounter(t){
 const m=playback;
 const tips=choir?[[49.3,17.9,68.9,-68.8,96.8,-72.5],[37.9,-42.1,88.6,-1.7,110.8,-54.4],[79.1,21.6,57.8,-26.7,103.7,-31.6],[78.1,9.2,25.5,-88.3,119.2,-100.2],[46.2,-47.5,66.4,-88.7,140.1,-54.8],[80.8,19.4,68.9,-89.2,136.0,-35.6],[90.5,30.5,83.2,-145.1,216.4,-62.5],[65.0,-114.3,130.7,6.7,182.1,-51.9],[99.6,-11.6,88.3,-129.9,162.8,-101.4],[80.2,-37.6,97.4,116.3,191.0,70.3],[66.0,54.0,119.2,-23.7,176.8,45.7],[102.8,-37.0,72.8,115.3,148.0,82.7],[64.3,-45.4,134.2,77.2,211.8,0.2],[88.6,74.2,131.6,-47.2,232.8,-16.8],[91.5,8.7,137.7,83.6,190.7,23.2],[64.0,-74.8,86.9,57.4,166.4,57.0],[74.6,12.5,102.3,-48.6,152.0,24.1],[85.6,-46.6,49.9,77.1,142.3,63.7],[44.9,-115.2,118.2,26.2,202.3,-59.0],[82.0,0.6,86.9,-121.1,173.5,-73.3],[95.4,-96.3,113.0,21.0,180.6,-25.3],[62.5,-84.6,84.3,35.9,139.6,-46.5],[95.0,20.3,70.5,-61.0,125.7,7.6],[56.8,-69.0,83.1,41.5,135.5,-17.4]]:null;
 if(voice)for(const p of people.slice(1))if(p.root){
- const lengths=p===spore?[101,103,112,83,94]:air?[100,86,124,91,97]:choir?[83,69,76]:[63,77,64];
+ const lengths=p.lengths|| (p===spore?[101,103,112,83,94]:air?[100,86,124,91,97]:choir?[83,69,76]:[63,77,64]);
  p.arms=lengths.map((len,i)=>limb(len,(1-2*i/(lengths.length-1))*(mic&&p!==spore?.35:1.04),i*1.65+.3))
 }
 const beatLength=1.28;
 function pulse(t){return t<0||t>1?0:smooth(t/.18)*(1-smooth((t-.18)/.82))}
 function activate(p){
+ if(factory)return factory.activate(p,time);
  if(air){
   if(!p.tape){m.order='';m.last=time;return 'Перемотка. Порядок чтения 02 → 03 → 01.'}
   if(m.order==='231')return 'Три ленты прочитаны. Нить эха собрана.';
@@ -1263,6 +1302,7 @@ function drawVoices(t){
 }
 
 function residents(dt,t){
+ if(factory){factory.update(dt,t);return}
  if(voice){updateVoices(dt,t);return}
  if(counter){crawl(dt,t);return}
  if(loom){updateWorkshop(dt,t);return}
@@ -1310,7 +1350,7 @@ function signals(t){
  c.restore()
 }
 // Inset navigable polygon keeps the centre of the capsule off the walls.
-const boundary=voice?{"05":[[105,400],[85,360],[85,295],[153,227],[275,227],[329,173],[329,132],[356,105],[675,105],[725,88],[794,158],[769,193],[769,251],[823,309],[887,309],[890,312],[890,336],[911,357],[911,661],[870,702],[870,864],[803,931],[679,931],[659,911],[356,911],[345,921],[329,905],[329,784],[275,728],[173,728],[90,645],[105,616]],"07":[[105,400],[90,371],[173,288],[315,288],[369,234],[369,152],[416,105],[600,105],[647,152],[647,234],[701,288],[843,288],[926,371],[911,400],[911,616],[926,645],[904,667],[802,667],[728,742],[728,844],[650,921],[640,911],[376,911],[366,921],[288,844],[288,742],[214,667],[112,667],[90,645],[105,616]],"12":[[105,400],[90,371],[146,315],[146,151],[212,85],[335,85],[356,105],[650,105],[660,105],[680,126],[904,126],[911,133],[911,599],[864,646],[864,727],[780,811],[650,811],[586,875],[586,911],[588,911],[416,911],[396,931],[213,931],[146,864],[146,701],[90,645],[105,616]]}[field]:counter?[[65,297],[215,146],[374,146],[418,105],[598,105],[642,146],[843,146],[911,214],[911,737],[880,769],[683,769],[626,826],[626,911],[390,911],[390,826],[333,769],[214,769],[86,641],[105,619],[105,396],[65,333]]:loom?[[85,242],[174,146],[315,146],[356,105],[660,105],[701,146],[822,146],[891,214],[891,336],[911,356],[911,660],[843,728],[681,728],[626,783],[626,911],[390,911],[390,783],[335,728],[173,728],[85,640],[105,620],[105,396],[85,376]]:[[85,312],[85,245],[143,187],[392,187],[430,149],[430,105],[598,105],[637,143],[759,143],[891,275],[891,336],[911,356],[911,660],[890,681],[890,840],[840,890],[681,890],[636,911],[376,911],[190,911],[146,867],[146,783],[85,722],[105,700],[105,316]];
+const boundary=voice?{"01":[[105,400],[85,360],[85,193],[132,146],[315,146],[356,105],[661,105],[681,126],[863,126],[890,153],[890,335],[911,356],[911,660],[842,729],[742,729],[667,804],[667,904],[650,921],[640,911],[376,911],[356,931],[213,931],[146,864],[146,702],[90,645],[105,615]],"02":[[105,400],[90,371],[146,315],[146,152],[213,85],[335,85],[356,105],[660,105],[681,85],[742,85],[789,132],[789,227],[864,227],[931,294],[931,360],[911,400],[911,616],[931,656],[931,822],[884,870],[702,870],[650,921],[640,911],[376,911],[356,931],[274,931],[248,905],[248,809],[194,809],[166,782],[166,721],[90,645],[105,616]],"03":[[105,400],[85,360],[85,193],[132,146],[315,146],[356,105],[660,105],[681,85],[802,85],[870,153],[870,315],[926,371],[911,400],[911,616],[926,645],[890,681],[890,864],[864,890],[681,890],[650,921],[640,911],[376,911],[366,921],[335,890],[152,890],[126,864],[126,681],[90,645],[105,616]],"05":[[105,400],[85,360],[85,295],[153,227],[275,227],[329,173],[329,132],[356,105],[675,105],[725,88],[794,158],[769,193],[769,251],[823,309],[887,309],[890,312],[890,336],[911,357],[911,661],[870,702],[870,864],[803,931],[679,931],[659,911],[356,911],[345,921],[329,905],[329,784],[275,728],[173,728],[90,645],[105,616]],"07":[[105,400],[90,371],[173,288],[315,288],[369,234],[369,152],[416,105],[600,105],[647,152],[647,234],[701,288],[843,288],[926,371],[911,400],[911,616],[926,645],[904,667],[802,667],[728,742],[728,844],[650,921],[640,911],[376,911],[366,921],[288,844],[288,742],[214,667],[112,667],[90,645],[105,616]],"12":[[105,400],[90,371],[146,315],[146,151],[212,85],[335,85],[356,105],[650,105],[660,105],[680,126],[904,126],[911,133],[911,599],[864,646],[864,727],[780,811],[650,811],[586,875],[586,911],[588,911],[416,911],[396,931],[213,931],[146,864],[146,701],[90,645],[105,616]]}[field]:counter?[[65,297],[215,146],[374,146],[418,105],[598,105],[642,146],[843,146],[911,214],[911,737],[880,769],[683,769],[626,826],[626,911],[390,911],[390,826],[333,769],[214,769],[86,641],[105,619],[105,396],[65,333]]:loom?[[85,242],[174,146],[315,146],[356,105],[660,105],[701,146],[822,146],[891,214],[891,336],[911,356],[911,660],[843,728],[681,728],[626,783],[626,911],[390,911],[390,783],[335,728],[173,728],[85,640],[105,620],[105,396],[85,376]]:[[85,312],[85,245],[143,187],[392,187],[430,149],[430,105],[598,105],[637,143],[759,143],[891,275],[891,336],[911,356],[911,660],[890,681],[890,840],[840,890],[681,890],[636,911],[376,911],[190,911],[146,867],[146,783],[85,722],[105,700],[105,316]];
 function inside(x,y){
  let ok=false;
  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
@@ -1476,6 +1516,7 @@ function show(p,pin=false){
  function display(s){note.hidden=false;note.textContent=s}
  add('Осмотр',()=>display(p.detail));add('Реплика',()=>display('«'+p.line+'»'));
  if(p.action)add(p.action,()=>display(activate(p)));
+ if(factory)factory.controls(p,add,display);
  if(mic&&p===judge&&m.quiet)display('«Я не соглашалась. И папа видел, что рычаг красный».');
  if(choir&&p===judge&&m.separate)display('«Папа, я просто вдохнула». Восьмой голос отделён.');
  if(p===player)add(target?'Стоп':'К центру',()=>{if(target){waypoint=target=null;closeMenu()}else swim(508,508)});
@@ -1512,6 +1553,7 @@ stage.addEventListener('click',e=>{
 window.addEventListener('keydown',e=>{
  if(stage.hidden)return;
  if(e.key==='Escape')closeMenu();
+ if(factory&&focus&&factory.key(focus,e,note,position))return;
  if(/^[1-4]$/.test(e.key)&&people[Number(e.key)-1])show(people[Number(e.key)-1],true)
 });
 function draw(t){
@@ -1522,7 +1564,8 @@ function draw(t){
   c.globalAlpha=.7;oval(x,y,8+2*sin(5*t),null,orange,.7);c.restore();
  }
 
- if(voice)drawVoices(t);
+ if(factory)factory.draw(t);
+ else if(voice)drawVoices(t);
  else if(counter){drawCounter(t)}
  else if(loom){drawKeeper(t);drawShuttle(t);drawSpore(t)}
  else{tails(patrol);body(1);body(2);cables(t)}
@@ -1532,6 +1575,7 @@ function draw(t){
   let x=p.x+p.dx,y=p.y+p.dy;
   if(voice){
    if(!p.label.hidden){
+    if(industrial&&field==='02'&&scale<.88)x=p.x-p.r-94/scale;
     if(air&&p===patrol&&x>684&&y>361)y=p.y-73;
     if(hypot(player.x-x-36,player.y-y-12)<70)y=p.y+p.r+16;
     p.label.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
@@ -1589,7 +1633,7 @@ return {
 const instances=new Map();
 let active;
 function selectRoom(){
- const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.05';
+ const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.01';
  const stage=document.querySelector('[data-room="'+id+'"]');
  active?.pause();stage.hidden=false;
  if(!instances.has(id))instances.set(id,createRoom(stage,id==='18.11'));

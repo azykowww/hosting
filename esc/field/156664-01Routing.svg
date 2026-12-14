@@ -1,0 +1,52 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="487.68" height="365.76" viewBox="0 0 487.68 365.76" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="01 / Routing">
+<path id="Trace" opacity="0.3" d="M240.665 54.6098V104.775" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_2" d="M280.035 29.2098H330.2" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_3" opacity="0.3" d="M342.265 56.5148V67.9448L300.99 108.585H279.4" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_4" opacity="0.3" d="M243.84 54.6098V104.775" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_5" d="M280.035 32.3848H330.2" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_6" opacity="0.3" d="M345.44 55.2448V69.8498L303.53 111.76H281.94" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_7" opacity="0.3" d="M247.015 54.6098V104.775" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_8" d="M280.035 35.5598H330.2" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Trace_9" opacity="0.3" d="M348.615 59.6898V71.7548L305.435 114.935H283.845" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<rect id="Housing" x="234.315" y="53.9748" width="19.05" height="7.62" rx="1.27" fill="#E7E7EB" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact" cx="240.03" cy="57.7848" r="0.9525" fill="#241E49" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_2" cx="243.84" cy="57.7848" r="0.9525" fill="#FF4C0D" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_3" cx="247.65" cy="57.7848" r="0.9525" fill="#241E49" stroke-width="0.635" stroke="#241E49"/>
+<rect id="Housing_2" x="335.915" y="53.9748" width="19.05" height="7.62" rx="1.27" fill="#E7E7EB" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_4" cx="341.63" cy="57.7848" r="0.9525" fill="#241E49" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_5" cx="345.44" cy="57.7848" r="0.9525" fill="#FF4C0D" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_6" cx="349.25" cy="57.7848" r="0.9525" fill="#241E49" stroke-width="0.635" stroke="#241E49"/>
+<g id="01 / Transfer leg">
+<path id="Rail / seamless" d="M111.125 114.3H142.24L166.37 138.43C170.815 142.875 180.34 140.335 185.42 130.175H191.77V156.845H179.705C177.8 149.225 165.735 146.05 154.94 146.05L138.43 129.54H111.125V114.3Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction" d="M132.08 118.745L135.255 121.92L132.08 125.095" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+<path id="Direction_2" d="M123.825 118.745L127 121.92L123.825 125.095" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+</g>
+<path id="Feeler" d="M175.712 214.961C155.19 225.541 131.626 210.516 129.222 236.533C126.818 262.55 112.107 264.771 110.51 280.881" stroke-width="0.6985" stroke="#241E49"/>
+<g id="02 / Transfer leg">
+<path id="Rail / seamless_2" d="M111.125 210.82H142.24L166.37 186.69C170.815 182.245 180.34 184.785 185.42 194.945H191.77V168.275H179.705C177.8 175.895 165.735 179.07 154.94 179.07L138.43 195.58H111.125V210.82Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_3" d="M132.08 200.025L135.255 203.2L132.08 206.375" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_4" d="M123.825 200.025L127 203.2L123.825 206.375" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+</g>
+<g id="03 / Transfer leg">
+<path id="Rail / seamless_3" d="M376.555 114.3H345.44L321.31 138.43C316.865 142.875 307.34 140.335 302.26 130.175H295.91V156.845H307.975C309.88 149.225 321.945 146.05 332.74 146.05L349.25 129.54H376.555V114.3Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_5" d="M355.6 118.745L352.425 121.92L355.6 125.095" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+<path id="Direction_6" d="M363.855 118.745L360.68 121.92L363.855 125.095" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+</g>
+<g id="04 / Transfer leg">
+<path id="Rail / seamless_4" d="M376.555 210.82H345.44L321.31 186.69C316.865 182.245 307.34 184.785 302.26 194.945H295.91V168.275H307.975C309.88 175.895 321.945 179.07 332.74 179.07L349.25 195.58H376.555V210.82Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_7" d="M355.6 200.025L352.425 203.2L355.6 206.375" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_8" d="M363.855 200.025L360.68 203.2L363.855 206.375" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+</g>
+<g id="05 / Transfer leg">
+<path id="Rail / seamless_5" d="M195.58 295.275V264.16L219.71 240.03C224.155 235.585 221.615 226.06 211.455 220.98V214.63H238.125V226.695C230.505 228.6 227.33 240.665 227.33 251.46L210.82 267.97V295.275H195.58Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_9" d="M200.025 266.7L203.2 269.875L206.375 266.7" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+<path id="Direction_10" d="M200.025 275.59L203.2 278.765L206.375 275.59" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#FF4C0D"/>
+</g>
+<g id="06 / Transfer leg">
+<path id="Rail / seamless_6" d="M292.1 295.275V264.16L267.97 240.03C263.525 235.585 266.065 226.06 276.225 220.98V214.63H249.555V226.695C257.175 228.6 260.35 240.665 260.35 251.46L276.86 267.97V295.275H292.1Z" fill="#EFEFEF" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_11" d="M281.305 266.7L284.48 269.875L287.655 266.7" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+<path id="Direction_12" d="M281.305 275.59L284.48 278.765L287.655 275.59" stroke-width="1.016" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="88.9" height="115.57" viewBox="0 0 88.9 115.57" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Connector / 5">
+<path id="Trace" opacity="0.2" d="M21.59 6.985V22.0445C21.59 23.3918 22.1252 24.6839 23.0779 25.6366L81.0621 83.6208C82.0148 84.5735 82.55 85.8656 82.55 87.2129V108.585" stroke-width="0.635" stroke="#241E49"/>
+<path id="Trace_2" opacity="0.2" d="M17.78 6.985V23.6226C17.78 24.9699 18.3152 26.2621 19.2679 27.2147L77.2521 85.1989C78.2048 86.1516 78.74 87.4437 78.74 88.791V108.585" stroke-width="0.635" stroke="#241E49"/>
+<path id="Trace_3" opacity="0.2" d="M13.9699 6.98502V25.2008C13.9699 26.5481 14.5052 27.8402 15.4578 28.7929L73.442 86.7771C74.3947 87.7298 74.9299 89.0219 74.9299 90.3692V108.585" stroke-width="0.635" stroke="#FF4C0D"/>
+<path id="Trace_4" opacity="0.2" d="M10.16 6.985V26.7789C10.16 28.1262 10.6952 29.4184 11.6479 30.3711L69.6321 88.3553C70.5848 89.3079 71.12 90.6001 71.12 91.9474V108.585" stroke-width="0.635" stroke="#241E49"/>
+<path id="Trace_5" opacity="0.2" d="M6.35 6.985V28.3571C6.35 29.7044 6.88521 30.9965 7.8379 31.9492L65.8221 89.9334C66.7748 90.8861 67.31 92.1782 67.31 93.5255V108.585" stroke-width="0.635" stroke="#241E49"/>
+<rect id="Housing" x="0.3175" y="0.3175" width="27.305" height="13.335" rx="1.5875" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact" cx="6.34994" cy="6.98494" r="1.17475" fill="#241E49"/>
+<circle id="Contact_2" cx="10.1599" cy="6.98494" r="1.17475" fill="#241E49"/>
+<circle id="Contact_3" cx="13.9699" cy="6.98494" r="1.17475" fill="#FF4C0D"/>
+<circle id="Contact_4" cx="17.7799" cy="6.98494" r="1.17475" fill="#241E49"/>
+<circle id="Contact_5" cx="21.5899" cy="6.98494" r="1.17475" fill="#241E49"/>
+<rect id="Housing_2" x="61.2775" y="101.918" width="27.305" height="13.335" rx="1.5875" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_6" cx="67.3099" cy="108.585" r="1.17475" fill="#241E49"/>
+<circle id="Contact_7" cx="71.1199" cy="108.585" r="1.17475" fill="#241E49"/>
+<circle id="Contact_8" cx="74.9299" cy="108.585" r="1.17475" fill="#FF4C0D"/>
+<circle id="Contact_9" cx="78.7399" cy="108.585" r="1.17475" fill="#241E49"/>
+<circle id="Contact_10" cx="82.5499" cy="108.585" r="1.17475" fill="#241E49"/>
+</g>
+</svg>
