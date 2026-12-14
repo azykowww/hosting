@@ -316,14 +316,14 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
   for(let k=0;k<4;k++)roll(729+(k%2)*45,445+Math.floor(k/2)*45,k<load);
   printAt('OUT    /    ALLOY  × 4',713,541,8);
   const p=carrier;tails(p);align(p.x,p.y,p.angle);
-  // Keep the small satellites and hub, with no solid sphere behind them.
-  align(0,-55-3*grip);
+  // Open orbit above the four cargo cells.
+  align(0,-57-3*grip);
   const beads=[];
   for(let i=0;i<9;i++){
    const a=tau*i/9-t*.58;
-   beads.push([17.5*sin(a),9*cos(a),17.5*cos(a),4.2])
+   beads.push([20*sin(a),10*cos(a),17.5*cos(a),4.2])
   }
-  beads.push([0,-2,0,5.5]);
+
   for(const [x,y,z,r] of beads.sort((a,b)=>a[2]-b[2])){
    c.save();c.translate(x,y);const scale=1+z*.008;
    c.scale(scale,scale);disc(0,0,r);c.restore()

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ESC_ / 18.01 — Ночная смена</title>
+<title>ESC_ / 18.03 — Оттиск</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffac49' stroke='%23241e49'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -30,6 +30,7 @@ p{margin:9px 0 0;border-top:1px dotted;padding-top:8px}
 :root{--rail:clamp(170px,14vw,210px)}
 #rooms{max-height:90dvh;overflow-y:auto;position:fixed;left:clamp(14px,1.8vw,36px);top:clamp(22px,6vh,70px);width:var(--rail);z-index:3;font:12px/1.3 monospace}
 .field{font-weight:bold;letter-spacing:1px;padding:0 10px 12px;border-bottom:1px solid #241e4940}
+#build{display:inline-block;float:right;font:11px monospace;margin:0;color:#a54718}
 .field span{color:#ee5a24;padding:0 4px}
 #rooms a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:12px;padding:11px 9px;border-bottom:1px solid #241e4924}
 #rooms b{font-size:11px}
@@ -50,7 +51,7 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 </head>
 <body>
 <div id="rooms" role="navigation" aria-label="Комнаты поля 18">
- <div class="field">ESC_ <span>/</span> ПОЛЕ 18</div>
+ <div class="field">ESC_ <span>/</span> ПОЛЕ 18 <small id="build">v16</small></div>
  <a href="#18.01"><b>18.01</b>Ночная смена</a>
  <a href="#18.02"><b>18.02</b>Цена металла</a>
  <a href="#18.03"><b>18.03</b>Оттиск</a>
@@ -210,8 +211,8 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <canvas></canvas><div class="labels"></div>
 <aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
 </main>
-<script src="filaments.js"></script>
-<script src="workshop.js?v=15"></script>
+<script src="filaments.js?v=16"></script>
+<script src="workshop.js?v=16"></script>
 <script>
 'use strict';
 function createRoom(stage,loom){
@@ -1643,7 +1644,7 @@ return {
 const instances=new Map();
 let active;
 function selectRoom(){
- const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.01';
+ const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.03';
  const stage=document.querySelector('[data-room="'+id+'"]');
  active?.pause();stage.hidden=false;
  if(!instances.has(id))instances.set(id,createRoom(stage,id==='18.11'));
