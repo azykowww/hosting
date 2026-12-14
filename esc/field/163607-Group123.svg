@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="145.415" height="372.11" viewBox="0 0 145.415 372.11" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 123">
+<g id="Group 119">
+<rect id="Housing" x="0.317558" y="363.537" width="14.605" height="8.255" rx="0.9525" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact" cx="10.1601" cy="367.665" r="1.27" fill="#241E49"/>
+<circle id="Contact_2" cx="5.08012" cy="367.665" r="1.27" fill="#241E49"/>
+</g>
+<g id="Group 115">
+<rect id="Housing_2" x="136.843" y="0.3175" width="8.255" height="14.605" rx="0.9525" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_3" cx="140.97" cy="5.0799" r="1.27" fill="#241E49"/>
+<circle id="Contact_4" cx="140.97" cy="10.1599" r="1.27" fill="#241E49"/>
+</g>
+<path id="Connector / -4" opacity="0.2" d="M5.08006 367.665V89.9521C5.08006 88.6048 5.61527 87.3127 6.56796 86.36L86.3601 6.56789C87.3127 5.61521 88.6049 5.08 89.9522 5.08H140.97" stroke-width="0.635" stroke="#241E49"/>
+<path id="Connector / 4" opacity="0.2" d="M10.1601 367.665V92.0563C10.1601 90.709 10.6953 89.4169 11.648 88.4642L88.4643 11.6479C89.4169 10.6952 90.7091 10.16 92.0564 10.16H140.97" stroke-width="0.635" stroke="#241E49"/>
+</g>
+</svg>

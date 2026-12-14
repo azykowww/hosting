@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="78.232" height="78.232" viewBox="0 0 78.232 78.232" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="A01 / pulse_core">
+<circle id="Contact" cx="56.2293" cy="39.1158" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_2" cx="51.2169" cy="51.217" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_3" cx="39.1159" cy="56.2292" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_4" cx="27.015" cy="51.217" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_5" cx="22.0029" cy="39.1158" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_6" cx="27.015" cy="27.0149" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_7" cx="39.1159" cy="22.0026" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_8" cx="51.2169" cy="27.0149" r="4.64502" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_9" cx="39.1159" cy="39.116" r="17.8467" fill="#D3D3D6" stroke-width="0.48895" stroke="#241E49"/>
+<circle id="Contact_10" cx="39.116" cy="39.1159" r="13.4461" fill="#F0F0F0" stroke-width="0.48895" stroke="#241E49"/>
+<path id="Trace" d="M17.1134 39.1159H28.7778C29.1244 39.1159 29.445 38.9325 29.6207 38.6338L33.0583 32.79C33.4959 32.046 34.6124 32.1924 34.8434 33.024L38.3315 45.5813C38.583 46.4866 39.842 46.5509 40.1844 45.6759L43.0326 38.3973C43.2728 37.7834 44.0393 37.5782 44.5541 37.99L45.6936 38.9016C45.867 39.0403 46.0824 39.1159 46.3045 39.1159H61.1189" stroke-width="1.46685" stroke="#FF4C0D"/>
+</g>
+</svg>

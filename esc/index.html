@@ -14,7 +14,7 @@ canvas,svg,.labels{position:absolute;inset:0;width:100%;height:100%;pointer-even
 canvas{transform:translateZ(0)}
 svg{fill:none;stroke:#241e49;stroke-width:.9}
 svg text{stroke:none;fill:#241e49;font:bold 10px monospace}
-.name{position:absolute;white-space:pre;font:bold max(9px,.8vmin)/1.1 Arial,sans-serif;text-shadow:0 0 3px #f0f0f0,0 0 3px #f0f0f0}
+.name{will-change:transform;position:absolute;white-space:pre;font:bold max(9px,.8vmin)/1.1 Arial,sans-serif;text-shadow:0 0 3px #f0f0f0,0 0 3px #f0f0f0}
 .name b{margin-right:6px;vertical-align:top}.name span{display:inline-block}
 .name:first-child b,.name:first-child strong{color:#f65b00}.name:first-child span{font-weight:400;color:#353535}
 aside{position:absolute;background:#f0f0f0f7;border:1px solid;width:min(226px,90%);cursor:default;box-shadow:3px 3px #241e4920;padding:10px;line-height:1.35;z-index:2}
@@ -41,8 +41,8 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 .name.organic{color:#ef5700}
 @media(max-width:740px){
  body{padding-top:46px}
- #rooms{left:10px;right:10px;top:6px;display:flex;width:auto;font-size:11px}
- #rooms a{gap:7px;flex:auto;justify-content:center}
+ #rooms{overflow-x:auto;white-space:nowrap;left:10px;right:10px;top:6px;display:flex;width:auto;font-size:11px}
+ #rooms a{gap:7px;flex:1 0 auto;justify-content:center}
  .field{display:none}
  main{width:min(100vw,calc(100dvh - 46px));margin:0}
 }
@@ -52,8 +52,11 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <div id="rooms" role="navigation" aria-label="Комнаты поля 18">
  <div class="field">ESC_ <span>/</span> ПОЛЕ 18</div>
  <a href="#18.04"><b>18.04</b>Счётчик</a>
+ <a href="#18.05"><b>18.05</b>Немой эфир</a>
+ <a href="#18.07"><b>18.07</b>Хор согласия</a>
  <a href="#18.09"><b>18.09</b>Право ответа</a>
  <a href="#18.11"><b>18.11</b>Суфлёр</a>
+ <a href="#18.12"><b>18.12</b>Пока она говорит</a>
 </div>
 <main hidden data-room="18.09" aria-label="Поле 18.09. Щёлкните в комнате, чтобы плыть. Наведите курсор на Резидента для осмотра.">
 <svg viewBox="0 0 1016 1016" aria-hidden="true">
@@ -138,9 +141,43 @@ main{width:min(100dvh,calc(100vw - var(--rail) - 5vw));margin-left:clamp(0px,cal
 <canvas></canvas><div class="labels"></div>
 <aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
 </main>
+<main hidden data-room="18.05" aria-label="Немой эфир. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs><pattern id="grid05" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern></defs><path fill="url(#grid05)" stroke="none" d="M119 320L265 239H307V150H674L842 325H886V664L814 730V904H389V721H220L121 591Z"/><image href="field/159855-Walls.svg" x="58.1" y="56.9" width="899.702" height="901.065"/>
+<g transform=""><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.05  /  BUS  /  18.06</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.05  /  BUS  /  18.01</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+</svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<main hidden data-room="18.07" aria-label="Хор согласия. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<defs><pattern id="grid07" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M27.5 31.5h8m-4-4v8" stroke="#dc5048" stroke-width="1"/></pattern></defs><path fill="url(#grid07)" stroke="none" d="M130 391L210 310H390V130H620V310H812L899 440V626H720L667 703V918H364V697H190L111 603Z"/><image href="field/161048-Walls.svg" x="58.2" y="57" width="899.609" height="900.879"/>
+<g transform=""><path fill="#f0f0f0" d="M427 81L467 41H549L589 81Z"/><path d="M422.00 56l10 10m0-10l-10 10"/><path d="M584.00 56l10 10m0-10l-10 10"/><path d="M472.52 56l10 10m0-10l-10 10"/><path d="M492.84 56l10 10m0-10l-10 10"/><path d="M513.16 56l10 10m0-10l-10 10"/><path d="M533.48 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.07  /  LOCK  /  18.13</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.07  /  BUS  /  18.06</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">18.07  /  BUS  /  18.09</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+</svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
+<main hidden data-room="18.12" aria-label="Пока она говорит. Кликните, чтобы плыть. Наведите на резидента для осмотра.">
+<svg viewBox="0 0 1016 1016" aria-hidden="true">
+<image href="field/163421-Walls.svg" x="60.65" y="60.5" width="894.707" height="895"/><image href="field/163421-Texture.svg" x="91.6" y="91.6" width="840" height="840"/><image href="field/163755-MembraneEndStops.svg" x="61" y="355.6" width="128.27" height="304.8"/><image href="field/163607-Group122.svg" x="211" y="185.5" width="374.65" height="234.95"/><image href="field/163607-Group123.svg" x="250.5" y="482" width="145.415" height="372.11"/><image href="field/163509-Group124.svg" x="617" y="250.5" width="163.83" height="247.015"/>
+<g transform=""><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(0 1016) scale(1 -1)"><path fill="#f0f0f0" d="M427 81L467 41H549L589 81Z"/><path d="M422.00 56l10 10m0-10l-10 10"/><path d="M584.00 56l10 10m0-10l-10 10"/><path d="M472.52 56l10 10m0-10l-10 10"/><path d="M492.84 56l10 10m0-10l-10 10"/><path d="M513.16 56l10 10m0-10l-10 10"/><path d="M533.48 56l10 10m0-10l-10 10"/></g><g stroke="none" transform=""><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.12  /  LOCK  /  18.09</text></g>
+<g transform="translate(0 1016) rotate(-90)"><path fill="#f0f0f0" d="M366 81L406 41H610L650 81Z"/><path d="M361.00 56l10 10m0-10l-10 10"/><path d="M645.00 56l10 10m0-10l-10 10"/><path d="M421.72 56l10 10m0-10l-10 10"/><path d="M442.04 56l10 10m0-10l-10 10"/><path d="M462.36 56l10 10m0-10l-10 10"/><path d="M482.68 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M523.32 56l10 10m0-10l-10 10"/><path d="M543.64 56l10 10m0-10l-10 10"/><path d="M563.96 56l10 10m0-10l-10 10"/><path d="M584.28 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="396" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="403" y="14">f2</text><rect x="467" y="0" width="82" height="20" fill="#ff6322" opacity="0.06"/><text x="474" y="14">f1</text><rect x="549" y="0" width="71" height="20" fill="#ff6322" opacity="0.03"/><text x="508" y="34" text-anchor="middle" xml:space="preserve">BUS  /  OFFLINE</text></g>
+<g transform="translate(1016 1016) rotate(-90) scale(1 -1)"><path fill="#f0f0f0" d="M285 81L325 41H691L731 81Z"/><path d="M280.00 56l10 10m0-10l-10 10"/><path d="M726.00 56l10 10m0-10l-10 10"/><path d="M342.98 56l10 10m0-10l-10 10"/><path d="M365.84 56l10 10m0-10l-10 10"/><path d="M388.70 56l10 10m0-10l-10 10"/><path d="M411.56 56l10 10m0-10l-10 10"/><path d="M434.42 56l10 10m0-10l-10 10"/><path d="M457.28 56l10 10m0-10l-10 10"/><path d="M480.14 56l10 10m0-10l-10 10"/><path d="M503.00 56l10 10m0-10l-10 10"/><path d="M525.86 56l10 10m0-10l-10 10"/><path d="M548.72 56l10 10m0-10l-10 10"/><path d="M571.58 56l10 10m0-10l-10 10"/><path d="M594.44 56l10 10m0-10l-10 10"/><path d="M617.30 56l10 10m0-10l-10 10"/><path d="M640.16 56l10 10m0-10l-10 10"/><path d="M663.02 56l10 10m0-10l-10 10"/></g><g stroke="none" transform="translate(0 1016) rotate(-90)"><rect x="325" y="996" width="71" height="20" fill="#ff6322" opacity="0.07666666666666667"/><text x="332" y="1010">f3</text><rect x="396" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><text x="403" y="1010">f2</text><rect x="467" y="996" width="82" height="20" fill="#ff6322" opacity="0.23"/><text x="474" y="1010">f1</text><rect x="549" y="996" width="71" height="20" fill="#ff6322" opacity="0.115"/><rect x="620" y="996" width="71" height="20" fill="#ff6322" opacity="0.07666666666666667"/><text x="508" y="989" text-anchor="middle" xml:space="preserve">18.12  /  LOCK  /  18.13</text></g>
+<g stroke-width=".7"><rect x="132" y="146" rx="7" width="80" height="92" fill="#f0f0f0"/><text x="172" y="160" text-anchor="middle" style="font-size:8px">A01</text><image href="field/163607-A01PulseCore.svg" x="132.9" y="157" width="78.232" height="78.232"/><path stroke="#ff5c00" stroke-width="2" d="M161 231h22"/></g><g stroke-width=".7"><rect x="220" y="853" rx="7" width="80" height="92" fill="#f0f0f0"/><text x="260" y="867" text-anchor="middle" style="font-size:8px">A02</text><image href="field/163655-A02PhaseKey.svg" x="220.9" y="864" width="78.232" height="78.232"/><path stroke="#ff5c00" stroke-width="2" d="M249 938h22"/></g><g stroke-width=".7"><rect x="781" y="213" rx="7" width="80" height="92" fill="#f0f0f0"/><text x="821" y="227" text-anchor="middle" style="font-size:8px">A03</text><image href="field/163677-A03EchoStrand.svg" x="781.9" y="224" width="78.232" height="78.232"/><path stroke="#ff5c00" stroke-width="2" d="M810 298h22"/></g></svg>
+<canvas></canvas><div class="labels"></div>
+<aside hidden><header><span></span><button aria-label="Закрыть">×</button></header><small></small><nav></nav><p hidden aria-live="polite"></p></aside>
+</main>
 <script>
 'use strict';
 function createRoom(stage,loom){
+const field=stage.dataset.room.slice(-2),air=field==='05',choir=field==='07',mic=field==='12',voice=air||choir||mic;
 const counter=stage.dataset.room==='18.04';
 const $=q=>stage.querySelector(q), cv=$('canvas'), c=cv.getContext('2d'),
  ink='#241e49', orange='#ff6200', pi=Math.PI, {sin,cos,hypot,atan2,min,max,abs}=Math;
@@ -156,7 +193,7 @@ if(counter){
   crosses(366,pos,2,284,0);crosses(427,pos,9,20.25,0);
   crosses(pos,366,2,0,284);crosses(pos,427,9,0,20.25)
  }
-}else{
+}else if(!voice){
 crosses(427,61,2,162,0);crosses(478,61,4,20,0);crosses(366,955,2,284,0);crosses(427,955,9,20.25,0);
 crosses(61,285,2,0,447);crosses(61,348,15,0,22.86);crosses(955,366,2,0,284);crosses(955,427,9,0,20.25);
 }
@@ -178,11 +215,50 @@ if(counter){
   {id:'32',name:'coil_keeper',role:'Койл',info:'justice machine\npatrol 18.04',brief:'Судебная машина · патруль',detail:'Одиннадцать секций огибают поле. Каждая ведёт собственный отсчёт.',line:'Раз. Это труба.',x:544,y:323,r:65,dx:72,dy:-52},
   {id:'02',name:'echo_seed01',role:'Эхо Сид',info:'pure organic code\ndestination 18.04',brief:'Органический код · поле 18',detail:'Оболочка неподвижна. Под ней один за другим набухают узелки.',line:'Дважды — это я. Ты ещё там?',x:769,y:512,r:39,dx:48,dy:-75})
 }
+// Field 18. The first three slots are the pilot and two moving residents.
+// Further entries are the tangible objects in the same hover/approach system.
+const lines=[],slots=[];
+const playback={order:'',last:-10,started:-1,quiet:false,separate:false,read:new Set()};
+function actor(id,name,role,x,y,r,dx,dy,info,detail,line,extra={}){
+ return {id,name,role,x,y,r,dx,dy,info,brief:info.replace('\n',' · '),detail,line,angle:0,beat:0,rudder:0,throttle:.34,brake:0,effort:.32,...extra}
+}
+if(voice){
+ const organic='pure organic code\ndestination 18.'+field;
+ Object.assign(people[0],air?{x:483,y:745}:choir?{x:344,y:765}:{x:262,y:311});
+ people.length=1;
+ if(air){
+  people.push(
+   actor('24','sieve_node05','Сканер',619,363,40,40,-35,'justice machine\nscan 18.05','Кольцо проходит вдоль корпуса. На смене направления в записи слышен свист.','До. После. А во время?',{root:34}),
+   actor('23','echo_seed03','Эхо Сид',295,357,42,49,-73,organic,'Узелки хранят вдох, который вырезали из трёх дорожек.','Ш-ш-ш… Не перематывай.',{organic:true}),
+   actor('Т03','memory_spool','Катушки памяти',770,803,73,0,0,'Терминал · 3 ленты','Нажми на ленты в порядке 02 → 03 → 01. Здесь можно начать заново.','В начале записи уже слышен конец.',{noLabel:true,w:224,h:146,action:'Перемотать'}),
+   actor('А03','echo_strand','Нить эха',406,569,46,58,-26,'system artifact\nmerge at T04','Три дорожки одной записи. Порядок чтения указан на Т03.','А во время кто-то дышит вместо меня.',{organic:true}));
+  [[548,223],[772,406],[366,690]].forEach(([x,y],i)=>people.push(actor('0'+(i+1),'tape_0'+(i+1),'Лента 0'+(i+1),x,y,19,19,-7,'+1','Дорожка записи из кабины 08.',['После.','До.','Свист на вдохе.'][i],{tape:i+1,action:'Прочитать'})));
+  lines.push(['~/','>>До.*#'],['..//','..После...'],['%#//*','А во время','кто-то дышит','вместо меня.'],['~/+','Ш-ш-ш…','Не перематывай.']);
+  slots.push([408,254],[800,529],[598,666],[380,807],[591,172],[208,613],[560,433]);
+ }else if(choir){
+  people.push(
+   actor('80','corona_weaver','Корона',508,488,151,250,-176,'justice machine\npatrol 18.07','Семь общих ударов. Когда остальные замолчат, выдели восьмой голос у бутона справа.','Я согласна. Я согласна. Я согла…'),
+   actor('11','corona_bud02','Бутон Короны',833,584,39,-46,-108,organic,'На восьмом такте бутон отвечает один. Нажми в этот момент.','Папа, я просто вдохнула.',{organic:true,root:26,action:'Выделить голос'}));
+  lines.push(['..#//','Я согла%'],['%*^','Я согласна.','Я#согласна.'],['*#//','Я согла+','Я со% Я'],['..//','Папа,','я просто','вдохнула.']);
+  slots.push([262,318],[249,536],[785,403],[616,798],[477,164],[167,456],[681,733]);
+ }else{
+  people.push(
+   actor('25','echo_bud03','Бутон эха',714,428,39,52,-32,organic,'Два боковых узла повторяют вдох с небольшой задержкой.','Можно я не договорю?',{organic:true,root:12}),
+   actor('04','code_filter','Фильтр кода',507,490,75,0,0,'Терминал · микрофон','Открой микрофон и семь секунд ничего не нажимай. Нажатие начинает отсчёт заново.','Ты здесь?',{noLabel:true,w:224,h:144,action:'Открыть микрофон'}),
+   actor('26','silk_spore02','Шёлковая спора',654,694,40,49,-33,organic,'Два ряда узелков расходятся при вдохе и вращаются в разные стороны.','Можно.',{organic:true,root:28}),
+   actor('А04','pure_seed','Чистое зерно',427,671,46,58,-25,organic,'На выходе фильтра остался голос без подписи страховой.','Тук. Тук.',{organic:true}),
+   actor('М','membrane','Мембрана',173,508,24,0,0,'Органический шлюз','Западная мембрана отзывается на два удара.','Я здесь.',{noLabel:true,w:30,h:244}));
+  [[172,192,'Ядро пульса'],[260,900,'Ключ фазы'],[821,259,'Нить эха']].forEach(([x,y,role],j)=>people.push(actor('А0'+(j+1),'',role,x,y,45,0,0,'Вход фильтра · Т04','По этому каналу сигнал идёт к центральному терминалу.','Слышишь?',{noLabel:true,w:80,h:92,input:j,action:'Послать импульс'})));
+  lines.push(['..#//','Можно я','не договорю?'],['%#','Можно.'],['~/','Ты здесь?'],['$$','Тук.*тук.//']);
+  slots.push([404,260],[777,600],[386,797],[508,889],[322,409],[635,219],[820,690]);
+ }
+}
+
 const spore=people[3];
 const [player,patrol,judge]=people;
 for(const p of people){
- const l=document.createElement('div'); l.className=p===spore||(counter&&p===people[2])?'name organic':'name';
- l.innerHTML='<b>'+p.id+'</b><span><strong>'+p.name+'</strong>\n'+p.info+'</span>';$('.labels').append(l);p.label=l;if(counter&&p===people[0])l.hidden=true;
+ const l=document.createElement('div'); l.className=(voice?p.organic:p===spore||(counter&&p===people[2]))?'name organic':'name';
+ l.innerHTML='<b>'+p.id+'</b><span><strong>'+p.name+'</strong>\n'+p.info+'</span>';$('.labels').append(l);p.label=l;if(((voice||counter)&&p===people[0])||p.noLabel)l.hidden=true;
 }
 let scale,ratio;
 function resize(){
@@ -361,11 +437,12 @@ function impulse(f){
 }
 // Planar, active elastic rods. Positions and velocities live in room space.
 // The body drives the root only. No particle follows a prescribed path.
-const waterEdge=counter?[[43,287],[206,124],[365,124],[408,83],[608,83],[651,124],[852,124],[953,225],[953,301],[933,282],[933,734],[897,791],[692,791],[648,835],[648,933],[368,933],[368,835],[324,791],[205,791],[63,649],[83,609],[83,406],[43,343]]:loom?[[63,225],[164,124],[306,124],[347,83],[669,83],[710,124],[832,124],[913,205],[913,327],[933,347],[933,669],[852,750],[690,750],[648,792],[648,933],[368,933],[368,792],[326,750],[164,750],[63,649],[63,629],[83,610],[83,406],[63,386]]:[[63,236],[134,165],[383,165],[408,140],[408,83],[590,83],[646,121],[768,121],[913,266],[913,327],[933,347],[933,669],[912,690],[912,849],[849,912],[690,912],[669,933],[181,933],[124,876],[124,792],[63,731],[63,712],[83,692],[83,324],[63,304]];
+const waterEdge=voice?{"05":[[81,406],[61,366],[61,285],[143,203],[265,203],[305,163],[305,122],[346,81],[671,81],[731,61],[825,155],[793,201],[793,242],[833,285],[897,285],[914,302],[914,326],[935,347],[935,671],[894,712],[894,874],[813,955],[669,955],[649,935],[366,935],[345,955],[305,915],[305,794],[265,752],[163,752],[61,650],[81,610]],"07":[[81,406],[61,366],[163,264],[305,264],[345,224],[345,142],[406,81],[610,81],[671,142],[671,224],[711,264],[853,264],[955,366],[935,406],[935,610],[955,650],[914,691],[812,691],[752,752],[752,854],[650,955],[630,935],[386,935],[366,955],[264,854],[264,752],[204,691],[102,691],[61,650],[81,610]],"12":[[81,406],[61,366],[122,305],[122,141],[202,61],[345,61],[366,81],[650,81],[670,81],[690,102],[914,102],[935,123],[935,609],[888,656],[888,737],[790,835],[660,835],[610,885],[610,934],[589,935],[426,935],[406,955],[203,955],[122,874],[122,711],[61,650],[81,610]]}[field]:counter?[[43,287],[206,124],[365,124],[408,83],[608,83],[651,124],[852,124],[953,225],[953,301],[933,282],[933,734],[897,791],[692,791],[648,835],[648,933],[368,933],[368,835],[324,791],[205,791],[63,649],[83,609],[83,406],[43,343]]:loom?[[63,225],[164,124],[306,124],[347,83],[669,83],[710,124],[832,124],[913,205],[913,327],[933,347],[933,669],[852,750],[690,750],[648,792],[648,933],[368,933],[368,792],[326,750],[164,750],[63,649],[63,629],[83,610],[83,406],[63,386]]:[[63,236],[134,165],[383,165],[408,140],[408,83],[590,83],[646,121],[768,121],[913,266],[913,327],[933,347],[933,669],[912,690],[912,849],[849,912],[690,912],[669,933],[181,933],[124,876],[124,792],[63,731],[63,712],[83,692],[83,324],[63,304]];
 function repelWall(n){
  if(loom&&n.x>110&&n.x<900&&n.y>160&&n.y<725)return;
  if(counter&&n.x>160&&n.x<865&&n.y>200&&n.y<740)return;
- if(!counter&&!loom&&n.x>150&&n.x<865&&n.y>168&&n.y<907)return;
+ if(voice&&n.x>177&&n.x<837&&n.y>335&&n.y<640)return;
+ if(!voice&&!counter&&!loom&&n.x>150&&n.x<865&&n.y>168&&n.y<907)return;
  let inside=false,best=Infinity,X,Y;
  for(let i=0,j=waterEdge.length-1;i<waterEdge.length;j=i++){
   const [a,b]=waterEdge[j],[x,y]=waterEdge[i],dx=x-a,dy=y-b;
@@ -378,7 +455,7 @@ function repelWall(n){
 }
 function animateArms(p,dt,t){
  const hero=p===player,h=hero?heading:p.angle;
- const root=loom&&!hero?(p===spore?28:43):(hero?bodies[0].poles[1][0]:43)*stretch(hero?0:1);
+ const root=voice&&!hero?p.root:loom&&!hero?(p===spore?28:43):(hero?bodies[0].poles[1][0]:43)*stretch(hero?0:1);
  const forwardX=-sin(h),forwardY=cos(h);
  const x=p.x+root*forwardX,y=p.y+root*forwardY;
  const dh=h-(p.lastAngle??h),dx=p.x-(p.lastX??p.x),dy=p.y-(p.lastY??p.y);
@@ -477,7 +554,7 @@ function animateArms(p,dt,t){
    }
    if(pass%4===3)for(let j=7;j<=segments;j++){
     const n=q[j],dx=n.x-p.x,dy=n.y-p.y;
-    const d=Math.sqrt(dx*dx+dy*dy)||1,r=hero?root:loom?24:31;
+    const d=Math.sqrt(dx*dx+dy*dy)||1,r=hero?root:voice?p.root-2:loom?24:31;
     if(d<r){n.x=p.x+r*dx/d;n.y=p.y+r*dy/d}
     repelWall(n);
     limitEnvelope(n,j)
@@ -719,6 +796,8 @@ if(counter){
   const [x,y]=sampleTrail(q.d-9),[X,Y]=sampleTrail(q.d+9);
   q.restAngle=atan2(Y-y,X-x)
  }
+}
+if(counter||air){
  for(const [i,[x,y,r]] of [[-14.0,-27.09,1.778],[-7.02,-32.04,1.778],[-0.03,-33.69,1.778],[6.95,-32.04,1.778],[13.94,-27.09,1.778],[-17.18,-15.91,5.397],[-21.62,2.51,5.397],[-17.18,19.02,5.397],[17.11,-15.91,5.397],[21.56,2.51,5.397],[17.11,19.02,5.397],[19.54,9.38,4.648],[20.81,0.49,4.648],[19.54,-7.77,4.648],[11.28,23.35,4.648],[15.09,16.36,4.648],[4.3,27.16,4.648],[11.28,19.54,4.648],[-0.15,-23.01,4.648],[10.01,-20.47,4.648],[-5.86,-23.01,4.648],[-12.85,-18.56,4.648],[-16.66,-10.94,4.648],[-19.2,-3.96,4.648],[-18.56,3.03,4.648],[-17.93,10.01,4.648],[-13.48,19.54,4.648],[-2.05,26.52,4.648],[6.2,23.98,4.648],[-10.31,24.62,4.648],[-8.4,21.44,4.648],[6.2,17.0,4.648],[13.19,13.19,4.648],[-5.86,17.0,4.648],[-0.78,20.17,4.648],[-14.12,15.09,4.648],[-14.92,7.31,5.118],[15.73,6.84,4.648],[-16.66,1.12,4.648],[17.0,0.49,4.648],[15.73,-10.31,4.648],[13.19,-16.02,4.648],[4.93,-23.01,4.648],[9.38,10.01,4.648],[-8.57,10.48,5.118],[0.16,10.95,5.588],[-8.57,-18.73,5.118],[-0.48,-20.8,5.588],[7.94,-18.09,5.118],[12.15,-11.98,4.883],[-13.25,-12.61,4.883],[-5.16,-12.14,5.353],[3.73,-12.14,5.353],[-13.25,2.3,4.883],[13.42,1.99,4.883],[4.06,2.46,5.353],[-4.83,2.46,5.353],[17.63,-5.23,4.648],[-16.02,-5.23,4.648],[9.21,-4.76,5.118],[-8.57,-4.76,5.118],[-0.03,-4.48,5.588]].entries()){
   echo.push({x,y,r,rate:.27+.22*(.5+.5*sin(i*38.41)),phase:(i*.61803399)%1,amp:.12+.09*(.5+.5*cos(i*27.3))})
  }
@@ -916,7 +995,275 @@ function drawCounter(t){
  }
  drawSeed(t)
 }
+// These scene studies keep their playback state when the left rail switches rooms.
+const m=playback;
+const tips=choir?[[49.3,17.9,68.9,-68.8,96.8,-72.5],[37.9,-42.1,88.6,-1.7,110.8,-54.4],[79.1,21.6,57.8,-26.7,103.7,-31.6],[78.1,9.2,25.5,-88.3,119.2,-100.2],[46.2,-47.5,66.4,-88.7,140.1,-54.8],[80.8,19.4,68.9,-89.2,136.0,-35.6],[90.5,30.5,83.2,-145.1,216.4,-62.5],[65.0,-114.3,130.7,6.7,182.1,-51.9],[99.6,-11.6,88.3,-129.9,162.8,-101.4],[80.2,-37.6,97.4,116.3,191.0,70.3],[66.0,54.0,119.2,-23.7,176.8,45.7],[102.8,-37.0,72.8,115.3,148.0,82.7],[64.3,-45.4,134.2,77.2,211.8,0.2],[88.6,74.2,131.6,-47.2,232.8,-16.8],[91.5,8.7,137.7,83.6,190.7,23.2],[64.0,-74.8,86.9,57.4,166.4,57.0],[74.6,12.5,102.3,-48.6,152.0,24.1],[85.6,-46.6,49.9,77.1,142.3,63.7],[44.9,-115.2,118.2,26.2,202.3,-59.0],[82.0,0.6,86.9,-121.1,173.5,-73.3],[95.4,-96.3,113.0,21.0,180.6,-25.3],[62.5,-84.6,84.3,35.9,139.6,-46.5],[95.0,20.3,70.5,-61.0,125.7,7.6],[56.8,-69.0,83.1,41.5,135.5,-17.4]]:null;
+if(voice)for(const p of people.slice(1))if(p.root){
+ const lengths=p===spore?[101,103,112,83,94]:air?[100,86,124,91,97]:choir?[83,69,76]:[63,77,64];
+ p.arms=lengths.map((len,i)=>limb(len,(1-2*i/(lengths.length-1))*(mic&&p!==spore?.35:1.04),i*1.65+.3))
+}
+const beatLength=1.28;
+function pulse(t){return t<0||t>1?0:smooth(t/.18)*(1-smooth((t-.18)/.82))}
+function activate(p){
+ if(air){
+  if(!p.tape){m.order='';m.last=time;return 'Перемотка. Порядок чтения 02 → 03 → 01.'}
+  if(m.order==='231')return 'Три ленты прочитаны. Нить эха собрана.';
+  m.last=time;
+  const trial=m.order+p.tape;
+  if(!'231'.startsWith(trial)){m.order='';return 'Разрыв дорожки. Начни со второй ленты.'}
+  m.order=trial;
+  return trial==='231'?'Нить эха собрана. Слышен свист на вдохе.':'Считано '+trial.length+' из 3. '+p.line
+ }
+ if(choir){
+  if(Math.floor(time/beatLength)%8===7)m.separate=true;
+  return m.separate?'«Папа, я просто вдохнула». Восьмой голос отделён.':'Сейчас звучит Хор. Дождись отдельного импульса бутона.'
+ }
+ if(p.input!==undefined){m.last=time;m.channel=p.input;m.read.add(p.input);return 'Сигнал передан на Т04.'}
+ m.started=performance.now();m.quiet=false;
+ return 'Микрофон открыт. Семь секунд тишины.'
+}
+function restartSilence(){
+ if(mic&&!stage.hidden&&m.started>=0&&!m.quiet)m.started=performance.now()
+}
+if(mic){
+ stage.addEventListener('pointerdown',restartSilence,true);
+ window.addEventListener('keydown',restartSilence,true)
+}
+function updateVoices(dt,t){
+ if(air){
+  patrol.x=619+39*sin(t*.31)+12*sin(t*.81);
+  patrol.y=363+21*sin(.53*t)+7*sin(t*1.33);
+  patrol.angle=.22*sin(.54*t)+.06*sin(1.43*t)
+ }else if(choir){
+  patrol.x=508+8*sin(.27*t);patrol.y=488+6*sin(.4*t);
+  judge.y=584+6*sin(.77*t);judge.angle=.1*sin(.65*t)
+ }else{
+  patrol.y=428+4*sin(1.1*t);patrol.angle=.09*sin(.61*t);
+  spore.x=654+24*sin(.37*t);spore.y=694+16*sin(.59*t);spore.angle=.15*sin(.71*t);
+ }
+ for(let i=1;i<people.length;i++){
+  const p=people[i];if(!p.root)continue;
+  p.beat+=dt*.48;p.rudder=p.angle*.7;
+  animateArms(p,dt,t)
+ }
+}
+// Local pen primitives. The sphere sprites and the depth test come from the Judge.
+function line(x,y,X,Y,color=ink,width=.72){
+ c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=width;c.stroke()
+}
+function panel(x,y,w,h,r=4,fill='#f0f0f0'){
+ c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();c.strokeStyle=ink;c.lineWidth=.72;c.stroke()
+}
+function printAt(str,x,y,size=8.5,color=ink){
+ c.fillStyle=color;c.font='bold '+size+'px Arial';c.textAlign='left';c.fillText(str,x,y)
+}
+function fieldRing(rise){
+ oval(0,0,47.4+rise,null,'#ff63009c',.68);
+ oval(0,0,38.35+rise*.35,null,orange,.73)
+}
+function orbitBody(r,parts){
+ parts.push([0,0,0,r,gray]);paintSpheres(parts.sort((a,b)=>a[2]-b[2]),0,0,r)
+}
+function belt(x,y,rx,ry,front,width){
+ for(const [w,color] of [[width+1.35,ink],[width,'#d2d2d2']]){
+  c.beginPath();c.ellipse(x,y,rx,ry,0,front?0:pi,front?pi:tau);
+  c.lineWidth=w;c.strokeStyle=color;c.stroke()
+ }
+}
+function drawScanner(t){
+ const p=patrol,scan=sin(t*1.26),y=4+12*scan;
+ tails(p);c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.lineCap='round';
+ disc(0,24,14.28);belt(0,y,36,13,false,9.5);disc(0,0,28.57,33.65);
+ belt(0,y,36,13,true,9.5);
+ const glint=cos(1.26*t)*.95;
+ oval(32*glint,y+13*Math.sqrt(1-glint*glint),1.6,orange,null);c.restore()
+}
+function bud(p,t,strong){
+ const bounce=choir?strong:pulse((t%3.3)/1.4);
+ tails(p);c.save();c.translate(p.x,p.y);c.rotate(p.angle);
+ fieldRing(6*bounce);c.scale(1+.1*bounce,1+.1*bounce);
+ if(choir){
+  c.rotate(.19*t+.12*sin(t));
+  for(let i=0;i<6;i++){
+   const a=tau*i/6,d=19.7+4*bounce;
+   disc(d*cos(a),d*sin(a),11.1);disc(24*cos(a+pi/6),24*sin(a+pi/6),4.13)
+  }
+  disc(0,0,16.83);
+  for(let i=0;i<5;i++)disc(15.6*sin(i*tau/5),-15.6*cos(i*tau/5),4.13);
+  disc(0,0,4.13);if(bounce>.01)oval(0,0,4*bounce,orange,null)
+ }else{
+  for(const sign of [-1,1])disc(sign*(13.4+3*pulse(((t+.2*sign+3.3)%3.3)/1.4)),.6,12.38);
+  disc(0,-5.75,16.2);disc(4*sin(.84*t),-9.5+2*cos(t),6.67)
+ }
+ c.restore()
+}
+// Eight bellows compress on seven shared beats. On the eighth, only
+// the small bud answers. A travelling bend runs out along each filament.
+function drawChoir(t){
+ const cycle=t/beatLength,beat=Math.floor(cycle)%8,u=cycle%1;
+ const common=beat<7?pulse(u):0;
+ const solo=beat===7?pulse(u):0;
+ c.save();c.translate(patrol.x,patrol.y);c.rotate(.042*sin(t*.42));c.lineCap='round';
+ for(let i=0;i<8;i++){
+  const a=.245+i*pi/4,load=beat<7?pulse(u-.009*i):0;
+  const d=151+12*load+3.5*sin(t*.94-i*.88);
+  c.save();c.rotate(a+.036*sin(t*.77+i));
+  c.beginPath();
+  for(let j=0;j<3;j++){
+   const [x1,y1,x2,y2,x3,y3]=tips[i*3+j],ph=i*1.12+j*2.15;
+   const wave=(f)=>f*(19*sin(t*1.48+ph-5*f)+8*sin(t*2.15-i*.7-8*f)+16*pulse(u-.45*f)*(beat<7?1:0));
+   c.moveTo(d,0);c.bezierCurveTo(d+x1,y1+wave(.3),d+x2-8*load,y2+wave(.68),d+x3-12*load+6*sin(t+ph),y3+wave(1))
+  }
+  c.strokeStyle='#a26a9540';c.lineWidth=1.55;c.stroke();
+  c.strokeStyle=ink;c.lineWidth=.69;c.stroke();
+  disc(d,0,13);disc(d-21,4,21.27);
+  c.save();c.translate(d-33,3);c.rotate(-pi/2);
+  belt(0,0,30.5,12,false,5);disc(0,-7,28.89);belt(0,0,30.5,12,true,5);c.restore();
+  c.translate(95+6*load,0);
+  const satellites=[];
+  for(let k=0;k<8;k++){
+   const v=k*pi/4+(.31+.025*i)*t*(i%2?1:-1);
+   satellites.push([5+17*cos(v),35*sin(v),36*cos(v),7.3,gray])
+  }
+  orbitBody(35.88,satellites);c.restore()
+ }
+ for(let j=0;j<8;j++)disc(76*cos(.61+j*pi/4),76*sin(.61+j*pi/4),18.73);
+ c.scale(1+.036*common,1+.036*common);
+ disc(0,0,81.6);
+ for(let j=0;j<8;j++){
+  const a=.21+j*pi/4-.106*t;
+  disc(69*cos(a),69*sin(a),20.64)
+ }
+ for(let j=0;j<12;j++){
+  const a=j*pi/6+.154*t,d=37+10*sin(j*2.4+.67*t);
+  disc(d*cos(a),d*sin(a),9.2)
+ }
+ disc(-4,1,28.26);
+ if(common){c.globalAlpha=.44*common;oval(-4,1,28+48*u,null,orange,1.3)}
+ c.restore();
+ bud(judge,t,m.separate?pulse((t%2.1)/1.5):solo);
+ c.save();
+ if(!m.separate){
+  for(let i=0;i<8;i++){
+   const lit=beat===i;
+   oval(789+12*i,650,lit?3.3:2,lit?orange:'#f0f0f0',i===7?orange:ink,.65)
+  }
+  if(beat===7){
+   c.globalAlpha=1-smooth(u);oval(judge.x,judge.y,52+22*u,null,orange,1.3);
+   c.globalAlpha=1;printAt('08  /  ВДОХ',803,668,10,orange)
+  }
+ }else printAt('08   /   «Я ПРОСТО ВДОХНУЛА»',750,654,9,orange);
+ c.restore()
+}
+function deck(t){
+ const p=air?spore:judge;
+ c.save();c.translate(p.x,p.y);
+ panel(-112,-68,224,142,8,'#d3d3d6');panel(-112,-71,224,142,8);
+ line(-112,-44,112,-44);line(-112,41,112,41);
+ for(const x of [-106,106])for(const y of [-65,65]){
+  oval(x,y,2.7,null,ink,.6);line(x-1,y-1,x+1,y+1)
+ }
+ printAt(air?'T03     /     MEMORY SPOOL':'T04     /     CODE FILTER',-96,-54,9);
+ printAt('18.'+field,57,-54,8);
+ if(air){
+  panel(-97,-36,194,68,6,'#e8e8ea');
+  const wind=1.48*t+.34*sin(t*1.66)+3*smooth((t-m.last)/1.4);
+  for(const side of [-1,1]){
+   c.save();c.translate(59*side,-2);c.rotate(wind+side*.16*sin(2*t));
+   oval(0,0,28,'#f0f0f0');oval(0,0,22,'#d3d3d6');oval(0,0,5,ink);oval(0,0,2.4,orange,null);
+   for(let j=0;j<6;j++)oval(15*cos(j*pi/3),15*sin(j*pi/3),4.15,'#f0f0f0');
+   c.restore()
+  }
+  panel(-23,-14,46,24,1);
+  for(let j=-9;j<=9;j++)line(2*j,-11,2*j,7,Math.floor(t*13)%19===j+9?orange:ink,j%3?1:1.75);
+  printAt(m.order==='231'?'A03    /    ECHO STRAND': 'READ  3  TAPES    /    GET  ECHO STRAND',-99,58,8)
+ }else{
+  for(let j=0;j<3;j++){
+   const y=(j-1)*23;
+   for(const r of [10,7,3])oval(-81,y,r,r===3?orange:'#e0dfe3');
+   line(-71,y,-50,y);line(-50,y,-26,0);
+   c.beginPath();for(let x=0;x<=70;x++){
+    const Y=14*sin(x*.117+j*tau/3-t*1.55)*min(1,x/8);
+    c.lineTo(x-26,Y)
+   }c.strokeStyle=ink;c.lineWidth=.76;c.stroke();
+   const k=(t*28+j*24)%70;oval(k-26,14*sin(k*.117+j*tau/3-t*1.55)*min(1,k/8),1.45,orange,null)
+  }
+  oval(67,0,26,'#f0f0f0');oval(67,0,21.5,null,orange,.65);
+  for(let i=0;i<6;i++)disc(67+11*cos(i*pi/3+t*.47),11*sin(i*pi/3+t*.47),6);
+  disc(67,0,6.6);
+  const elapsed=m.started<0?0:(performance.now()-m.started)/1000;
+  if(elapsed>=7&&!m.quiet){m.quiet=true;if(focus===p){note.hidden=false;note.textContent='«Я не соглашалась. И папа видел, что рычаг красный». ';position()}}
+  if(m.started>=0)line(-96,42,-96+192*min(1,elapsed/7),42,orange,1.65);
+  printAt(m.quiet?'Я НЕ СОГЛАШАЛАСЬ.':m.started>=0?'ТИШИНА    /    '+max(0,7-elapsed).toFixed(1)+' СЕК.':'MERGE  3  RELICS    /    GET  PURE SEED',-96,58,8.2)
+ }
+ for(let i=0;i<3;i++)oval(52+10*i,56,2.25,(air?i<m.order.length:m.read.has(i))||i===Math.floor(t*1.8)%3?orange:'#f0f0f0');
+ c.restore()
+}
+function relic(t){
+ c.save();c.translate(air?406:427,air?569:671);
+ const ready=air?m.order==='231':m.quiet;
+ c.setLineDash([2,3]);oval(0,0,46+1.8*sin(t*2),null,orange,.65);c.setLineDash([]);
+ for(const x of [-1,1])for(const y of [-1,1]){
+  line(46*x,46*y,33*x,46*y);line(46*x,46*y,46*x,33*y)
+ }
+ oval(0,0,39,null,orange,ready?1.7:.6);
+ if(air){
+  for(const y of [-30,30])panel(-15,y-2,30,4,2,'#d2d2d2');
+  for(let sign of [1,-1]){
+   c.beginPath();
+   for(let y=-28;y<=28;y++)c.lineTo(sign*12*sin(y*.195-t*1.25),y);
+   c.strokeStyle=ink;c.lineWidth=.75;c.stroke()
+  }
+  for(let j=0;j<8;j++){
+   const y=j*7-24.5,x=12*sin(.195*y-t*1.25);
+   line(-x,y,x,y);disc(-x,y,2.6);disc(x,y,2.6);
+   if(j===Math.floor(t*4)%8)oval(x,y,2,orange,null)
+  }
+ }else{
+  for(let j=0;j<8;j++){
+   const a=j*pi/4+.34*t;disc(18*cos(a),18*sin(a),10);
+   disc(14*cos(a+.35),14*sin(a+.35),4)
+  }
+  oval(0,0,6+sin(t*2),orange)
+ }
+ c.restore()
+}
+function drawVoices(t){
+ if(choir){drawChoir(t);return}
+ if(air){
+  drawSeed(t);drawScanner(t);
+  for(const p of people.slice(5)){
+   const active=m.order.includes(String(p.tape));
+   c.save();c.translate(p.x,p.y);panel(-17,-11,34,22,3,active?'#ffdec7':'#d3d3d6');
+   for(const x of [-7,7]){
+    oval(x,-2,5.4,'#f0f0f0');oval(x,-2,1.8,ink);
+    line(x,-2,x+4*cos(t*2),-2+4*sin(t*2))
+   }
+   line(-9,8,9,8,orange,1.8);c.restore()
+  }
+ }else{
+  bud(patrol,t,0);drawSpore(t);
+  for(let j=0;j<5;j++){
+   c.beginPath();for(let k=0;k<=60;k++){
+    const u=k/60;
+    c.lineTo(173+sin(pi*u)*(11*sin(23*u+t*1.5+j*.58)+3*sin(7*t-u*6)),387+242*u)
+   }
+   c.strokeStyle=ink;c.lineWidth=.66;c.stroke()
+  }
+  const channels=[[[215,193],[449,193],[578,320],[578,416]],[[258,850],[258,570],[338,490],[390,490]],[[774,258],[703,258],[648,311],[648,480],[637,490],[623,490]]];
+  channels.forEach((path,j)=>{
+   const selected=m.channel===j&&t-m.last<2;
+   const d=(selected?(t-m.last)/2:(t*.22+j*.31)%1)*(path.length-1),k=Math.floor(d);
+   if(k<0||!path[k+1])return;
+   const [x,y]=path[k],[X,Y]=path[k+1];
+   oval(mix(x,X,d-k),mix(y,Y,d-k),selected?3:1.85,orange,null)
+  })
+ }
+ relic(t);deck(t)
+}
+
 function residents(dt,t){
+ if(voice){updateVoices(dt,t);return}
  if(counter){crawl(dt,t);return}
  if(loom){updateWorkshop(dt,t);return}
  // A pendulum under load. The wall anchor stays fixed while the head
@@ -928,7 +1275,7 @@ function residents(dt,t){
  judge.x=855-length*cos(.779-swing);
  judge.y=207+length*sin(.779-swing);
 }
-const voices=counter?[
+const voices=voice?lines:counter?[
  ['%+@..//','..*<%Раз#..','..Это труба...','//'],['+*','%?Тук.+#'],['&+','&%Тук.//'],
  ['&+03$$','^$..*Дважды*это я.%','%+Ты ещё там?..//','..<%']
 ]:loom?[
@@ -944,15 +1291,15 @@ const voices=counter?[
  ['// 72 +','..У вас осталась','одна подпись.>>','*%//'],
  ['>> D08','..Дважды — это я.','+@&+']
 ];
-const zones=counter?[[767,191],[731,370],[808,386],[304,726],[288,266],[439,572],[620,268]]:loom?[[692,193],[802,402],[735,661],[524,179],[477,383],[160,367],[564,556],[784,222],[234,664]]:[[230,318],[702,662],[315,813],[527,205],[798,762],[504,683],[219,443],[650,839],[258,226]];
+const zones=voice?slots:counter?[[767,191],[731,370],[808,386],[304,726],[288,266],[439,572],[620,268]]:loom?[[692,193],[802,402],[735,661],[524,179],[477,383],[160,367],[564,556],[784,222],[234,664]]:[[230,318],[702,662],[315,813],[527,205],[798,762],[504,683],[219,443],[650,839],[258,226]];
 function signals(t){
  c.save();c.textAlign='center';c.textBaseline='middle';
  const size=max(8,9/scale);c.font=size+'px "Roboto Mono",monospace';
  let tick=Math.floor(t*13);
- for(let i=0;i<(counter?4:3);i++){
+ for(let i=0;i<(counter||voice?4:3);i++){
   const clock=t+i*1.83+1.3, cycle=Math.floor(clock/10),life=clock%10;
   let a=clamp(min(life/1.1,(7.9-life)/1.4),0,1);if(!a)continue;
-  const [x,y]=zones[(i+cycle*4)%zones.length],lines=voices[(i+cycle*2)%voices.length];
+  const [x,y]=zones[(i+cycle*4)%zones.length],lines=voices[(i+cycle*(voice?1:2))%voices.length];
   const fade=clamp((hypot(player.x-x,player.y-y)-45)/55,0,1);
   c.fillStyle=ink;c.globalAlpha=a*(.49+.07*sin(t*2+i))*fade;
   lines.forEach((s,j)=>{
@@ -963,7 +1310,7 @@ function signals(t){
  c.restore()
 }
 // Inset navigable polygon keeps the centre of the capsule off the walls.
-const boundary=counter?[[65,297],[215,146],[374,146],[418,105],[598,105],[642,146],[843,146],[911,214],[911,737],[880,769],[683,769],[626,826],[626,911],[390,911],[390,826],[333,769],[214,769],[86,641],[105,619],[105,396],[65,333]]:loom?[[85,242],[174,146],[315,146],[356,105],[660,105],[701,146],[822,146],[891,214],[891,336],[911,356],[911,660],[843,728],[681,728],[626,783],[626,911],[390,911],[390,783],[335,728],[173,728],[85,640],[105,620],[105,396],[85,376]]:[[85,312],[85,245],[143,187],[392,187],[430,149],[430,105],[598,105],[637,143],[759,143],[891,275],[891,336],[911,356],[911,660],[890,681],[890,840],[840,890],[681,890],[636,911],[376,911],[190,911],[146,867],[146,783],[85,722],[105,700],[105,316]];
+const boundary=voice?{"05":[[105,400],[85,360],[85,295],[153,227],[275,227],[329,173],[329,132],[356,105],[675,105],[725,88],[794,158],[769,193],[769,251],[823,309],[887,309],[890,312],[890,336],[911,357],[911,661],[870,702],[870,864],[803,931],[679,931],[659,911],[356,911],[345,921],[329,905],[329,784],[275,728],[173,728],[90,645],[105,616]],"07":[[105,400],[90,371],[173,288],[315,288],[369,234],[369,152],[416,105],[600,105],[647,152],[647,234],[701,288],[843,288],[926,371],[911,400],[911,616],[926,645],[904,667],[802,667],[728,742],[728,844],[650,921],[640,911],[376,911],[366,921],[288,844],[288,742],[214,667],[112,667],[90,645],[105,616]],"12":[[105,400],[90,371],[146,315],[146,151],[212,85],[335,85],[356,105],[650,105],[660,105],[680,126],[904,126],[911,133],[911,599],[864,646],[864,727],[780,811],[650,811],[586,875],[586,911],[588,911],[416,911],[396,931],[213,931],[146,864],[146,701],[90,645],[105,616]]}[field]:counter?[[65,297],[215,146],[374,146],[418,105],[598,105],[642,146],[843,146],[911,214],[911,737],[880,769],[683,769],[626,826],[626,911],[390,911],[390,826],[333,769],[214,769],[86,641],[105,619],[105,396],[65,333]]:loom?[[85,242],[174,146],[315,146],[356,105],[660,105],[701,146],[822,146],[891,214],[891,336],[911,356],[911,660],[843,728],[681,728],[626,783],[626,911],[390,911],[390,783],[335,728],[173,728],[85,640],[105,620],[105,396],[85,376]]:[[85,312],[85,245],[143,187],[392,187],[430,149],[430,105],[598,105],[637,143],[759,143],[891,275],[891,336],[911,356],[911,660],[890,681],[890,840],[840,890],[681,890],[636,911],[376,911],[190,911],[146,867],[146,783],[85,722],[105,700],[105,316]];
 function inside(x,y){
  let ok=false;
  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
@@ -1086,7 +1433,7 @@ function move(dt,t){
  if(player.blocked>.32&&target&&!waypoint){
   waypoint=(counter||loom)?[508,655]:[mix(player.x,508,.26),mix(player.y,508,.26)];player.blocked=0
  }
- if(counter){heading=integrate(player,heading,dt);animateArms(player,dt,t);water(player,dt,heading);return}
+ if(counter||voice){heading=integrate(player,heading,dt);animateArms(player,dt,t);water(player,dt,heading);return}
  if(pilot(patrol,t>restUntil?route[routeIndex]:null,patrol.angle,dt)){
   routeIndex=(routeIndex+1)%route.length;restUntil=t+1.6
  }
@@ -1128,13 +1475,18 @@ function show(p,pin=false){
  }
  function display(s){note.hidden=false;note.textContent=s}
  add('Осмотр',()=>display(p.detail));add('Реплика',()=>display('«'+p.line+'»'));
+ if(p.action)add(p.action,()=>display(activate(p)));
+ if(mic&&p===judge&&m.quiet)display('«Я не соглашалась. И папа видел, что рычаг красный».');
+ if(choir&&p===judge&&m.separate)display('«Папа, я просто вдохнула». Восьмой голос отделён.');
  if(p===player)add(target?'Стоп':'К центру',()=>{if(target){waypoint=target=null;closeMenu()}else swim(508,508)});
  else add('Подплыть',()=>approach(p));
  position()
 }
 $('header button').onclick=closeMenu;
 function coords(e){let r=stage.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]}
-function hit(x,y){if(counter){
+function hit(x,y){
+ if(voice)return people.find(p=>p.w?abs(p.x-x)<p.w/2&&abs(p.y-y)<p.h/2:hypot(p.x-x,p.y-y)<p.r+5);
+ if(counter){
  if(hypot(player.x-x,player.y-y)<44)return player;
  if(hypot(judge.x-x,judge.y-y)<46)return judge;
  const joint=chain.find(q=>hypot(q.x-x,q.y-y)<q.r+6);
@@ -1153,6 +1505,7 @@ stage.addEventListener('click',e=>{
  if(box.contains(e.target))return;
  let xy=coords(e),p=hit(...xy);
  if(p===player){if(pinned&&focus===player)closeMenu();else show(p,true)}
+ else if(p?.action){show(p,true);note.hidden=false;note.textContent=activate(p);position()}
  else if(p)approach(p);
  else swim(...xy)
 });
@@ -1169,13 +1522,22 @@ function draw(t){
   c.globalAlpha=.7;oval(x,y,8+2*sin(5*t),null,orange,.7);c.restore();
  }
 
- if(counter){drawCounter(t)}
+ if(voice)drawVoices(t);
+ else if(counter){drawCounter(t)}
  else if(loom){drawKeeper(t);drawShuttle(t);drawSpore(t)}
  else{tails(patrol);body(1);body(2);cables(t)}
  drawPlayer(t);
 
  for(const p of people){
   let x=p.x+p.dx,y=p.y+p.dy;
+  if(voice){
+   if(!p.label.hidden){
+    if(air&&p===patrol&&x>684&&y>361)y=p.y-73;
+    if(hypot(player.x-x-36,player.y-y-12)<70)y=p.y+p.r+16;
+    p.label.style.transform='translate('+x*scale+'px,'+y*scale+'px)'
+   }
+   continue
+  }
   if(counter&&p===player)continue
   if(counter&&p===judge&&chain.some(q=>hypot(q.x-854,q.y-451)<q.r+65)){
    x=625;y=455;
@@ -1203,7 +1565,7 @@ function draw(t){
  if(focus&&!pinned&&pointer&&!box.matches(':hover')&&hit(...pointer)!==focus&&!leaveAt)leaveAt=t+.5;
  if(leaveAt&&t>leaveAt&&!pinned)closeMenu();
  if(focus){
-  c.save();c.setLineDash([2,4]);if(counter&&focus===patrol){for(const q of chain)oval(q.x,q.y,q.r+6,null,ink,.65)}else if(loom&&focus===judge){for(const y of [271,483])oval(325,y,115,null,ink,.9,85)}
+  c.save();c.setLineDash([2,4]);if(focus.w)c.strokeRect(focus.x-focus.w/2-5,focus.y-focus.h/2-5,focus.w+10,focus.h+10);else if(counter&&focus===patrol){for(const q of chain)oval(q.x,q.y,q.r+6,null,ink,.65)}else if(loom&&focus===judge){for(const y of [271,483])oval(325,y,115,null,ink,.9,85)}
   else oval(focus.x,focus.y,focus.r+12,null,ink,.9);c.restore()
  }
 }
@@ -1211,7 +1573,7 @@ let last,accumulator=0,raf;
 const stepTime=1/120;
 function frame(stamp){
  if(stage.hidden)return;
- if(last!==undefined)accumulator+=min(.085,(stamp-last)/1000);
+ if(last!==undefined)accumulator+=clamp((stamp-last)/1000,0,.085);
  last=stamp;
  while(accumulator>=stepTime){
   time+=stepTime;move(stepTime,time);accumulator-=stepTime;
@@ -1221,13 +1583,13 @@ function frame(stamp){
 move(0,0);
 return {
  start(){stage.hidden=false;last=undefined;resize();frame(performance.now())},
- pause(){cancelAnimationFrame(raf);closeMenu();pointer=null;stage.hidden=true}
+ pause(){if(mic&&!m.quiet)m.started=-1;cancelAnimationFrame(raf);closeMenu();pointer=null;stage.hidden=true}
 }
 }
 const instances=new Map();
 let active;
 function selectRoom(){
- const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.04';
+ const id=Array.from(document.querySelectorAll('#rooms a')).some(a=>a.hash===location.hash)?location.hash.slice(1):'18.05';
  const stage=document.querySelector('[data-room="'+id+'"]');
  active?.pause();stage.hidden=false;
  if(!instances.has(id))instances.set(id,createRoom(stage,id==='18.11'));

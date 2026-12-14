@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128.27" height="304.8" viewBox="0 0 128.27 304.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Membrane / end stops">
+<path id="Trace" d="M3.90625e-05 10.1599H87.3163C88.7435 10.1599 90.1192 10.694 91.1726 11.6571L111.76 30.4799" stroke-width="0.635" stroke="#241E49"/>
+<path id="Trace_2" d="M15.24 13.9699H86.7958C88.1431 13.9699 89.4353 14.5051 90.3879 15.4578L103.505 28.5749" stroke-width="0.635" stroke="#241E49"/>
+<rect id="Housing" x="97.4725" y="26.9874" width="26.67" height="6.985" rx="1.5875" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact" cx="101.6" cy="30.4799" r="1.27" fill="#241E49"/>
+<circle id="Contact_2" cx="119.38" cy="30.4799" r="1.27" fill="#241E49"/>
+<path id="Trace_3" d="M3.90625e-05 294.64H87.3163C88.7435 294.64 90.1192 294.106 91.1726 293.143L111.76 274.32" stroke-width="0.635" stroke="#241E49"/>
+<path id="Trace_4" d="M15.24 290.83H86.7958C88.1431 290.83 89.4353 290.295 90.3879 289.342L103.505 276.225" stroke-width="0.635" stroke="#241E49"/>
+<rect id="Housing_2" x="97.4725" y="270.827" width="26.67" height="6.985" rx="1.5875" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_3" cx="101.6" cy="274.32" r="1.27" fill="#241E49"/>
+<circle id="Contact_4" cx="119.38" cy="274.32" r="1.27" fill="#241E49"/>
+</g>
+</svg>

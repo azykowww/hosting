@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="163.83" height="247.015" viewBox="0 0 163.83 247.015" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 124">
+<g id="Group 117">
+<rect id="Housing" x="155.258" y="0.317558" width="8.255" height="14.605" rx="0.9525" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact" cx="159.385" cy="10.1601" r="1.27" fill="#241E49"/>
+<circle id="Contact_2" cx="159.385" cy="5.08012" r="1.27" fill="#241E49"/>
+</g>
+<g id="Group 115">
+<rect id="Housing_2" x="0.317637" y="232.093" width="8.255" height="14.605" rx="0.9525" fill="#D3D3D6" stroke-width="0.635" stroke="#241E49"/>
+<circle id="Contact_3" cx="4.44527" cy="236.855" r="1.27" fill="#241E49"/>
+<circle id="Contact_4" cx="4.44527" cy="241.935" r="1.27" fill="#241E49"/>
+</g>
+<path id="Connector / -4" opacity="0.2" d="M159.385 10.1601H85.0714C83.7241 10.1601 82.432 10.6953 81.4793 11.648L35.143 57.9843C34.1903 58.9369 33.6551 60.2291 33.6551 61.5764V226.278C33.6551 227.625 33.1199 228.917 32.1672 229.87L21.5901 240.447C20.6375 241.4 19.3453 241.935 17.998 241.935H4.44514" stroke-width="0.635" stroke="#241E49"/>
+<path id="Connector / 4" opacity="0.2" d="M159.385 5.08006H82.9672C81.6199 5.08006 80.3278 5.61527 79.3751 6.56796L30.063 55.8801C29.1103 56.8327 28.5751 58.1249 28.5751 59.4722V224.174C28.5751 225.521 28.0399 226.813 27.0872 227.766L19.4859 235.367C18.5332 236.32 17.2411 236.855 15.8938 236.855H4.44514" stroke-width="0.635" stroke="#241E49"/>
+</g>
+</svg>
