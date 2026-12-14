@@ -174,7 +174,9 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
  }
  function displayUnit(x,y,name,number,count){
   align(x,y);plate(-91,-41,182,82);line(-91,-14,91,-14);
-  printAt(name,-76,-24,10);panel(-80,-6,55,39,2,'#e7e7eb');
+  printAt(name,-76,-24,10);
+  if(press)printAt('v18',56,-24,9,ink);
+  panel(-80,-6,55,39,2,'#e7e7eb');
   const bits=[63,6,91,79,102,109,125,7,127,111];
   for(let k=0;k<2;k++){
    const digit=bits[Number(number[k])];
@@ -272,15 +274,50 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
   }
   oval(0,0,inner,paper);c.restore()
  }
+ // Tendrils share an inlet. Integrating heading along each strand keeps
+ // the whiskers supple without a corner at a moving control point.
+ const intake=mill?filamentPen(c,ink):null;
+ function feelScrap(t,age){
+  const bite=pulse((age-1.44)/.91);
+  for(let j=0;j<7;j++){
+   const lane=(j-3)/3,ph=1.86*j;
+   let x=365,y=467;
+   const length=151+20*sin(ph+1.14*t)+26*lane*lane;
+   for(let n=0;n<=58;n++){
+    const s=n/58;
+    if(n){
+     const u=(n-.5)/58;
+     const a=lane*(.56+.51*(1-u)**3)*(1-.55*bite)+.36*sin(2*t-8*u+ph)*u+
+       .22*sin(1.44*t-11*u+ph*.64)+u**3*(1.55*sin(t*1.54+ph-5*u)+.33*lane)+
+       .46*pulse((age-1.08-.32*(1-u))/.68)*(1-u*.6);
+     x-=length/58*cos(a);y+=length/58*sin(a)
+    }
+    intake.add(x,y,.27+.9*(1-s)**1.4)
+   }
+   intake.paint()
+  }
+ }
+ function discharge(t,age){
+  // One moving highlight and one capsule. The plate has no baked arrows.
+  for(let i=0;i<3;i++){
+   const x=662.66+i*9.525,y=466.96,col=Math.floor(t*3)%3===i?orange:ink;
+   line(x-4.45,y-7,x,y,col,1.52);line(x,y,x-4.45,y+7,col,1.52)
+  }
+  const moving=age>2&&age<2.6,refill=smooth((age-2.6)/.48);
+  const x=moving?630.28+80*smooth((age-2)/.6):630.28;
+  if(!moving&&refill===0)return;
+  align(x,466.96);if(!moving)c.scale(refill,refill);
+  oval(0,0,15.24,white,ink,.83);oval(0,0,12.06,'#e7e7eb',ink,.63);
+  line(-11.4,0,11.4,0);c.fillStyle=orange;c.beginPath();c.roundRect(-6.35,-1.9,12.7,3.8,1.27);c.fill();
+  for(const u of [-3.81,0,3.81])oval(u,6.35,1,ink,null);
+  c.restore()
+ }
  function drawMill(t){
   const u=t-feed,load=u>=2.6&&u<4.23?4:3;
   const crunch=pulse((u-1.6)/.72),phase=t*.33+.05*sin(2*t)+.21*smooth((u-1.6)/.7);
   displayUnit(315,183,'T07    /    SHREDDER',correct?'17':'0'+load,load);
   if(digits)printAt((correct?'03:17   /   STOP':digits.padEnd(4,'_')),245,241,10,orange);
-  for(let i=0;i<8;i++){
-   const k=i%4,side=i<4?-1:1,dy=side*(21+20*k),wave=15*sin(1.34*t+1.6*i);
-   curve([378,467+dy*.75],[[335+wave,467+dy*1.52,306,467+dy*.63,265,467+dy+wave],[249,467+dy+wave,229,467+dy-wave*.35,216+10*k,467+dy]],.8)
-  }
+  feelScrap(t,u);
   for(let j=0;j<39;j++){
    const v=(t*.21+j*.618)%1,x=179+v*176,y=460+sin(7.46*j+v*2)*85*(1-v);
    c.fillStyle='rgba(36,30,73,'+(.08+.17*sin(j*1.26)**2)+')';
@@ -308,27 +345,14 @@ function workshop({field,c,people,actor,lines,slots,ink,orange,disc,orbitBody,ov
    const age=(i*.382+.43*t)%1,dist=27*(1-age),a=i*2.9-t;
    c.fillStyle=i%4===0?orange:white;c.fillRect(dist*cos(a)-1,dist*sin(a)-1,3,3)
   }
-  c.restore();chevrons(663,468);
-  if(u>2&&u<2.6)roll(584+122*smooth((u-2)/.6),468);
+  c.restore();discharge(t,u);
   printAt('C04    /    LOAD    0'+load+' / 04',691,398,9);
   plate(691,406,122,122);panel(697,412,110,110,7,'#e7e7eb');
   const pickup=smooth((u-4.23)/.9);
   for(let k=0;k<4;k++)roll(729+(k%2)*45,445+Math.floor(k/2)*45,k<load);
   printAt('OUT    /    ALLOY  × 4',713,541,8);
   const p=carrier;tails(p);align(p.x,p.y,p.angle);
-  // Open orbit above the four cargo cells.
-  align(0,-57-3*grip);
-  const beads=[];
-  for(let i=0;i<9;i++){
-   const a=tau*i/9-t*.58;
-   beads.push([20*sin(a),10*cos(a),17.5*cos(a),4.2])
-  }
-
-  for(const [x,y,z,r] of beads.sort((a,b)=>a[2]-b[2])){
-   c.save();c.translate(x,y);const scale=1+z*.008;
-   c.scale(scale,scale);disc(0,0,r);c.restore()
-  }
-  c.restore();
+  align(0,-59-4*grip);spin(17.5,9,4.2,-t*.58);disc(0,-2,5.5);c.restore();
   panel(-46,-43,92,90,19,metal);
   for(const a of [-1,1])for(const b of [-1,1]){
    const y=b*(22+grip*2)+1;

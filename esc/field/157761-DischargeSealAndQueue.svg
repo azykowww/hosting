@@ -36,17 +36,4 @@
 <path id="Trace_32" d="M114.618 80.6451L115.888 83.1851" stroke-width="0.53975" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
 <path id="Trace_33" d="M120.332 38.7351L121.602 41.2751" stroke-width="0.53975" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
 <path id="Trace_34" d="M120.332 80.6451L121.602 83.1851" stroke-width="0.53975" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
-<path id="Trace_35" d="M89.2175 53.9751L93.6625 60.9601L89.2175 67.9451" stroke-width="1.524" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
-<path id="Trace_36" d="M98.7425 53.9751L103.188 60.9601L98.7425 67.9451" stroke-width="1.524" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
-<path id="Trace_37" d="M108.268 53.9751L112.713 60.9601L108.268 67.9451" stroke-width="1.524" stroke-linecap="round" stroke-linejoin="round" stroke="#FF510B"/>
-<g id="C04 / compressed alloy">
-<circle id="Capsule" cx="61.2775" cy="60.9601" r="15.24" fill="#F5F5F6" stroke-width="0.8255" stroke="#241E49"/>
-<circle id="Vesicle" cx="61.2773" cy="60.96" r="12.065" fill="#E7E7EB" stroke-width="0.635" stroke="#241E49"/>
-<path id="Seal" d="M49.8473 60.96H72.7073" stroke-width="0.635" stroke-linecap="round" stroke-linejoin="round" stroke="#241E49"/>
-<rect id="Plate_3" x="54.9273" y="59.055" width="12.7" height="3.81" rx="1.27" fill="#FF510B"/>
-<circle id="Contact" cx="57.4673" cy="67.31" r="0.79375" fill="#241E49" stroke-width="0.5715" stroke="#241E49"/>
-<circle id="Contact_2" cx="61.2773" cy="67.31" r="0.79375" fill="#241E49" stroke-width="0.5715" stroke="#241E49"/>
-<circle id="Contact_3" cx="65.0873" cy="67.31" r="0.79375" fill="#241E49" stroke-width="0.5715" stroke="#241E49"/>
-</g>
-</g>
-</svg>
+</g></svg>
