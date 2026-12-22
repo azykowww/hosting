@@ -10,7 +10,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.c
 $('form').onsubmit=e=>{
  e.preventDefault();
  const form=e.target.elements;
- location.href='https://wa.me/79859201909?text='+encodeURIComponent((e.target.hasAttribute('data-course')?'Здравствуйте! Меня зовут ':'Здравствуйте! Прошу рассчитать стоимость. ')+form.car.value+' — '+form.task.value);
+ location.href='https://wa.me/79169243470?s=t&text='+encodeURIComponent((e.target.hasAttribute('data-course')?'Здравствуйте! Меня зовут ':'Здравствуйте! Прошу рассчитать стоимость. ')+form.car.value+' — '+form.task.value);
 };
 all('.quote').forEach(el=>el.onclick=()=>{
  const parent=el.closest('tr,.preview,.box');
@@ -87,3 +87,4 @@ function drag(handle,panel,sign,action){
 }
 drag(dock,dock,-1,openContacts);
 drag($('#studio .grip'),modal,1,()=>modal.close());
+
