@@ -10,7 +10,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.c
 $('form').onsubmit=e=>{
  e.preventDefault();
  const form=e.target.elements;
- location.href='https://wa.me/79859201909?text='+encodeURIComponent('Здравствуйте! Прошу рассчитать стоимость. '+form.car.value+' — '+form.task.value);
+ location.href='https://wa.me/79859201909?text='+encodeURIComponent((e.target.hasAttribute('data-course')?'Здравствуйте! Меня зовут ':'Здравствуйте! Прошу рассчитать стоимость. ')+form.car.value+' — '+form.task.value);
 };
 all('.quote').forEach(el=>el.onclick=()=>{
  const parent=el.closest('tr,.preview,.box');
@@ -38,22 +38,52 @@ if($('.filters')){
  };
  $('.filters').oninput=filter;
 }
-if($('.preview')){
- const pic=$('.sample img'),name=$('.preview h3'),slider=$('.preview input');
- if(slider){
- slider.oninput=()=>{pic.style.opacity=1-slider.value/125;name.textContent='Затемнение · '+slider.value+'%'};
- slider.oninput();
- }else{
- const texture=$('.preview select');
- texture.onchange=()=>{
- const chip=$('.chosen');
- name.textContent=chip.title+' · '+texture.value;
- $('.sample').style.setProperty('--paint',chip.style.background);
- pic.style.filter=['contrast(1.15)','contrast(.94)','contrast(.73)'][texture.selectedIndex];
+const slider=$('.preview input');
+if(slider){
+ slider.oninput=()=>{
+  $('.sample img').style.opacity=1-slider.value/125;
+  $('.preview h3').textContent='Затемнение · '+slider.value+'%';
  };
- all('.chips button').forEach(b=>b.onclick=()=>{
- $('.chosen')?.classList.remove('chosen');b.classList.add('chosen');texture.onchange();
- });
- $('.chips button').click();
- }
+ slider.oninput();
 }
+all('.switches button').forEach(button=>button.onclick=()=>{
+ const group=button.dataset.group;
+ all('.switches button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ all('#raboty .card').forEach((card,i)=>card.hidden=group==='all'?i>=6:!card.classList.contains('c'+group));
+});
+const modal=$('#studio'),dock=$('.dock'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openContacts(){
+ if(modal.open)return;
+ toggle(false);
+ modal.showModal();
+ if(motion && modal.animate)modal.animate([{transform:'translateY(60px)',opacity:.25},{transform:'none',opacity:1}],{duration:225,easing:'ease-out'});
+}
+all('[data-open]').forEach(b=>b.onclick=openContacts);
+all('[data-dismiss],#studio .btn').forEach(b=>b.onclick=()=>modal.close());
+modal.addEventListener('click',e=>{
+ const rect=modal.getBoundingClientRect();
+ if(e.target===modal&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))modal.close();
+});
+function drag(handle,panel,sign,action){
+ let start,id,delta=0,block=false;
+ handle.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  start=e.clientY;id=e.pointerId;delta=0;block=false;
+ });
+ handle.addEventListener('pointermove',e=>{
+  if(id!==e.pointerId)return;
+  delta=Math.max(0,(e.clientY-start)*sign);
+  if(delta>6&&!block){handle.setPointerCapture(id);block=true}
+  if(block)panel.style.transform='translateY('+sign*Math.min(delta,sign<0?62:300)+'px)';
+ });
+ const end=e=>{
+  if(e.pointerId!==id)return;
+  id=null;panel.style.transform='';
+  if(e.type==='pointerup'&&delta>32)action();
+ };
+ handle.addEventListener('pointerup',end);
+ handle.addEventListener('pointercancel',end);
+ handle.addEventListener('click',e=>{if(block&&e.detail){e.preventDefault();e.stopImmediatePropagation();block=false}},true);
+}
+drag(dock,dock,-1,openContacts);
+drag($('#studio .grip'),modal,1,()=>modal.close());
