@@ -1258,6 +1258,119 @@ body,
  #intake header{height:54px}
 }
 @media(prefers-reduced-motion:reduce){#bios:after{animation:none}}
+/* The shell has one intrinsic width, including any external pockets. Artwork
+   gets the cell rectangle explicitly, even during image loading and zoom. */
+#shell #equipment #tissue{position:relative;display:block;height:auto;aspect-ratio:auto;box-sizing:border-box;isolation:isolate;min-width:0;min-height:0;flex:0 0 auto;overflow:hidden;padding:0}
+#tissue::before{content:'';display:block;padding-top:calc(500% / var(--across));pointer-events:none}
+#shell #equipment #tissue>*{position:absolute;box-sizing:border-box;min-width:0;min-height:0;max-width:100%;max-height:100%;margin:0;border-radius:0}
+#shell #equipment #tissue img.part{object-fit:contain;display:block}
+#shell #equipment #tissue button.payload{box-shadow:inset 0 0 0 1px #fff}
+#shell #equipment #tissue button.onReel{color:#44290e;background:#ffedc9;border-color:#da8f37}
+.miniTape{display:block;width:55%;margin:0 auto 2px;max-width:33px;aspect-ratio:1.75;border:1px solid currentColor;border-radius:3px;background:radial-gradient(circle at 26% 48%,currentColor 0 7%,transparent 10%),radial-gradient(circle at 74% 48%,currentColor 0 7%,transparent 10%),linear-gradient(#ec7e2a,#ec7e2a) center 88%/48% 1px no-repeat}
+#shell #tissue button.onReel{line-height:1;font-size:clamp(8px,.72vw,12px)}
+#shell .reelList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:9px 0}
+#shell .reelList button{padding:7px 3px;text-align:center;line-height:1.26;font-size:12px}
+#shell .reelList button:disabled{opacity:.5}
+#shell .reelList button.known{color:#9e3e00;background:#ffebda;border-color:#e28443}
+#shell .reelList button:hover:enabled{color:white;background:var(--ink)}
+#shell .chooseFight{border-color:var(--red);color:var(--red)}
+#shell .chooseFight:hover{background:#9e341c;color:white}
+#shell .phaseNote{font-size:12px;color:#973704;margin:8px 0;letter-spacing:.025em}
+#shell .tapeBrief{border-left:2px solid var(--orange);padding-left:12px;margin:12px 0;font-size:12px}
+#reelOverlay{position:fixed;inset:0;z-index:135;overflow:auto;background:radial-gradient(ellipse at 50% 32%,#26292fef,#0e0e12fb 80%);display:flex;padding:16px;align-items:safe center;justify-content:center;backdrop-filter:blur(7px);--tint:#ff970d;--rule:#55565a;--grey:#afafb2;--cyan:#a9eaff;color:#ececed;font:14px/1.35 var(--mono);overscroll-behavior:contain}
+#machine{background:#303033;border:1px solid #5b5c60;position:relative;width:min(864px,100%,max(684px,105dvh));box-shadow:0 24px 70px #0006;isolation:isolate}
+#machine header,#machine footer,.tapeNav,.tapeHead,.tapeTime,.matchInfo,.reelActions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#machine header,#machine footer{padding:12px 22px;background:#28282b}
+#machine header{border-bottom:1px solid var(--rule)}
+#machine footer{border-top:1px solid var(--rule)}
+#machine h2{margin:0;font:inherit;font-size:clamp(15px,2vw,20px);letter-spacing:-.03em}
+#machine h2 span,.tapeTime b,.matchInfo output{color:var(--tint)}
+#machine button{font:inherit;font-size:13px;border:1px solid #626368;background:transparent;color:inherit;padding:9px 14px;cursor:pointer;line-height:1.35}
+#machine button:hover:enabled,#machine button:focus-visible,#locator:focus-visible{outline:1px solid var(--cyan);outline-offset:2px;border-color:#c3dfec}
+#machine button:disabled{opacity:.45;cursor:default}
+#machine button.go{background:var(--tint);border-color:var(--tint);color:#1d1201}
+#machine .tapeHead button{padding:6px 9px;color:#d9d9d9;font-size:11px}
+#machine button.go:hover:enabled{background:#ffb13e}
+#reelPane{padding:16px 22px 10px}
+#machine .scope{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #141318}
+#machine .gold{height:clamp(156px,29vh,316px);background:#261603}
+#machine .blue{height:clamp(90px,13.55vh,148px);background:#17191e;touch-action:none;cursor:crosshair;outline:none}
+#machine .scope canvas,#machine .scope .testSrc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#machine .scope .testSrc{display:flex;overflow:hidden;align-items:center}
+#machine .scope img{display:block;height:100%;width:100%;object-fit:cover}
+#machine .testSrc>div{flex:0 0 20%;height:100%;overflow:hidden}
+#machine .blue .testSrc img{width:200.81%;height:100.25%;margin-left:-46.77%;max-width:none;object-fit:fill}
+#machine .scope .testSrc{opacity:.62;filter:brightness(.72)}
+#machine .scope:after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#00000010 0 1px,transparent 1px 3px)}
+#machine .tapeTime{position:absolute;left:15px;right:15px;top:11px;font-size:11px;color:#f6cb90;letter-spacing:.055em;z-index:4}
+#machine .tapeTime b{font-size:13px}
+#machine #reelCaption{position:absolute;bottom:0;left:0;right:0;font-size:clamp(12px,1.04vw,16px);color:#ffe8c8;padding:22px 15px 11px;background:linear-gradient(transparent,#241200df);z-index:3}
+.tapeNav{padding:15px 0;gap:9px}
+#machine .tapeNav button{background:#d9d9d9;border:1px solid #d9d9d9;color:#1b191a;padding:11px 15px;min-width:86px;font-size:14px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#machine .tapeNav button.selected{background:#ff9000;border-color:#ff9000}
+#machine .tapeNav button.matched{background:#293839;color:#aff2e9;border-color:#79aea8}
+#machine .tapeNav button span{font-size:12px}
+#machine .tapeNav button.audio{background:transparent;color:#e8e8ec;border-color:#656669;font-size:12px;margin-left:auto}
+#machine .matchInfo{padding:0 0 8px;color:#bbbcc2;font-size:11px;letter-spacing:.045em}
+#machine .matchInfo output{color:var(--cyan)}
+#locator .selection{position:absolute;top:0;bottom:0;left:0;width:20%;border-inline:2px solid #ffab4a;background:#ff960e24;box-shadow:inset 0 1px #ffbf78,inset 0 -1px #ffbf78;pointer-events:none}
+#locator .selection:before,#locator .selection:after{content:'';position:absolute;top:calc(50% - 13px);width:6px;height:26px;background:#ffae4e}
+#locator .selection:before{left:-3px}
+#locator .selection:after{right:-3px}
+#locator .locked{position:absolute;top:0;bottom:0;width:20%;pointer-events:none;background:#66d6ba23;border:1px solid #67e9d8bd;padding:3px 6px;color:#c5fff3;font-size:11px}
+#machine .trackScale{height:18px;background:repeating-linear-gradient(90deg,#777980 0 1px,transparent 1px 1.66666%) 0 0/100% 4px no-repeat;display:flex;justify-content:space-between;padding-top:6px;font-size:10px;color:#b5b6be}
+#machine #deckHelp{color:#d8d8dc;font-size:13px;line-height:1.4;flex:1}
+#machine #deckHelp.error{color:#ffb26d}
+#machine #deckHelp.ok{color:#a1e9d5}
+#machine #meterTip{letter-spacing:.095em}
+.reelActions{gap:7px;flex-shrink:0}
+#machine .rewardGlyph{position:absolute;inset:0;display:grid;place-items:center;z-index:2;background:#1f1004bb}
+#machine .rewardGlyph canvas{height:79%;width:auto;top:9%;left:50%;transform:translateX(-50%);aspect-ratio:1}
+#machine .readHead{position:absolute;inset:0 auto 0 0;width:1px;background:white;box-shadow:0 0 10px white;pointer-events:none;z-index:2}
+#sheet .stripWave{display:block;width:100%;height:92px;position:static;background:#2c1906;margin:0 0 16px}
+#sheet .reelSource{font-size:12px;color:var(--red)}
+#machine .tapeHead{gap:6px}
+@media(max-width:680px){
+ #reelOverlay{padding:8px}
+ #machine header,#machine footer{padding:12px}
+ #reelPane{padding:11px}
+ #machine .gold{height:clamp(170px,28vh,240px)}
+ #machine .blue{height:clamp(92px,15vh,143px)}
+ #machine .tapeNav{gap:5px;padding:12px 0}
+ #machine .tapeNav button{font-size:12px;padding:10px 6px;min-width:0;flex:1;justify-content:center;gap:3px}
+ #machine .tapeNav button.audio{font-size:10px;flex:0 1 auto;padding:10px 6px}
+ #machine .tapeHead button{padding:5px;font-size:10px}
+ #machine .tapeTime{left:10px;right:10px;font-size:10px}
+ #machine #reelCaption{padding:15px 10px 9px}
+ #machine .matchInfo{font-size:10px}
+ #machine footer{align-items:stretch;flex-direction:column;gap:9px}
+ #machine .reelActions button{flex:1;font-size:12px}
+ #machine #deckHelp{font-size:12px;min-height:32px}
+ #machine header h2{font-size:14px}
+ #machine #meterTip{display:none}
+}
+@media(max-height:650px) and (min-width:681px){
+ #reelPane{padding:9px 15px}
+ #machine header,#machine footer{padding:6px 15px}
+ #machine .tapeNav{padding:9px 0}
+ #machine .gold{height:25vh;min-height:125px}
+ #machine .blue{height:14vh;min-height:74px}
+}
+@media(max-width:500px){
+ #tissue .miniTape{display:none}
+ #shell .reelList button{font-size:10px}
+}
+
+@media (min-width:681px){#machine .tapeNav button{flex:none;min-width:94px}}
+#machine .gold>canvas#reference{height:calc(100% - 50px);top:15px;mask-image:linear-gradient(transparent,black 10%,black 90%,transparent)}
+#machine #reelCaption{background:linear-gradient(transparent,#261603dc 36%,#261603 97%)}
+#machine .rewardGlyph canvas{height:71%;top:10%}
+@media (max-width:680px){
+ #machine .gold>canvas#reference{height:calc(100% - 80px);top:22px}
+ #machine .rewardGlyph canvas{height:61%;top:11%}
+ #machine #reelCaption{font-size:clamp(10px,3vw,12px)}
+}
+
 </style></head>
 <body><div id="shell">
   <div class="topbar">
@@ -1294,6 +1407,8 @@ body,
 <footer><span id="counter"></span><div class="timebar"></div><span>03:16:46 &nbsp;—&nbsp; 03:16:53</span></footer>
 </section>
 <div id="bios" hidden></div>
+
+<section id="reelOverlay" hidden></section>
 
 <div id="rooms" role="navigation" aria-label="Комнаты поля 18">
  <div class="field">ESC_ <span>/</span> ПОЛЕ 18 <small id="build">v22</small></div>
@@ -3067,11 +3182,11 @@ if(voice&&!factory){
  people.length=1;
  if(air){
   people.push(
-   actor('24','sieve_node05','Сканер',619,363,40,40,-35,'justice machine\nscan 18.05','Кольцо проходит вдоль корпуса. На смене направления в записи слышен свист.','До. После. А во время?',{root:34}),
+   actor('24','sieve_node05','Сив',619,363,40,40,-35,'justice machine\nscan 18.05','Сив следит за сигналом Т03. Оранжевый обод означает, что он удерживает эхо.','До. После. А во время?',{root:34}),
    actor('23','echo_seed03','Эхо Сид',295,357,42,49,-73,organic,'Узелки хранят вдох, который вырезали из трёх дорожек.','Ш-ш-ш… Не перематывай.',{organic:true}),
-   actor('Т03','memory_spool','Катушки памяти',770,803,73,0,0,'Терминал · 3 ленты','Нажми на ленты в порядке 02 → 03 → 01. Здесь можно начать заново.','В начале записи уже слышен конец.',{noLabel:true,w:224,h:146,action:'Перемотать'}),
-   actor('А03','echo_strand','Нить эха',406,569,46,58,-26,'system artifact\nmerge at T04','Три дорожки одной записи. Порядок чтения указан на Т03.','А во время кто-то дышит вместо меня.',{organic:true}));
-  [[548,223],[772,406],[366,690]].forEach(([x,y],i)=>people.push(actor('0'+(i+1),'tape_0'+(i+1),'Лента 0'+(i+1),x,y,19,19,-7,'+1','Дорожка записи из кабины 08.',['После.','До.','Свист на вдохе.'][i],{tape:i+1,action:'Прочитать'})));
+   actor('Т03','memory_spool','Катушки памяти',770,803,73,0,0,'Терминал · 3 ленты','Вставь три плёнки и найди их следы на мастер-ленте.','В начале записи уже слышен конец.',{noLabel:true,w:224,h:146,action:'Вставить плёнки'}),
+   actor('А03','echo_strand','Эхо A03',508,508,46,58,-26,'T03 / ECHO\n03:16:46','Три дорожки. Семь секунд между согласием и приказом.','А во время кто-то дышит вместо меня.',{organic:true}));
+  [[548,223],[754,475],[255,624]].forEach(([x,y],i)=>people.push(actor('0'+(i+1),'tape_0'+(i+1),'Плёнка 0'+(i+1),x,y,24,24,-7,'+1',['Стекло кабины 08. Слышен стук.','Незавершённый ответ.','Ручной сброс. Щёлкает реле.'][i],['С той стороны.','Вдох.','Семь секунд спустя.'][i],{tape:i+1,action:'Прочитать'})));
   lines.push(['~/','>>До.*#'],['..//','..После...'],['%#//*','А во время','кто-то дышит','вместо меня.'],['~/+','Ш-ш-ш…','Не перематывай.']);
   slots.push([408,254],[800,529],[598,666],[380,807],[591,172],[208,613],[560,433]);
  }else if(choir){
@@ -3919,15 +4034,7 @@ function heartbeat(u){
 function pulse(t){return t<0||t>1?0:smooth(t/.18)*(1-smooth((t-.18)/.82))}
 function activate(p){
  if(factory)return factory.activate(p,time);
- if(air){
-  if(!p.tape){m.order='';m.last=time;return 'Перемотка. Порядок чтения 02 → 03 → 01.'}
-  if(m.order==='231')return 'Три ленты прочитаны. Нить эха собрана.';
-  m.last=time;
-  const trial=m.order+p.tape;
-  if(!'231'.startsWith(trial)){m.order='';return 'Разрыв дорожки. Начни со второй ленты.'}
-  m.order=trial;
-  return trial==='231'?'Нить эха собрана. Слышен свист на вдохе.':'Считано '+trial.length+' из 3. '+p.line
- }
+ if(air){ADV.touch(p);return ''}
  if(choir){
   if(Math.floor(time/beatLength)%8===7)m.separate=true;
   return m.separate?'«Папа, я просто вдохнула». Восьмой голос отделён.':'Сейчас звучит Хор. Дождись отдельного импульса бутона.'
@@ -3945,9 +4052,11 @@ if(mic){
 }
 function updateVoices(dt,t){
  if(air){
+  if(ADV.spool.waiting()||ADV.spool.held())ADV.spool.moveGuard(patrol,people[4],t);
+  else{
   patrol.x=619+39*sin(t*.31)+12*sin(t*.81);
   patrol.y=363+21*sin(.53*t)+7*sin(t*1.33);
-  patrol.angle=.22*sin(.54*t)+.06*sin(1.43*t)
+  patrol.angle=.22*sin(.54*t)+.06*sin(1.43*t)}
  }else if(choir){
   patrol.angle=t*tau/240;
   judge.y=584+6*sin(.77*t);judge.angle=.1*sin(.65*t)
@@ -3978,8 +4087,8 @@ function fieldRing(rise){
 function orbitBody(r,parts){
  parts.push([0,0,0,r,gray]);paintSpheres(parts.sort((a,b)=>a[2]-b[2]),0,0,r)
 }
-function belt(x,y,rx,ry,front,width){
- for(const [w,color] of [[width+1.35,ink],[width,'#d2d2d2']]){
+function belt(x,y,rx,ry,front,width,material='#d2d2d2'){
+ for(const [w,color] of [[width+1.35,ink],[width,material]]){
   c.beginPath();c.ellipse(x,y,rx,ry,0,front?0:pi,front?pi:tau);
   c.lineWidth=w;c.strokeStyle=color;c.stroke()
  }
@@ -3987,8 +4096,11 @@ function belt(x,y,rx,ry,front,width){
 function drawScanner(t){
  const p=patrol,scan=sin(t*1.26),y=4+12*scan;
  tails(p);c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.lineCap='round';
- disc(0,24,14.28);belt(0,y,36,13,false,9.5);disc(0,0,28.57,33.65);
- belt(0,y,36,13,true,9.5);
+ const carrying=ADV.spool.held(),tint=carrying?'#ff741b':'#d2d2d2';
+ if(carrying){c.save();c.shadowBlur=10;c.shadowColor='#ff995422';oval(0,0,47+sin(t*3),null,'#f46b20',1.25);c.restore()}
+ disc(0,24,14.28);belt(0,y,36,13,false,9.5,tint);disc(0,0,28.57,33.65);
+ belt(0,y,36,13,true,9.5,tint);
+ if(carrying){for(let j=1;j<=9;j++)oval(36*cos(pi*j/10),y+13*sin(pi*j/10),1.25,j%2?'#ffefce':ink,null)}
  const glint=cos(1.26*t)*.95;
  oval(32*glint,y+13*Math.sqrt(1-glint*glint),1.6,orange,null);c.restore()
 }
@@ -4099,7 +4211,7 @@ function deck(t){
   }
   panel(-23,-14,46,24,1);
   for(let j=-9;j<=9;j++)line(2*j,-11,2*j,7,Math.floor(t*13)%19===j+9?orange:ink,j%3?1:1.75);
-  printAt(m.order==='231'?'A03    /    ECHO STRAND': 'READ  3  TAPES    /    GET  ECHO STRAND',-99,58,8)
+  printAt(ADV.spool.out?'A03    /    ECHO STRAND':ADV.spool.loaded?'T03    /    MATCH SIGNAL':ADV.spool.collected()===3?'INSERT   /   03 TAPES':'0'+ADV.spool.collected()+' / 03    COLLECT TAPES',-99,58,8)
  }else{
   for(let j=0;j<3;j++){
    const y=(j-1)*23;
@@ -4119,30 +4231,18 @@ function deck(t){
   if(m.started>=0)line(-96,42,-96+192*min(1,elapsed/7),42,orange,1.65);
   printAt(m.quiet?'Я НЕ СОГЛАШАЛАСЬ.':m.started>=0?'ТИШИНА    /    '+max(0,7-elapsed).toFixed(1)+' СЕК.':'MERGE  3  RELICS    /    GET  PURE SEED',-96,58,8.2)
  }
- for(let i=0;i<3;i++)oval(52+10*i,56,2.25,(air?i<m.order.length:m.read.has(i))||i===Math.floor(t*1.8)%3?orange:'#f0f0f0');
+ for(let i=0;i<3;i++)oval(52+10*i,56,2.25,(air?i<ADV.spool.collected():m.read.has(i))||i===Math.floor(t*1.8)%3?orange:'#f0f0f0');
  c.restore()
 }
 function relic(t){
- c.save();c.translate(air?406:427,air?569:671);
- const ready=air?m.order==='231':m.quiet;
+ c.save();c.translate(427,671);
+ const ready=m.quiet;
  c.setLineDash([2,3]);oval(0,0,46+1.8*sin(t*2),null,orange,.65);c.setLineDash([]);
  for(const x of [-1,1])for(const y of [-1,1]){
   line(46*x,46*y,33*x,46*y);line(46*x,46*y,46*x,33*y)
  }
  oval(0,0,39,null,orange,ready?1.7:.6);
- if(air){
-  for(const y of [-30,30])panel(-15,y-2,30,4,2,'#d2d2d2');
-  for(let sign of [1,-1]){
-   c.beginPath();
-   for(let y=-28;y<=28;y++)c.lineTo(sign*12*sin(y*.195-t*1.25),y);
-   c.strokeStyle=ink;c.lineWidth=.75;c.stroke()
-  }
-  for(let j=0;j<8;j++){
-   const y=j*7-24.5,x=12*sin(.195*y-t*1.25);
-   line(-x,y,x,y);disc(-x,y,2.6);disc(x,y,2.6);
-   if(j===Math.floor(t*4)%8)oval(x,y,2,orange,null)
-  }
- }else{
+ {
   for(let j=0;j<8;j++){
    const a=j*pi/4+.34*t;disc(18*cos(a),18*sin(a),10);
    disc(14*cos(a+.35),14*sin(a+.35),4)
@@ -4154,9 +4254,9 @@ function relic(t){
 function drawVoices(t){
  if(choir){drawChoir(t);return}
  if(air){
-  drawSeed(t);drawScanner(t);
+  ADV.spool.ribbons(c,t);drawSeed(t);if(!ADV.spool.broken)drawScanner(t);
   for(const p of people.slice(5)){
-   const active=m.order.includes(String(p.tape));
+   if(p.taken)continue;const active=false;
    c.save();c.translate(p.x,p.y);panel(-17,-11,34,22,3,active?'#ffdec7':'#d3d3d6');
    for(const x of [-7,7]){
     oval(x,-2,5.4,'#f0f0f0');oval(x,-2,1.8,ink);
@@ -4182,7 +4282,7 @@ function drawVoices(t){
    oval(mix(x,X,d-k),mix(y,Y,d-k),selected?3:1.85,orange,null)
   })
  }
- relic(t);deck(t)
+ if(!air)relic(t);deck(t)
 }
 
 function residents(dt,t){
@@ -4600,6 +4700,9 @@ $('header button').onclick=closeMenu;
 function coords(e){let r=stage.getBoundingClientRect();return [(e.clientX-r.left)/scale,(e.clientY-r.top)/scale]}
 function hit(x,y){
  if(finale)return factory.hit(x,y);
+ if(air){
+   let target=[...people.slice(5),patrol,spore,judge].find(p=>!p.taken&&(p.w?abs(p.x-x)<p.w/2&&abs(p.y-y)<p.h/2:hypot(p.x-x,p.y-y)<p.r+8));if(target)return target
+ }
  if(voice)return people.find(p=>p.taken?false:p.w?abs(p.x-x)<p.w/2&&abs(p.y-y)<p.h/2:hypot(p.x-x,p.y-y)<p.r+5);
  if(counter){
  if(hypot(player.x-x,player.y-y)<44)return player;
@@ -4690,7 +4793,7 @@ function draw(t){
  }
  if(focus&&!pinned&&pointer&&!box.matches(':hover')&&hit(...pointer)!==focus&&!leaveAt)leaveAt=t+.5;
  if(leaveAt&&t>leaveAt&&!pinned)closeMenu();
- if(focus){
+ if(focus&&!focus.taken){
   c.save();c.setLineDash([2,4]);if(focus.w)c.strokeRect(focus.x-focus.w/2-5,focus.y-focus.h/2-5,focus.w+10,focus.h+10);else if(counter&&focus===patrol){for(const q of chain)oval(q.x,q.y,q.r+6,null,ink,.65)}else if(loom&&focus===judge){for(const y of [271,483])oval(325,y,115,null,ink,.9,85)}
   else oval(focus.x,focus.y,focus.r+12,null,ink,.9);c.restore()
  }
@@ -4713,7 +4816,7 @@ function frame(stamp){
  draw(time);raf=requestAnimationFrame(frame)
 }
 move(0,0);
-return {people,ports,plot,swim,transit:()=>factory.transit(),go:p=>approach(p),get riding(){return !!ride},get clock(){return time},
+return {people,ports,plot,swim,halt:()=>{unplot();target=waypoint=null;closeMenu()},transit:()=>factory.transit(),go:p=>approach(p),get riding(){return !!ride},get clock(){return time},
  effect:(id)=>{const a=people.find(p=>p.id==id); if(a&&factory)return factory.activate(a,time)},
  witness:n=>factory?.witness?.(n),
  start(entry){
@@ -4745,7 +4848,7 @@ function selectRoom(entry){
 }
 
 </script>
-<script src="parts.js"></script><script>"use strict";
+<script src="parts.js"></script><script src="reels.js"></script><script>"use strict";
 function personalize(s){const names={"Лев": "Рэн", "Льва": "Рэна", "Льву": "Рэну", "Львом": "Рэном", "ЛЕВ": "РЭН", "Лида": "Мио", "Лиды": "Мио", "Лиду": "Мио", "Лиде": "Мио", "Лидой": "Мио", "ЛИДА": "МИО", "Орлов": "Сэно", "Орлова": "Сэно", "Орлову": "Сэно", "ОРЛОВ": "СЭНО", "ОРЛОВА": "СЭНО"};return s.replace(/[А-Яа-яЁё]+/g,w=>names[w]||w)}
 const AUDIO = window.ESCaudio=(()=>{
  let ac,out,pad,keys,muted=false,last=0;
@@ -4932,7 +5035,9 @@ const ADV = (window.ADV = (() => {
     sheet = el("sheet"),
     arena = el("arena"),
     breach = el("breach"),
-    key = "ESC.case18.v1";
+    trial = ({'05':'tapes',sieve:'sieve'})[new URLSearchParams(location.search).get('scene')],
+    preview = trial==='tapes'||trial==='sieve',
+    key = preview?"ESC.field18.preview.20."+trial:"ESC.case18.v1";
   document.querySelectorAll("main[data-room]").forEach((n) => space.append(n));
   const pad = (n) => String(n).padStart(2, "0"),
     title = (i) => field18.rooms.get(i)?.name || "Бюро находок",
@@ -4975,10 +5080,15 @@ const ADV = (window.ADV = (() => {
     all = () => f.A && f.B && f.I && f.II,
     addr = () => f.a && f.b && f.c,
     addrText = () => [f.a ? "18" : "__", f.b ? "08" : "__", f.c ? "317" : "___"].join("."),
-    blocked = () => TERMINAL.active || !veil.hidden || !arena.hidden || !!hacking || busy,
-    freeze = () => TERMINAL.active || !arena.hidden || !!hacking;
+    blocked = () => recorder.active || TERMINAL.active || !veil.hidden || !arena.hidden || !!hacking || busy,
+    freeze = () => recorder.active || TERMINAL.active || !arena.hidden || !!hacking;
   try {
-    let v = JSON.parse(localStorage.getItem(key));
+    if(preview){
+      Object.assign(s,{room:"05",seen:["01","05"],stage:1,turn:1});
+      f.channel=true;
+      if(trial==="sieve")s.spool={phase:"held",order:[0,4,2,1,3],sel:2,aligned:true,done:[0,1,2]};
+    }
+    let v = JSON.parse(preview?(performance.getEntriesByType("navigation")[0]?.type==="reload"?sessionStorage.getItem(key):null):localStorage.getItem(key));
     if (v && rooms.has(v.room)) {
       s = v;
       s.log=s.log.map(row=>row.map(x=>typeof x==="string"?personalize(x):x));
@@ -4987,7 +5097,7 @@ const ADV = (window.ADV = (() => {
   } catch {}
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify(s));
+      (preview?sessionStorage:localStorage).setItem(key, JSON.stringify(s));
     } catch {}
   }
   function write(t, k = "СИСТЕМА") {
@@ -5014,6 +5124,7 @@ const ADV = (window.ADV = (() => {
     return b;
   }
   function close() {
+    if(!veil.hidden)recorder.cut();
     veil.hidden = true;
     modalLock = false;
     clearTimeout(timeout);
@@ -5351,6 +5462,9 @@ const ADV = (window.ADV = (() => {
     );
   }
   const objects = {
+    tape1: ["T1","Плёнка 01",1],
+    tape2: ["T2","Плёнка 02",1],
+    tape3: ["T3","Плёнка 03",1],
     ring: ["R1", "Личное кольцо", 1],
     A: ["А", "Приказ", 1],
     I: ["I", "Пломба", 1],
@@ -5389,6 +5503,7 @@ const ADV = (window.ADV = (() => {
     s.bag = s.bag.filter((v) => v !== k);
   }
   function inv(k) {
+    if(k.startsWith('tape'))return recorder.read(+k.slice(-1)-1);
     const [code, name, m] = objects[k];
     let acts = [];
     if (k === "battery" || k === "echo")
@@ -5482,8 +5597,8 @@ const ADV = (window.ADV = (() => {
     tissue.style.setProperty('--across',w);
     const used=new Set();
     function place(el,x,y,width=1,height=1){
-      el.style.gridColumn=(x+start+1)+' / span '+width;
-      el.style.gridRow=(y+1)+' / span '+height;
+      el.style.left=100*(x+start)/w+'%';el.style.top=20*y+'%';
+      el.style.width=100*width/w+'%';el.style.height=20*height+'%';
     }
     function plate(k,x,y,shape,turn=false){
       const lvl=equipped()[k],name=PARTS[k][0]+' '+roman[lvl]+' · '+levelText(k),im=document.createElement('img');
@@ -5518,6 +5633,7 @@ const ADV = (window.ADV = (() => {
       let pair=k==='self'?['O1','Органический код']:k==='memory'?['O2','Память']:objects[k]||['+','Свободная клетка · сборка'];
       let body=pair[0]+(a>1?'<small>'+pair[1]+'</small>':'');
       let button=btn(tissue,body,()=>cmd(k),'payload '+(objects[k]?'held':k?'self':'vacant'),pair[1]);
+      if(k?.startsWith('tape')){button.classList.add('onReel');button.innerHTML='<i class="miniTape"></i>'+pair[0]}
       place(button,x,y,a,b);button.title=pair[1];button.setAttribute('aria-label',pair[1]);
       cells=cells.filter(([u,v])=>u<x||u>=x+a||v<y||v>=y+b)
     }
@@ -5532,7 +5648,7 @@ const ADV = (window.ADV = (() => {
   }
   const routes = {
     "02:03": ["18.03.105", "Докер 31 в 01 или Перевозчик в 02"],
-    "05:06": ["18.06.208", "Сканер в 05"],
+    "05:06": ["18.06.208", "Сив в 05"],
     "06:07": ["18.07.008", "Челнок в 06 или 11"],
     "03:04": ["18.04.016", "ключ K16 из матрицы в 03"],
   };
@@ -5568,7 +5684,7 @@ const ADV = (window.ADV = (() => {
       case "14:19":
         return "Активируй приёмник и введи адрес на T19.";
       case "05:06":
-        if (!f.tape) return "Восстанови три дорожки в архиве.";
+        if(!recorder.complete() && !f.tape)return recorder.held()?"Верни A03. Вскрой Сива или победи в бою.":"Собери плёнки и сведи три записи на Т03 в 05.";
         break;
       case "06:07":
         if (!f.voice && !f.court) return "Считай ремень Мио на D08.";
@@ -5604,6 +5720,7 @@ const ADV = (window.ADV = (() => {
     return true;
   }
   function setRoom(n) {
+    recorder.cut();
     TERMINAL.load("ROOM / "+n,620);
     s.prev = s.room;
     s.room = n;
@@ -5688,13 +5805,7 @@ const ADV = (window.ADV = (() => {
         : "Реле прячется между ударами. Выведи Счётчик из строя или вскрой его.",
       "К реле",
     ],
-    "05": () => [
-      "Немой эфир",
-      f.tape
-        ? "Сканер хранит IP причала. Получи его и иди наверх."
-        : "Разложи катушки в порядке «до», «во время», «после».",
-      "Архив звука",
-    ],
+    "05": () => recorder.task(),
     "06": () => [
       "Восьмое место",
       f.B
@@ -5803,6 +5914,7 @@ const ADV = (window.ADV = (() => {
     look(a);
     if (!s.stage) return interview(1);
     if (a === active.people[0]) return equip();
+    if(here()==="05"&&recorder.touch05(a))return;
     let q = src(a),
       options = [];
     if (q && !decoded(a) && !(a.id === "80" && s.cleared["07"]) && !(a.id === "32" && s.cleared["04"]))
@@ -5961,6 +6073,7 @@ const ADV = (window.ADV = (() => {
   function nextGoal() {
     if (!s.stage) return "Оспорь передачу кода дочери.";
     if (!f.channel) return "Выйди из контейнера C07.";
+    if(here()==="05")return recorder.held()?"Вскрытие сохранит привод. После победы в бою останется сплав.":recorder.complete()?"Сравни эхо с ремнём D08 в 06.":recorder.out?"Не теряй нить из виду.":"Голос Мио записан за семь секунд до приказа. Найди, что услышала страховая.";
     if (f.court) {
       if (addr())
         return f.witness ? "Дверь 14 · вставь 72 и введи адрес." : "Иди в 13 через Хор или личный канал.";
@@ -5975,7 +6088,7 @@ const ADV = (window.ADV = (() => {
     if (f.A && !f.I && !f.B) return "К приказу нужна пломба. Часы в 02 откроют тайник.";
     if (f.B || f.A) return "Вернись к Сшивателю в 08.";
     if (f.voice) return "Через Челнок доберись до Короны в 07.";
-    if (f.tape && here() === "05") return "Считай IP Сканера и иди к причалу.";
+
     if (has("k16")) return "Подай K16 на реле в 04.";
     return "Восстанови приказ или верни Мио голос.";
   }
@@ -6049,15 +6162,7 @@ const ADV = (window.ADV = (() => {
           },
           "Реле перезапустилось. Дождись паузы и попробуй снова.",
         );
-      case "05":
-        return input(
-          "Три дорожки",
-          "01 / после. Вентилятор остановился.\n02 / до. Мио делает вдох.\n03 / во время. Щелчок реле.\nВведи три номера подряд без нулей.",
-          "231",
-          () =>
-            flag("tape", "Нить собрана", "Вместо ответа слышен вентилятор. У Сканера хранится IP причала."),
-          "Хронология разорвана. Начни со вдоха.",
-        );
+      case "05":return recorder.action05();
       case "06":
         return modal(
           "D08 / РАДИАЛЬНЫЙ ДОК",
@@ -6377,7 +6482,7 @@ const ADV = (window.ADV = (() => {
   }
   function reset() {
     try {
-      localStorage.removeItem(key);
+      (preview?sessionStorage:localStorage).removeItem(key);
     } catch {}
     location.reload();
   }
@@ -6480,6 +6585,7 @@ const ADV = (window.ADV = (() => {
     );
   }
   function sync() {
+    if(active&&here()==='05')recorder.visibility(active.people);
     Object.assign(case18, {
       witness: !!f.witness,
       ring: has("ring"),
@@ -6510,6 +6616,7 @@ const ADV = (window.ADV = (() => {
       desc +
       "</div>";
     btn(l, label + "<span>↗︎</span>", action, "wide primary", desc);
+    if(room==="05")recorder.rail(l);
     if (f.court && ["01", "02", "06"].includes(room) && !f[{ "01": "a", "02": "c", "06": "b" }[room]])
       btn(l, "72 / Снять выписку", receipt, "wide primary", "Фрагмент адреса T19");
     if (s.stage) l.insertAdjacentHTML("beforeend", '<div class="guide">' + nextGoal() + "</div>");
@@ -6537,7 +6644,7 @@ const ADV = (window.ADV = (() => {
         gateText(g),
       );
     }
-    let residents = active.people.slice(1).filter((a) => !a.taken && (src(a) || !a.noLabel || a.head));
+    let residents = active.people.slice(1).filter((a) => !a.taken && !a.tape && (src(a) || !a.noLabel || a.head || a.id==="Т03"));
     if (!residents.length) residents = active.people.slice(1, 4);
     l.insertAdjacentHTML("beforeend", '<div class="tit">Контакты <span>СКАН</span></div>');
     for (let a of residents.slice(0, 8)) {
@@ -6549,7 +6656,7 @@ const ADV = (window.ADV = (() => {
           "</b>" +
           a.role +
           "<span>" +
-          (q ? (decoded(a) ? "✓" : "LV." + q[1]) : "··") +
+          (room==="05"&&a.id==="24"?(recorder.held()?"A03":recorder.complete()?"✓":"··"):(q ? (decoded(a) ? "✓" : "LV." + q[1]) : "··")) +
           "</span>",
         () => touch(a),
         "entry",
@@ -6621,6 +6728,7 @@ const ADV = (window.ADV = (() => {
   }
   function draw(c, n, t, p, ride) {
     if (ride) return;
+    if(n==="05")recorder.echoArt(c,t,active.people[4]);
     freightDraw(c, t);
     if (["03", "06"].includes(n) && !s.cleared[n]) {
       c.save();
@@ -6651,6 +6759,380 @@ const ADV = (window.ADV = (() => {
       c.restore();
     }
   }
+  // Archive 18.05. Only the collected parts, the splice and the custodian persist.
+  const recorder=(()=>{
+    const names=['tape1','tape2','tape3'];
+    const notes=[
+      ['03:16:43','За стеклом','Я постучал кольцом дважды. Третий удар пришёл с той стороны. В графе «пассажиры» стоял ноль.','Два близких пика. Потом один, за паузой.','Кабина 08 · кто-то ответил изнутри.'],
+      ['03:16:46','Недосказанное','Мио набрала воздуха. На этом вдохе страховая поставила штамп «Согласна». Я столько раз слушал тишину после него.','Две мягкие волны. Вторая выше первой.','Штамп совпадает со вдохом. Слова на ленте нет.'],
+      ['03:16:53','Красный рычаг','Реле щёлкнуло под моей ладонью. За стеной открылись пять замков. Кнопку восьмой кабины я держал ещё долго.','Шорох, резкий щелчок, короткий отзвук.','Приказ Рэна записан через семь секунд после штампа.']
+    ];
+    let mem=s.spool;
+    if(!mem){
+      let order=[0,1,2,3,4];
+      for(let i=4;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+      mem=s.spool={phase:'gather',order,done:[],sel:0};
+    }
+    const root=el('reelOverlay'),available=()=>names.filter(has).length,
+      collected=()=>mem.phase==='gather'?available():3,
+      complete=()=>['read','broken'].includes(mem.phase),held=()=>mem.phase==='held',
+      waiting=()=>mem.phase==='flight',allDone=()=>mem.done.length===3;
+    const wave=RADIO.peaks, side=mem.order.flatMap(i=>wave[i]), unit=wave[0].length;
+    let at=0,miss=0,anim=0,timer=0,flight=null,started=0,revision=0,noise=null;
+    const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n));
+    const sm=n=>clamp(n)**2*(3-2*clamp(n));
+    const sfx=new Audio(RADIO.sound);sfx.preload='auto';
+    function cut(){
+      revision++;clearTimeout(timer);cancelAnimationFrame(anim);sfx.pause();noise=null;
+      root.querySelectorAll('.readHead').forEach(e=>e.remove());
+    }
+    function listen(index,where,after){
+      cut();
+      if(AUDIO.muted)return;
+      AUDIO.wake();
+      let v=revision,dur=index===5?2.45:2.99,base=3*index;
+      sfx.volume=index===1?.37:.64;sfx.currentTime=base;
+      if(where){noise=document.createElement('i');noise.className='readHead';where.append(noise)}
+      sfx.play().then(()=>{
+        if(v!==revision)return;
+        function tick(){
+          if(v!==revision)return;
+          let age=sfx.currentTime-base;
+          if(age>=dur-.028||sfx.ended||AUDIO.muted){cut();if(!AUDIO.muted)after?.();return}
+          if(noise)noise.style.left=(100*clamp(age/dur))+'%';
+          anim=requestAnimationFrame(tick)
+        }
+        anim=requestAnimationFrame(tick);timer=setTimeout(()=>{if(v===revision)cut()},(dur+.24)*1000);
+      }).catch(()=>{if(v===revision)cut()})
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cut()});
+    const textTag=i=>'T'+pad(i+1);
+    function paint(node,values,warm=false){
+      const ctx=node.getContext('2d'),w=node.width=warm?1550:2400,h=node.height=warm?530:325,mid=h/2;
+      let gradient=ctx.createLinearGradient(0,0,0,h);
+      gradient.addColorStop(0,warm?'#281200':'#16171c');gradient.addColorStop(.51,warm?'#4b2604':'#28242d');gradient.addColorStop(1,warm?'#251304':'#17191c');
+      ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<100;i++){
+        ctx.fillStyle=i%10===0?'#fff2dc18':'#fff2dc09';ctx.fillRect(w*i/100,0,1,h);
+        ctx.fillStyle=i%5===0?'#fff2dc77':'#fff2dc35';ctx.fillRect(w*i/100,0,1,i%5?7:13);ctx.fillRect(w*i/100,h,1,i%5?-7:-13)
+      }
+      for(let i=1;i<6;i++)ctx.fillRect(0,h*i/6,w,.5);
+      const n=values.length,stride=w/n,tone=warm?'#ff8e15':'#5dd4ff';
+      let g=ctx.createLinearGradient(0,0,0,h);
+      for(let [stop,color] of [[0,tone],[.34,warm?'#ffd090':'#a9eeff'],[.5,'#fffff6'],[.66,warm?'#ffd090':'#a9eeff'],[1,tone]])g.addColorStop(stop,color);
+      function trace(scale,alpha,stroke){
+        ctx.globalAlpha=alpha;ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(.96,stride*.84);
+        ctx.beginPath();
+        for(let i=0;i<n;i++){
+          let x=(i+.5)*stride,y=Math.max(1.3,values[i]*h*.00412*scale);
+          ctx.moveTo(x,mid-y);ctx.lineTo(x,mid+y)
+        }ctx.stroke()
+      }
+      ctx.shadowBlur=15;ctx.shadowColor=tone;trace(1.08,.44,tone);ctx.shadowBlur=0;trace(1,1,g);trace(.39,.75,'#fff6de');
+      ctx.fillStyle='#fffcf0';ctx.fillRect(0,mid-1.6,w,3.2);ctx.globalAlpha=1;
+    }
+    function read(i){
+      if(!has(names[i])&&mem.phase==='gather')return;
+      let [time,name,quote]=notes[i],inArchive=here()==='05';
+      let actions=[];
+      if(inArchive&&collected()===3&&['gather','loaded'].includes(mem.phase))actions.push([mem.phase==='loaded'?'Вернуться к Т03':'Вставить три плёнки в Т03',insert,'primary']);
+      actions.push(['Продолжить',null,actions.length?'':'primary']);
+      if(has(names[i]))actions.push(['Вернуть плёнку в архив 05',()=>{rm(names[i]);write('Лента возвращена на своё место в 05.','Т03');sync()}]);
+      modal('Т03    /    ПЛЁНКА 0'+(i+1)+'    ·    '+time,name,'<canvas class="stripWave"></canvas><div class="reelSource">РЭН СЭНО   /   КАБИНА 08</div>«'+quote+'»',actions);
+      paint(sheet.querySelector('.stripWave'),wave[i],true);
+      btn(sheet,'▷ Прослушать ещё раз',()=>listen(i),'wide');
+      listen(i)
+    }
+    function collect(i){
+      if(waiting()||complete()||held())return;
+      if(mem.phase==='loaded')return open();
+      if(!has(names[i])){
+        if(!getItem(names[i]))return;
+        write('«'+notes[i][2]+'»','Т0'+(i+1)+' / '+notes[i][0]);
+        sync()
+      }
+      read(i)
+    }
+    function insert(){
+      if(mem.phase==='gather'){
+        if(available()!==3)return list();
+        names.forEach(rm);mem.phase='loaded';AUDIO.seek();
+        write('В Т03 заправлены три плёнки. Освобождено три клетки.','АРХИВ');sync()
+      }
+      open()
+    }
+    function list(){
+      if(mem.phase!=='gather')return action05();
+      const opt=[];
+      for(let i=0;i<3;i++)opt.push([(has(names[i])?'▷ Слушать':'Забрать')+' 0'+(i+1)+' / '+notes[i][1],()=>collect(i)]);
+      modal('18.05  /  Т03','Катушки памяти   '+available()+' / 3','Забери три плёнки из комнаты. Каждая займёт одну клетку до загрузки в кассету.',opt);
+    }
+    function task(){
+      if(waiting())return ['Выброс A03','Кассета вытолкнула эхо. Сив заметил сигнал.','Идёт перехват…'];
+      if(held())return ['Сив забрал эхо','A03 внутри оранжевого обода. Верни запись и получи IP причала.','Вскрыть Сива · Keyhunt I'];
+      if(complete())return ['Эхо возвращено','IP причала 18.06.208. Введи адрес на северном шлюзе.','К шлюзу 06'];
+      if(mem.phase==='loaded')return allDone()?['A03 собрано','Открой Т03 и извлеки эхо из кассеты.','Извлечь A03']:['Свести дорожки','Ищи совпадения с образцом на длинной записи. Найдено '+mem.done.length+' из 3.','Продолжить на Т03'];
+      if(available()===3)return ['Загрузить кассету','Все три записи на месте. Вставь их в Т03 внизу справа.','Вставить три плёнки'];
+      return ['Немой эфир','Найди три плёнки на поле и собери запись с борта кабины 08.','Плёнки   '+available()+' / 3']
+    }
+    function action05(){
+      if(waiting())return;
+      if(complete())return go('06');
+      if(held())return startHack();
+      if(mem.phase==='loaded')return open();
+      if(available()===3)return insert();
+      list()
+    }
+    function rail(l){
+      if(held()){
+        btn(l,'Вступить в бой  /  Тактика ↗︎',fight,'wide chooseFight','Поле 11 × 9. Два действия за ход. Сив погибнет, эхо сохранится.');
+        l.insertAdjacentHTML('beforeend','<div class="phaseNote">24  /  СИВ   ·   7 HP   ·   1 КОЛЬЦО</div>');
+      }else if(!waiting()&&!complete()){
+        let d=document.createElement('div');d.className='reelList';l.append(d);
+        names.forEach((k,i)=>{
+          const known=has(k)||mem.phase==='loaded';
+          const b=btn(d,'<i class="miniTape"></i>0'+(i+1)+(known?' ✓':' +'),()=>mem.phase==='loaded'?open(i):collect(i),known?'known':'',known?notes[i][1]:'Забрать плёнку 0'+(i+1));
+          b.setAttribute('aria-label',(known?'Открыть':'Собрать')+' плёнку 0'+(i+1))
+        })
+      }else if(complete())btn(l,'A03  /  Прослушать эхо',report,'entry');
+    }
+    function touch05(a){
+      if(a.tape)collect(a.tape-1);
+      else if(a.id==='Т03'){
+        if(complete())report();else if(held())duel();else action05()
+      }else if(a.id==='24'){
+        if(held())duel();else if(complete())report();
+        else modal('24 / SIEVE NODE   ·   JUSTICE','Сив','«Я подбираю всё, что умеет говорить за себя. Пока здесь только шум».\n\nСив подключён к Т03. Чтобы открыть его обод, восстанови запись в кассете.',[['К кассете Т03',action05,'primary'],['Закрыть']])
+      }else if(a.id==='А03'){if(held())duel();else if(complete())report()}
+      else return false;
+      return true
+    }
+    function help(message,kind=''){
+      let out=el('deckHelp');if(!out)return;out.className=kind;out.textContent=message
+    }
+    function open(index){
+      if(mem.phase!=='loaded')return;
+      cut();if(index!=null&&!mem.done.includes(index))mem.sel=index;
+      if(!allDone()&&mem.done.includes(mem.sel))mem.sel=[0,1,2].find(i=>!mem.done.includes(i));
+      root.hidden=false;el('shell').inert=true;
+      root.innerHTML='<section id="machine" role="dialog" aria-modal="true" aria-label="Сведение плёнок"><header><h2><span>Т03</span> / Катушки памяти</h2><div class="tapeHead"><button data-volume></button><button id="suspend" aria-label="Выйти из кассеты">Закрыть ×</button></div></header><div id="reelPane"><div class="scope gold" id="sampleZone"><canvas id="reference"></canvas><div class="tapeTime"><b id="reelName"></b><span id="meterTip"></span><span id="reelStamp"></span></div><div id="reelCaption"></div></div><div class="tapeNav" id="tapeNav"></div><div class="matchInfo"><span>МАСТЕР-ЛЕНТА   /   15.00 С</span><output id="foundCount"></output></div><div class="scope blue" id="locator"><canvas id="fullTrack"></canvas></div><div class="trackScale"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span></div></div><footer><div aria-live="polite" id="deckHelp"></div><div class="reelActions" id="rActions"></div></footer></section>';
+      el('suspend').onclick=leave;AUDIO.display();el('suspend').focus({preventScroll:true});
+      if(!mem.aligned){
+        for(let [node,src,count] of [[el('sampleZone'),RADIO.gold,1],[el('locator'),RADIO.blue,5]]){
+          const test=document.createElement('div');test.className='testSrc';
+          for(let n=0;n<count;n++){let wrap=document.createElement('div'),image=new Image();image.src=src;image.alt='';if(count===1)test.append(image);else{wrap.append(image);test.append(wrap)}}
+          node.prepend(test)
+        }
+        el('reelName').textContent='Т03 / ПРОВЕРКА ГОЛОВКИ';el('reelStamp').textContent='08–17';
+        el('reelCaption').textContent='«В начале записи уже слышен конец».';
+        el('foundCount').textContent='КАЛИБРОВКА';
+        for(let n=1;n<4;n++){let b=btn(el('tapeNav'),'T'+n+'   •',null,n===1?'selected':'');b.disabled=true}
+        help('Найди верхний фрагмент на длинной записи внизу. Совмести три образца, чтобы восстановить A03.');
+        btn(el('rActions'),'Начать сведение →',()=>{mem.aligned=true;save();open()},'go');return
+      }
+      paint(el('fullTrack'),side);drawPanel();
+    }
+    function leave(){
+      cut();root.hidden=true;root.replaceChildren();el('shell').inert=false;sync()
+    }
+    function mark(pos){
+      at=clamp(Math.round(pos),0,unit*4);
+      const target=el('locator'),spot=target.querySelector('.selection');
+      if(!spot)return;
+      spot.style.left=(100*at/side.length)+'%';
+      target.setAttribute('aria-valuenow',(3*at/unit).toFixed(2));
+      el('meterTip').textContent='IN '+(3*at/unit).toFixed(2)+'  /  OUT '+(3+3*at/unit).toFixed(2);
+    }
+    function scan(){
+      if(allDone()||mem.done.includes(mem.sel))return;
+      let slot=Math.round(at/unit),id=mem.sel;
+      if(mem.order[slot]!==id||Math.abs(at-slot*unit)>.22*unit){
+        AUDIO.tone(138,0,.14,.06);miss++;
+        help((miss>=3?'Присмотрись к отрезку '+(mem.order.indexOf(id)*3)+'–'+(mem.order.indexOf(id)*3+3)+' с. ':'Нет совпадения. ')+notes[id][3],'error');return
+      }
+      mark(slot*unit);mem.done.push(id);miss=0;
+      write(notes[id][4],'Т03 / '+textTag(id));AUDIO.tone(1046,0,.14,.04);AUDIO.tone(1569,.11,.14,.023);
+      cut();if(!allDone())mem.sel=[0,1,2].find(i=>!mem.done.includes(i));
+      save();drawPanel();if(!allDone())help('✓ '+textTag(id)+' · '+notes[id][4]+'  Ищи '+textTag(mem.sel)+'.','ok')
+    }
+    function drawPanel(){
+      let i=mem.sel,tr=el('locator'),done=allDone(),nav=el('tapeNav'),actions=el('rActions');
+      nav.replaceChildren();actions.replaceChildren();tr.querySelectorAll('.selection,.locked').forEach(e=>e.remove());
+      el('foundCount').textContent='СОВПАЛО  '+mem.done.length+' / 3';
+      el('reelName').textContent=done?'A03  /  ECHO':textTag(i)+'  /  '+notes[i][1].toUpperCase();
+      el('reelStamp').textContent=done?'03:16:46':notes[i][0];
+      el('reelCaption').textContent=done?'«В тот миг она только вдохнула. Кто сказал „да“?»':'«'+notes[i][2]+'»';
+      paint(el('reference'),wave[i],true);
+      for(let j=0;j<3;j++){
+        let matched=mem.done.includes(j);
+        let b=btn(nav,'T'+(j+1)+'<span>'+(matched?'✓':j===i?'●':'○')+'</span>',()=>{
+          if(matched){listen(j);help(notes[j][4]+(done?' Извлеки A03.':''),'ok');return}
+          mem.sel=j;miss=0;cut();drawPanel();save()
+        },matched?'matched':j===i?'selected':'');
+        b.setAttribute('aria-label','Плёнка '+pad(j+1)+(matched?' · совпала':''));b.title=notes[j][1];
+        if(matched){
+          const e=document.createElement('div');e.className='locked';e.textContent='T'+(j+1)+' ✓';e.style.left=20*mem.order.indexOf(j)+'%';tr.append(e)
+        }
+      }
+      btn(nav,done?'▷ Эхо':'▷ Образец',()=>done?listenStory():listen(i,el('sampleZone')),'audio');
+      if(done){
+        tr.onpointerdown=tr.onpointerup=tr.onpointermove=tr.onkeydown=null;
+        tr.removeAttribute('tabindex');tr.removeAttribute('role');tr.style.cursor='default';el('meterTip').textContent='СВЕДЕНИЕ / 100%';
+        help('Три фрагмента срослись в нить A03. Извлеки её из кассеты.','ok');
+        let wrap=document.createElement('div');wrap.className='rewardGlyph';wrap.innerHTML='<canvas width="360" height="360"></canvas>';el('sampleZone').append(wrap);
+        function spin(t){
+          if(!wrap.isConnected)return;
+          const c=wrap.firstChild.getContext('2d');c.clearRect(0,0,360,360);c.save();c.translate(180,180);c.scale(3.43,3.43);badge(c,t/1000);c.restore();
+          requestAnimationFrame(spin)
+        }requestAnimationFrame(spin);
+        const release=btn(actions,'Edject (git it) ↗︎',eject,'go');release.id='edject';release.title='Извлечь A03';release.focus({preventScroll:true});return
+      }
+      const band=document.createElement('div');band.className='selection';tr.append(band);tr.tabIndex=0;
+      tr.setAttribute('role','slider');tr.setAttribute('aria-label','Начало отрезка в секундах');tr.setAttribute('aria-valuemin','0');tr.setAttribute('aria-valuemax','12');
+      let place=e=>{let b=tr.getBoundingClientRect();mark((e.clientX-b.left)/b.width*side.length-unit*.5)};
+      tr.onpointerdown=e=>{if(e.button!==0)return;tr.setPointerCapture(e.pointerId);place(e)};
+      tr.onpointermove=e=>{if(tr.hasPointerCapture(e.pointerId))place(e)};
+      tr.onpointerup=e=>{if(tr.hasPointerCapture(e.pointerId)){tr.releasePointerCapture(e.pointerId);place(e);scan()}};
+      tr.onkeydown=e=>{
+        if(!['ArrowRight','ArrowLeft','Enter',' ','Home','End'].includes(e.key))return;
+        e.preventDefault();e.stopPropagation();
+        if(e.key==='Enter'||e.key===' ')return scan();
+        mark(e.key==='Home'?0:e.key==='End'?unit*4:at+(e.key==='ArrowRight'?1:-1)*unit*(e.shiftKey?.05:1))
+      };
+      mark(2*unit);tr.focus({preventScroll:true});
+      btn(actions,'▷ Отрезок',()=>{let index=Math.round(at/unit);mark(index*unit);listen(mem.order[index],band)},'');
+      btn(actions,'Сверить ↵',scan,'go');
+      help('Нажми на совпадающий участок внизу или перетащи рамку и отпусти. Клавиши ← → и Enter тоже работают.');
+      listen(i,el('sampleZone'))
+    }
+    function listenStory(){listen(0,null,()=>listen(1,null,()=>listen(2)))}
+    window.addEventListener('keydown',e=>{if(root.hidden)return;if(e.key==='Escape'){e.preventDefault();leave()}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&mem.aligned&&!allDone()&&e.target!==el('locator')){e.preventDefault();scan()}},true);
+
+    function badge(c,t,card=true){
+      c.save();c.lineWidth=.85;c.strokeStyle=card?'#ffba61':'#e46319';
+      c.setLineDash([2.5,3]);c.beginPath();c.arc(0,0,45+1.6*Math.sin(t*2),0,2*Math.PI);c.stroke();c.setLineDash([]);
+      c.beginPath();c.arc(0,0,39,0,2*Math.PI);c.fillStyle=card?'#2a170de0':'#f4f3f0';c.fill();c.stroke();
+      for(let y of [-30,30]){c.fillStyle=card?'#ffc270':'#292349';c.fillRect(-14,y-1.6,28,3.2)}
+      for(let h of [-1,1]){
+        c.beginPath();
+        for(let y=-29;y<=29;y++)c.lineTo(h*13*Math.sin(y*.16-t*1.9),y);
+        c.strokeStyle=h<0?'#ff7b20':card?'#fffbd8':'#251e48';c.lineWidth=1.65;c.stroke();
+      }
+      for(let j=0;j<=8;j++){
+        let y=6.4*j-25.6,x=13*Math.sin(.16*y-t*1.9);
+        c.lineWidth=.75;c.strokeStyle=card?'#fffada':'#292349';c.beginPath();c.moveTo(-x,y);c.lineTo(x,y);c.stroke();
+        for(let h of [-1,1]){c.fillStyle=h===1?'#ff8b38':card?'#431e16':'#fff';c.beginPath();c.arc(x*h,y,2.1+.63*h*Math.cos(.16*y-t*1.9),0,2*Math.PI);c.fill();c.stroke()}
+      }c.restore()
+    }
+    const loose=[
+      [[714,805],[678,835],[631,825],[628,744],[577,732],[560,770],[602,783],[612,707],[650,686],[686,716],[725,703],[724,668],[673,647],[622,666],[577,615],[529,576]],
+      [[833,802],[887,804],[900,752],[878,697],[834,694],[845,730],[879,702],[846,652],[765,666],[756,613],[793,602],[826,650],[777,700],[695,637],[692,582],[658,547]],
+      [[674,852],[623,862],[588,898],[541,883],[552,841],[592,851],[604,806],[525,797],[429,836],[397,782],[431,710],[501,697],[520,653],[484,640],[481,688],[547,718],[567,681],[512,609]]
+    ];
+    function ribbons(c,t){
+      if(!waiting()&&!held()&&!complete())return;
+      let p=waiting()?sm((performance.now()-started)/1250):1;
+      c.save();c.lineJoin='round';c.lineCap='round';
+      loose.forEach((pts,k)=>{
+        const q=pts.map(([x,y],j)=>[x+Math.sin(j*.77+t*1.33+k*4)*Math.min(11,j),y+Math.cos(j*1.32+t*1.71+k)*Math.min(8,j)]);
+        const last=q.length-1,progress=last*p;
+        c.beginPath();c.moveTo(...q[0]);
+        for(let j=0;j<last&&j<progress;j++){
+          let A=q[j-1]||q[j],B=q[j],C=q[j+1],D=q[j+2]||C;
+          for(let l=1;l<=14;l++){
+            let u=Math.min(l/14,progress-j);
+            let xy=[0,1].map(n=>B[n]+.5*u*(C[n]-A[n]+u*(2*A[n]-5*B[n]+4*C[n]-D[n]+u*(3*B[n]-A[n]-3*C[n]+D[n]))));
+            c.lineTo(...xy)
+          }
+        }
+        c.strokeStyle='#282246';c.lineWidth=k===2?2.3:4.7;c.stroke();
+        c.lineWidth=k===2?.8:2.55;c.strokeStyle=k===1?'#f8ad74':'#dfdce1';c.stroke();
+        if(k!==2){c.setLineDash([1.5,4]);c.lineWidth=1.2;c.strokeStyle='#302647';c.lineDashOffset=-t*5;c.stroke();c.setLineDash([])}
+      });c.restore()
+    }
+    function eject(){
+      if(mem.phase!=='loaded'||!allDone())return;
+      active.halt();leave();mem.phase='flight';busy=true;el('shell').inert=true;
+      started=performance.now();flight={x:active.people[1].x,y:active.people[1].y,a:active.people[1].angle};
+      listen(5);write('A03 вылетело из Т03. У катушки лопнула лента.','ВЫБРОС');sync();
+      window.scrollTo({top:0,behavior:'instant'})
+    }
+    function visibility(group){
+      if(!group?.[4])return;
+      for(let a of group.slice(1)){
+        let hidden=a.tape?(mem.phase!=='gather'||has(names[a.tape-1])):a.id==='А03'?!waiting():a.id==='24'&&mem.phase==='broken';
+        a.taken=!!hidden;a.label.hidden=!!hidden||!!a.noLabel;
+      }
+    }
+    function moveGuard(p,echo,t){
+      if(waiting()){
+        let age=(performance.now()-started)/1000;
+        if(!flight)flight={x:619,y:363,a:0};
+        const turn=sm((age-3)/.65),swim=sm((age-3.42)/.88);
+
+        p.angle=flight.a+(-2.51-flight.a)*turn-.44*swim;
+        p.x=flight.x+(508-flight.x)*swim-29*Math.sin(Math.PI*swim);
+        p.y=flight.y+(508-flight.y)*swim-21*Math.sin(Math.PI*swim);
+        if(age>=3&&!flight.marked){flight.marked=true;AUDIO.tone(457,0,.24,.055);write('Сив развернулся. Шум признан вещественным доказательством.','24')}
+        const u=sm(age/.83);
+        echo.x=770-262*u-58*Math.sin(Math.PI*u);echo.y=801-293*u-29*Math.sin(Math.PI*u)+4*Math.sin(3*t)*u;
+        if(age>4.29){
+          mem.phase='held';mem.caught=t;flight=null;busy=false;el('shell').inert=false;el('tasks').scrollTop=0;
+          write('Сив забрал A03. Оранжевый обод несёт мою запись и адрес 06.','РЭН');AUDIO.knocks();sync()
+        }
+      }else if(held()){
+        let u=sm((t-(mem.caught??-4))/1.85);
+        p.x=508+u*(76+36*Math.sin(t*.51));p.y=508+u*(-48+23*Math.sin(t*.84));p.angle=-2.95+u*(2.95+.19*Math.sin(t*.65))
+      }
+    }
+    function echoArt(c,t,echo){
+      if(!waiting())return;
+      let age=(performance.now()-started)/1000,p=sm(age/.33)*(1-.91*sm((age-4.02)/.27));
+      c.save();c.translate(echo.x,echo.y);c.scale(p,p);
+      c.rotate(-.8*(1-sm(age/.81)));badge(c,t,false);c.restore();
+    }
+    function duel(){
+      if(!held()||encounter)return;
+      modal('24 / SIEVE NODE    ·    A03','Сив удерживает эхо','«Я могу вернуть тебе шум. Вдох уже приобщён к делу».\n\nВскрой Сива, чтобы скопировать запись вместе с приводом. В бою его оболочка разрушится. Эхо и адрес сохранятся в ободе.',
+        [['Вскрыть / Keyhunt I',startHack,'primary'],['Уничтожить / пошаговый бой',fight,'danger'],['Подготовиться']])
+    }
+    function startHack(){
+      if(!held()||blocked()||encounter||active.riding)return;
+      active.halt();beginBreach(1,'Сив 24  /  A03',()=>settle(true),()=>msg('Обод закрылся','Запись по-прежнему у Сива. Попробуй ещё раз или вступи в бой.'))
+    }
+    function fight(){
+      if(!held()||blocked()||encounter||active.riding)return;
+      encounter=true;active.halt();TERMINAL.load('TACTICS / SIEVE NODE');
+      write('Сив замкнул обод. Контакт на тактическом поле.','БОЙ');
+      Tactic.start('24 / СИВ',2,s,win=>{
+        encounter=false;TERMINAL.load('TACTICS / END',500);
+        if(win)return settle(false);
+        s.hp=full();s.shield=0;
+        msg('Оболочка восстановлена','Ты потерял кольца. A03 осталось у Сива. Можно повторить бой или вскрыть его.')
+      },()=>{
+        beginBreach(1,'Сив 24',()=>{Tactic.stop();encounter=false;settle(true)},()=>Tactic.resume());hacking.force=true
+      })
+    }
+    function settle(read){
+      if(!held())return;
+      mem.phase=read?'read':'broken';f.tape=true;s.ips['05:06']=routes['05:06'][0];s.taken['05/24']=true;s.cleared['05']=true;
+      if(read)s.taken.drive=true;else s.metal++;
+      s.records.echo='A03 · 03:16:46. Штамп согласия на вдохе Мио. Команда Рэна пришла семь секунд спустя.';
+      active.halt();
+      msg(read?'A03 / Сив вскрыт':'A03 / Сив уничтожен',
+        (read?'Сив отпустил нить. Привод ZHGT II считан.':'В треснувшем ободе уцелела нить. Подобрана единица сплава.')+
+        '\n\n«Я услышал, как она набрала воздуха. Им хватило этого, чтобы ответить за неё».\n\nЭхо внесено в дело. IP северного шлюза 18.06.208. В отсеке 06 сравни запись с ремнём Мио.')
+    }
+    function report(){
+      modal('A03 / ECHO   ·   18.05','Голос без слова',s.records.echo+'\n\n'+notes.map((v,i)=>'0'+(i+1)+'   '+v[0]+'    /    '+v[4]).join('\n\n'),[['К шлюзу 06',()=>go('06'),'primary'],['Закрыть']]);
+      btn(sheet,'▷ Прослушать три дорожки',listenStory,'wide')
+    }
+    if(waiting()){mem.phase='held';mem.caught=-2}
+    if(held())mem.caught=-2;
+    return {get active(){return !root.hidden},get broken(){return mem.phase==='broken'},get loaded(){return mem.phase==='loaded'},get out(){return waiting()||held()||complete()},held,waiting,complete,visibility,rail,task,touch05,read,action05,moveGuard,echoArt,ribbons,collected,fight,report,cut};
+  })();
+
+
   function boot() {
     document.addEventListener(
       "keydown",
@@ -6665,6 +7147,11 @@ const ADV = (window.ADV = (() => {
       true,
     );
     el("review").onclick = ()=>{if(!active.riding&&!blocked())interview()};
+    if(preview){
+      el("review").textContent="К игре ↗︎";
+      el("review").title="Открыть основное сохранение";
+      el("review").onclick=()=>{const u=new URL(location.href);u.searchParams.delete('scene');u.hash="";location.assign(u.href)};
+    }
     el("book").onclick = dossier;
     el("helpBtn").onclick = help;
     el("logs").onclick = () =>
@@ -6678,12 +7165,12 @@ const ADV = (window.ADV = (() => {
           .join(""),
       );
     el("pauseBtn").onclick = () =>
-      modal("ESC_ / СМЕНА", "Пауза", "Дело сохраняется на этом устройстве при каждом изменении.", [
+      modal("ESC_ / СМЕНА", "Пауза", preview?"Пробная сцена в этой вкладке. Основное дело не изменится.":"Дело сохраняется на этом устройстве при каждом изменении.", [
         ["Продолжить", null, "primary"],
         [
-          "Сбросить дело",
+          preview?"Повторить сцену":"Сбросить дело",
           () =>
-            modal("ESC_ / СБРОС", "Начать заново?", "Сохранение текущей смены будет удалено.", [
+            modal("ESC_ / СБРОС", "Начать заново?", preview?"Заново открыть пробную сцену?":"Сохранение текущей смены будет удалено.", [
               ["Да, новая смена", reset, "danger"],
               ["Отмена"],
             ]),
@@ -6691,7 +7178,7 @@ const ADV = (window.ADV = (() => {
       ]);
     document.addEventListener("pointerover", (e) => {
       let b = e.target.closest("button");
-      if (b && !b.contains(e.relatedTarget) && !b.closest("#arena,#breach,#intake"))
+      if (b && !b.contains(e.relatedTarget) && !b.closest("#arena,#breach,#intake,#reelOverlay"))
         write(b.dataset.note || b.getAttribute("aria-label") || b.textContent, "КУРСОР");
     });
     window.addEventListener("keydown", (e) => {
@@ -6699,10 +7186,11 @@ const ADV = (window.ADV = (() => {
     });
     if (s.room === "14") delete f.insert;
     selectRoom();
-    write("Кликни в поле, чтобы плыть. Нажми на жителя для контакта.", "РЭН");
+    if(preview)write("Пробная сцена. Основное дело сохранено отдельно. Вернуться можно кнопкой «К игре».","18.05");
+    else write("Кликни в поле, чтобы плыть. Нажми на жителя для контакта.", "РЭН");
     if(!s.stage&&!s.end)interview();
     else if(s.stage&&!s.end&&veil.hidden){
-      try{if(!localStorage.getItem('ESC.intro.v19'))interview()}catch{}
+      try{if(!preview&&!localStorage.getItem('ESC.intro.v19'))interview()}catch{}
     }
     let pulses = 0;
     setInterval(() => {
@@ -6718,6 +7206,7 @@ const ADV = (window.ADV = (() => {
     }, 17500);
   }
   return {
+    spool:recorder,
     transitHit,
     courier,
     speed: () => (s.engine === 2 ? 292 : 228),
@@ -7038,6 +7527,7 @@ const Tactic = (() => {
       let r = (2 * Math.PI * i) / (n === 0 ? Math.ceil(s.hp/2) : n + 3);
       return '<circle cx="' + (32 + 16 * Math.sin(r)) + '" cy="' + (28 + 15 * Math.cos(r)) + '" r="4"/>';
     }).join("");
+    if(n&&g.name.includes("СИВ"))return '<svg class="unit" viewBox="0 0 64 64" style="fill:#431e14;stroke:#ffb587;stroke-width:1.55"><path fill="none" d="M32 37C8 49 23 48 10 54M32 37C28 52 47 49 35 62M32 37C56 50 42 46 58 57"/><ellipse cx="32" cy="27" rx="26" ry="10" stroke="#ff8b38" stroke-width="5"/><circle cx="32" cy="23" r="20"/><path d="M6 27C7 41 57 41 58 27" fill="none" stroke="#ff8b38" stroke-width="6"/><circle cx="32" cy="21" r="5" fill="#ffb05f"/></svg>';
     return (
       '<svg viewBox="0 0 64 64" class="unit" style="fill:' +
       (n ? "#4c1c19" : "#153420") +
