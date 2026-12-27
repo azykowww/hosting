@@ -145,7 +145,9 @@ footer .main{font-size:12px;min-height:46px}
 @media(max-height:790px){#tips{bottom:11px}}
 @media(max-width:359px){#setup button{font-size:10px}.sender span{font-size:8px}#quote{font-size:12px}.sender{gap:4px}#intro{grid-template-columns:58px 1fr}.transmit{height:56px}}
 
-</style>
+
+#pins{position:fixed;bottom:98px;left:50%;transform:translateX(-50%);background:#071307de;padding:4px 10px;color:var(--g);font-size:12px;white-space:pre;pointer-events:none}
+@media(max-width:980px){#tips span:last-child{display:none}}</style>
 </head>
 <body data-phase="ready">
 <canvas id="world" aria-label="Поле боя. Рэн Сэно и Сив."></canvas>
@@ -178,7 +180,7 @@ footer .main{font-size:12px;min-height:46px}
   <button class="main" id="start"><span class="play"></span>В БОЙ</button>
  </div>
 </section>
-<div id="tips"><span><kbd>WASD</kbd> движение</span><span><kbd>ЛКМ</kbd> огонь</span><span><kbd>1</kbd><kbd>2</kbd> оружие</span><span><kbd>Пробел</kbd> рывок</span><span><kbd>R</kbd> заряд</span></div>
+<div id="pins" hidden></div><div id="tips"><span><kbd>ПКМ</kbd> маршрут / зажать для рывка</span><span><kbd>WASD</kbd> движение</span><span><kbd>ЛКМ</kbd> огонь</span><span><kbd>1</kbd><kbd>2</kbd> оружие</span><span><kbd>Пробел</kbd> рывок</span><span><kbd>R</kbd> заряд</span></div>
 <section id="loadout">
  <button id="gun0"><div><kbd>1</kbd><span>ИГЛА</span> <em></em></div><div class="bar"></div></button>
  <button id="gun1"><div><kbd>2</kbd><span>СПОРА</span><em></em></div><div class="bar"></div></button>
@@ -273,9 +275,9 @@ function resident(id,name,x,y,r,hp,v,weapon){
 function setup(many){
  trio=many;phase='ready';document.body.dataset.phase=phase;$('shade').hidden=true;paused=false;
  tick=t=sceneT=shake=flash=gun=bonus=fireCount=dodges=kills=hits=0;
- seed=106;log=[];dust=[];floats=[];traces=[];missiles=[];waves=[];beacons=[];drops=[];stones=[];target=null;resetInputs();
+ seed=106;log=[];dust=[];floats=[];traces=[];missiles=[];waves=[];beacons=[];drops=[];stones=[];resetRoute();resetInputs();
  hero=resident(0,'РЭН',-323,40,40,100,320,0);
- group=[hero,resident(1,'СИВ',315,-63,47,many?115:178,234,0)];
+ hero.engine={pins:5};group=[hero,resident(1,'СИВ',315,-63,47,many?115:178,234,0)];
  if(many){
  group.push(resident(2,'ДОЗОР',170,164,30,60,238,1),resident(3,'СТРИЖ',-226,-164,27,46,289,2));hero.shield=2
  }
@@ -322,7 +324,7 @@ function hurt(p,n,why,src=null){
  p.shield--;p.blink=.32;burst(p.x,p.y,ice,23,220);textAt(p,'ОБОД',ice);sfx('shield');p.immune=.12;record(who+' / обод погас.');return
  }
  n=min(ceil(n),p.hp);p.hp-=n;p.hit=.22;
- if(me){flash=.28;shake=4;target=null}
+ if(me){flash=.28;shake=4}
  textAt(p,'−'+n,color);burst(p.x,p.y,color,11,190);sfx('hit');record(who+'  −'+n+' HP · '+why,me?'warn':'positive');
  if(p.hp<=0){
  p.dead=true;p.hp=0;burst(p.x,p.y,gold,48,321);burst(p.x,p.y,lime,56,228);shake=9;
@@ -370,10 +372,11 @@ function manual(){
  if(walk){dx=walk.dx;dy=walk.dy}
  return [dx,dy]
 }
-function dash(){
+function dash(routed=false){
  if(hero.dashCD>0||phase!=='live'||paused)return;
- let p=hero,[x,y]=manual(),a=hypot(x,y)>.1?atan2(y,x):target?dir(p,target):mouse.moved?dir(p,unproject(mouse)):p.ang;
- p.vx=cos(a)*1120;p.vy=sin(a)*1120;p.dash=.215;p.dashCD=2.65;p.immune=.27;dodges++;sfx('dash')
+ let p=hero,[x,y]=manual(),a=routed?heading():hypot(x,y)>.1?atan2(y,x):target?dir(p,target):mouse.moved?dir(p,unproject(mouse)):p.ang;
+ burstPath=!!target;holdDir=a;p.remaining=reachDash;
+ p.vx=cos(a)*1120;p.vy=sin(a)*1120;p.dash=.235;p.dashCD=2.65;p.immune=.27;dodges++;sfx('dash')
 }
 function player(dt){
  let p=hero,[x,y]=manual();
@@ -382,12 +385,17 @@ function player(dt){
  if(a.lock>0){a.lock-=dt;if(a.lock<=0){a.n=g.cap;a.wait=a.lock=0;if(gun===i)sfx('charge')}}
  else if(a.n<g.cap&&a.wait<=0){a.n++;a.wait=g.feed}
  }
- if(hypot(x,y)>.08)target=null;
- if(target){
- if(gap(target,p)<22||blocked(p,target,p.r)&&gap(target,p)<p.r+85)target=null;
- else{let a=dir(p,target),k=clamp(gap(p,target)/90);x=cos(a)*k;y=sin(a)*k}
+ if(!p.dash&&hypot(x,y)>.08)resetRoute();
+ if(target&&!p.dash){
+ while(target&&gap(target,p)<5){
+   p.x=target.x;p.y=target.y;nextPoint();
+   p.vx=p.vy=0
  }
- drive(p,x,y,dt);
+ if(target){
+  let a=dir(p,target),v=min(p.v,gap(p,target)*9);
+  p.vx=cos(a)*v;p.vy=sin(a)*v
+ }
+ }else drive(p,x,y,dt);
  if((key.has('ShiftLeft')||key.has('ShiftRight'))&&p.dash<=0){p.vx*=exp(-19*dt);p.vy*=exp(-19*dt)}
  let u=nearest(p),aim=stick.aim,shoot=mouse.down||key.has('KeyF')||!!aim;
  if(aim&&hypot(aim.dx,aim.dy)>.22)foeAngle=atan2(aim.dy,aim.dx);
@@ -467,7 +475,7 @@ function displace(p,b,solid){
  p.x+=x*z;p.y+=y*z;
  if(!solid){b.x-=x*z;b.y-=y*z}
  if(nx<0){p.vx-=x*nx*1.35;p.vy-=y*nx*1.35;if(!solid){b.vx+=x*nx*.62;b.vy+=y*nx*.62}}
- if(p===hero&&nx<-170){burst(p.x-x*p.r,p.y-y*p.r,lime,6);target=null;p.dash=0}
+ if(p===hero&&nx<-170){burst(p.x-x*p.r,p.y-y*p.r,lime,6);resetRoute();p.dash=0}
 }
 function beaconsStep(dt){
  for(let b of beacons){
@@ -556,7 +564,7 @@ function sim(dt){
  beaconsStep(dt);
  for(let p of group){
  if(p.dead)continue;
- p.x+=p.vx*dt;p.y+=p.vy*dt;
+ if(p===hero&&p.dash>0)runDash(dt);else{p.x+=p.vx*dt;p.y+=p.vy*dt;}
  for(let b of [...stones,...beacons])displace(p,b,true);
  for(let q of group)if(!q.dead&&q.id>p.id)displace(p,q,false);
  if(p.x<p.r||p.x>WW-p.r)p.vx*=-.49;if(p.y<p.r||p.y>HH-p.r)p.vy*=-.49;
@@ -569,6 +577,133 @@ function sim(dt){
  for(let q of floats){q.y-=dt*48;q.life-=dt}floats=floats.filter(q=>q.life>0);
  if(hero.dead||kills===group.length-1){phase=hero.dead?'lost':'won';finish()}
 }
+
+
+const route=[],holdMS=210,reachDash=235;
+let rightPress=null,burstPath=false,holdDir=0;
+function aiming(){return rightPress&&performance.now()-rightPress.at>=holdMS}
+function pointCount(){return route.reduce((n,b)=>n+Number(!!b.pin),0)}
+function resetRoute(){route.length=0;target=null;burstPath=false}
+function nextPoint(){route.shift();target=route[0]||null}
+// The pilot's pins count against the engine limit. Automatic bends do not.
+function steerPath(start,end){
+ const obs=stones.concat(beacons);
+ function clear(a,b){
+  let x=b.x-a.x,y=b.y-a.y,len=x*x+y*y||1;
+  for(let o of obs){
+   let u=clamp(((o.x-a.x)*x+(o.y-a.y)*y)/len);
+   if((a.x+u*x-o.x)**2+(a.y+u*y-o.y)**2<(o.r+hero.r-.1)**2)return false
+  }
+  return true
+ }
+ if(clear(start,end))return [end];
+ let step=49,open=[],seen=new Map();
+ function add(p,x,y){
+  if(x<44||x>WW-44||y<44||y>HH-44)return;
+  let k=x+y*WW,q={x,y,from:p,k},cost=(p.cost||0)+gap(p,q);
+  if(cost>=(seen.get(k)??Infinity)||!clear(p,q))return;
+  seen.set(k,cost);q.cost=cost;q.f=cost+gap(q,end);open.push(q)
+ }
+ for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add({x:start.x,y:start.y},(round(start.x/step)+i)*step,(round(start.y/step)+j)*step);
+ while(open.length){
+  let k=0;for(let i=1;i<open.length;i++)if(open[i].f<open[k].f)k=i;
+  let p=open.splice(k,1)[0];if(p.cost>seen.get(p.k))continue;
+  if(clear(p,end)){
+   let list=[end];while(p.from){list.unshift({x:p.x,y:p.y});p=p.from}
+   let out=[],a=start;
+   while(list.length){let i=list.length-1;while(i&&!clear(a,list[i]))i--;a=list[i];out.push(a);list.splice(0,i+1)}
+   return out
+  }
+  for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)add(p,p.x+i*step,p.y+j*step)
+ }
+ return []
+}
+function queuePoint(q){
+ if(pointCount()>=hero.engine.pins){tip('Маршрут заполнен · X сбросит точки',1);return}
+ let b={x:clamp(q.x,43,WW-43),y:clamp(q.y,43,HH-43),pin:true};
+ for(let o of [...stones,...beacons])if(gap(o,b)<o.r+hero.r+3){
+ let a=dir(o,route.at(-1)||hero);b.x=o.x+cos(a)*(o.r+hero.r+5);b.y=o.y+sin(a)*(o.r+hero.r+5)
+ }
+ let path=steerPath(route.at(-1)||hero,b);
+ if(!path.length){tip('Нет прохода',1);return}
+ route.push(...path);target=route[0];sfx('tap')
+}
+function heading(){
+ let [x,y]=manual(),p=hero;
+ return target?dir(p,target):hypot(x,y)>.1?atan2(y,x):hypot(p.vx,p.vy)>45?atan2(p.vy,p.vx):dir(p,unproject(mouse))
+}
+function dashGuide(){
+ let path=[hero],left=reachDash;
+ for(let b of route){
+ let a=path.at(-1),d=gap(a,b);
+ if(d>=left){path.push({x:mix(a.x,b.x,left/d),y:mix(a.y,b.y,left/d)});break}
+ path.push(b);left-=d
+ }
+ if(!route.length){
+ let a=heading(),dx=cos(a),dy=sin(a);
+ for(let d=0;d<=reachDash;d+=3){
+ let x=hero.x+dx*d,y=hero.y+dy*d;
+ if(x<40||x>WW-40||y<40||y>HH-40||blocked(hero,{x,y},39.9)){left=max(0,d-3);break}
+ }
+ path.push({x:hero.x+dx*left,y:hero.y+dy*left})
+ }
+ return path
+}
+function runDash(dt){
+ let p=hero,left=min(p.remaining,reachDash/.215*dt);p.remaining-=left;
+ while(left>.0001){
+ let a=burstPath&&target?dir(p,target):holdDir;
+ let n=burstPath&&target?min(left,gap(p,target)):left;
+ p.x+=cos(a)*n;p.y+=sin(a)*n;left-=n;p.vx=cos(a)*300;p.vy=sin(a)*300;
+ if(burstPath&&target&&gap(p,target)<.001){
+ nextPoint();if(!target){p.vx=p.vy=p.remaining=0;break}
+ }
+ }
+ if(p.remaining<.01){p.dash=0;burstPath=false}
+}
+function plotRoute(){
+ let hot=aiming(),z=cam.z;if(!hot&&!target)return;
+ c.save();let a=hero,n=0;
+ c.setLineDash([6/z,5/z]);c.lineDashOffset=-sceneT*20/z;
+ for(let b of route){line(a.x,a.y,b.x,b.y,'#a8fe71ba',1.6/z);a=b}
+ c.setLineDash([]);
+ for(let b of route){
+ if(!b.pin){circle(b.x,b.y,3/z,lime);continue}
+ n++;circle(b.x,b.y,12/z,dark,lime,1.4/z);
+ label(String(n),b.x,b.y+1/z,lime,10/z,'center',true)
+ }
+ if(hot){
+ let path=dashGuide(),clr=hero.dashCD?red:gold;
+ for(let i=1;i<path.length;i++){
+ let a=path[i-1],b=path[i];line(a.x,a.y,b.x,b.y,clr+'45',12/z);line(a.x,a.y,b.x,b.y,clr,2/z);
+ c.save();c.translate(a.x,a.y);c.rotate(dir(a,b));c.scale(1/z,1/z);
+ for(let j=mod(sceneT*85,34);j<gap(a,b)*z;j+=34){
+ line(j-6,-6,j,0,clr,2);line(j-6,6,j,0,clr,2)
+ }c.restore()
+ }
+ let b=path.at(-1);c.translate(b.x,b.y);c.scale(1/z,1/z);
+ corners(-20,-20,40,40,10,clr,2);circle(0,0,16,null,clr);
+ box(-44,28,88,21,dark,clr);label(hero.dashCD?'ЗАРЯД '+hero.dashCD.toFixed(1):'↯ РЫВОК',0,39,clr,12,'center')
+ }
+ c.restore()
+}
+// Mouse events still fire for the second button during a chorded drag.
+field.addEventListener('mousedown',e=>{
+ if(paused||phase!=='live')return;
+ mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=true;
+ if(e.button===0)mouse.down=true;
+ if(e.button===2)rightPress={at:performance.now(),goal:unproject(mouse)}
+});
+window.addEventListener('mouseup',e=>{
+ if(e.button===0)mouse.down=false;
+ if(e.button!==2||!rightPress)return;
+ if(!paused&&phase==='live'){
+ if(aiming()){
+ if(hero.dashCD)tip('Рывок заряжается',.7);else dash(true)
+ }else queuePoint(rightPress.goal)
+ }
+ rightPress=null
+});
 
 
 // Local-space relief pass. A stable stipple threshold keeps the little cells
@@ -942,7 +1077,7 @@ function effects(){
  else{circle(b.x,b.y,b.r,col,ice,1.15);circle(b.x,b.y,b.r*.42,dark)}
  }
  for(let p of dust){c.globalAlpha=clamp(2*p.life/p.max);box(p.x,p.y,p.r,p.r,p.col)}c.globalAlpha=1;
- if(target){circle(target.x,target.y,13+sin(7*t)*3,null,lime);circle(target.x,target.y,2,lime)}
+ plotRoute()
 }
 
 function hud(){
@@ -958,6 +1093,7 @@ function hud(){
  for(let b of drops)if(!b.wait)box(b.x*mx-2,b.y*my-2,4,4,'#80a864');
  let a=unproject({x:0,y:0}),dx=W*mx/cam.z,dy=H*my/cam.z;
  box(a.x*mx,a.y*my,dx,dy,'#a2ff3710','#93c34b');corners(a.x*mx,a.y*my,dx,dy,11,lime,2);
+ let last=hero;for(let b of route){line(last.x*mx,last.y*my,b.x*mx,b.y*my,lime,2);if(b.pin)circle(b.x*mx,b.y*my,5,lime);last=b}
  for(let p of group)if(!p.dead){
  let x=p.x*mx,y=p.y*my;
  if(!p.id){circle(x,y,11,null,lime,1.8);circle(x,y,6,ice);line(x,y,x+cos(foeAngle)*15,y+sin(foeAngle)*15,lime,3)}
@@ -1072,7 +1208,7 @@ function metrics(){
  if(hero){camera(0,true);showJournal();updateHUD();if(paused)draw()}
 }
 function resetInputs(){
- key.clear();mouse.down=false;mouse.moved=false;target=null;stick.aim=stick.walk=null
+ key.clear();mouse.down=false;mouse.moved=false;rightPress=null;stick.aim=stick.walk=null
 }
 function zoom(by){
  if(paused)return;
@@ -1099,6 +1235,8 @@ function updateHUD(){
  }
  }
  let ready=hero.dashCD<=0;
+ let n=pointCount(),display=$('pins');
+ display.hidden=!n;display.textContent='МАРШРУТ  '+n+' / '+hero.engine.pins+'   ·   X СБРОС';
  $('dash').querySelector('em').textContent=ready?'OK':hero.dashCD.toFixed(1)+' с';
  $('dash').querySelector('i').style.setProperty('--v',(100-100*hero.dashCD/2.65)+'%')
 }
@@ -1130,7 +1268,9 @@ function help(){
  dialog('18.05   /   КОНТУР C07','Управление',`
  <p>Ты — <b>Рэн</b>. Уничтожь Сива и его патруль, чтобы вернуть запись A03. У жёлтых целей оранжевые снаряды. Один защитный обод поглощает одно попадание.</p>
  <div class="row"><b>WASD / стрелки</b><span>Тяга в восьми направлениях. После отпускания тело скользит.</span></div>
- <div class="row"><b>ПКМ / Shift</b><span>Плыть к точке / тормозить.</span></div>
+ <div class="row"><b>Клик ПКМ</b><span>Добавить точку маршрута. Текущий двигатель держит до пяти точек. Преграды огибаются автоматически.</span></div>
+ <div class="row"><b>Зажать ПКМ</b><span>Отпусти для рывка по золотой линии. Без маршрута — по движению, с места — к курсору. Красный означает перезарядку.</span></div>
+ <div class="row"><b>X / WASD</b><span>Сбросить маршрут. Shift — тормозить.</span></div>
  <div class="row"><b>Мышь + ЛКМ</b><span>Целиться и стрелять. Удерживай для очереди. Пунктир показывает дальность.</span></div>
  <div class="row"><b>F</b><span>Огонь по ближайшей цели. Для стрельбы на упреждение используй мышь.</span></div>
  <div class="row"><b>Пробел</b><span>Рывок по движению или к прицелу. На 0,27 с ты неуязвим.</span></div>
@@ -1172,6 +1312,7 @@ window.addEventListener('keydown',e=>{
  if(k==='Equal'||k==='NumpadAdd')zoom(1.15);if(k==='Minus'||k==='NumpadSubtract')zoom(1/1.15);if(k==='KeyC')zoom(0);
  if(phase==='ready'){if((k==='Enter'&&e.target.tagName!=='BUTTON')||k==='Space')begin();return}
  if(k==='Digit1')switchGun(0);if(k==='Digit2')switchGun(1);if(k==='KeyQ')switchGun(1-gun);
+ if(k==='KeyX'){resetRoute();rightPress=null;hero.dash=0;sfx('tap')}
  if(k==='Space')dash();if(k==='KeyR')charge(gun,true)
 });
 window.addEventListener('keyup',e=>key.delete(e.code));
@@ -1188,7 +1329,7 @@ field.onpointerdown=e=>{
  }else{
  mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=true;
  if(e.button===0)mouse.down=true;
- if(e.button===2)target=unproject(mouse)
+ 
  }
 };
 field.onpointermove=e=>{
@@ -1199,6 +1340,7 @@ field.onpointermove=e=>{
  }else{mouse.x=e.clientX;mouse.y=e.clientY;mouse.moved=true}
 };
 function release(e){
+ if(e.type==='pointercancel')rightPress=null;
  if(e.pointerType==='touch'){let side=touches[e.pointerId];if(side)stick[side]=null;delete touches[e.pointerId]}
  else if(e.button===0||e.type==='pointercancel')mouse.down=false
 }
