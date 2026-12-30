@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/playfair-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/roboto-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="page.js"></script>
 </head>
 <body>
@@ -24,11 +24,11 @@
 <main>
 <section class="hero wrap" aria-labelledby="name">
   <div class="intro">
-  <img class="portrait" src="assets/alena.webp" width="1024" height="1536" fetchpriority="high" alt="Illustration of Alěna with a short ash-blonde bob and a delicate pearl earring">
+  <img class="portrait" src="assets/alena.webp?v=2" width="1024" height="1536" fetchpriority="high" alt="Illustration of Alěna with a short ash-blonde bob and a delicate pearl earring">
     <h1 id="name"><span>Alěna</span> <span>Röst</span></h1>
-    <p class="role">Head of Marketing <b>/</b> User Acquisition</p>
+    <p class="role">Head of Marketing&nbsp;<b>/</b> <span>User Acquisition</span></p>
     <nav class="links" aria-label="Profile">
-      <a href="#career">Experience<i></i></a>
+      <a class="linkedin" aria-disabled="true">LinkedIn<i></i></a>
       <button class="cv" aria-label="Print CV or save as PDF" title="Print or save as PDF">CV<i></i></button>
       <a href="#contact">Contact<i></i></a>
     </nav>
@@ -101,7 +101,7 @@
 </main>
 <footer id="contact"><div class="wrap">
   <div><h2>Get in touch</h2><a class="email" href="mailto:alna.rst@example.com">alna.rst@example.com</a></div>
-  <nav class="links" aria-label="Footer"><button class="cv" aria-label="Print CV or save as PDF">CV<i></i></button><a href="#top">Back to top<i></i></a></nav>
+  <nav class="links" aria-label="Footer"><a class="linkedin" aria-disabled="true">LinkedIn<i></i></a><button class="cv" aria-label="Print CV or save as PDF">CV<i></i></button><a href="#top">Back to top<i></i></a></nav>
   <p class="notice">Portfolio preview · Career details, appearances and contact address are illustrative.</p>
 </div></footer>
 </body></html>

@@ -145,16 +145,17 @@ footer .links a i{background-image:url(assets/up.svg)}
   .years small{display:block}
   .bar nav{gap:18px}
 }
-@media(max-width:760px){
+@media screen and (max-width:760px){
   :root{--mar:clamp(18px,5.64vw,34px);--bar:60px}
   .hero{padding-block:0 30px}
   .intro,.career{width:100%}
-  .intro{padding-top:6.67vw}
+  .intro{display:grid;grid-template-rows:auto 1fr auto;height:calc(81.28vw + 49px);padding-top:6.67vw}
   .portrait{width:53.59%;height:81.28vw}
   h1{font-size:15.38vw;line-height:1.017;letter-spacing:-.05em}
   h1 span{display:block;width:max-content}
-  .role{font-size:4.87vw;line-height:1.316;width:38.4vw;margin:5.64vw 0 0}
-  .intro nav{margin-top:calc(81.28vw - 6.67vw - 31.28vw - 5.64vw - 25.64vw);border-top-width:2px}
+  .role{font-size:4.48vw;line-height:1.36;width:41vw;margin:5.64vw 0 0}
+  .role span{display:block;white-space:nowrap}
+  .intro nav{margin-top:0;border-top-width:2px}
   nav{font-size:15px;justify-content:space-between;gap:10px}
   .links i{width:17px;height:17px;background-image:url(assets/m-down.svg)}
   .bar nav{font-size:clamp(11px,3.2vw,15px);gap:clamp(10px,3vw,20px)}
@@ -217,7 +218,6 @@ footer .links a i{background-image:url(assets/up.svg)}
   .card{padding:10px}
   .kind{font-size:9px}
   .career h3{font-size:16px}
-  .role{font-size:4.78vw;line-height:6.41vw}
   .heading p{font-size:11px}
   .intro nav{font-size:14px}
 }
@@ -256,3 +256,10 @@ footer .links a i{background-image:url(assets/up.svg)}
   footer{color:#121212;background:white;border-top:1px solid;padding-top:4mm}
   .email,.notice{font-size:9pt;color:#333}
 }
+.links .linkedin i{background-image:url(assets/out.svg)}
+footer .links a.linkedin i{background-image:url(assets/light-out.svg)}
+@media screen and (max-width:760px){
+  .links .linkedin i{background-image:url(assets/m-out.svg)}
+  footer .links a.linkedin i{background-image:url(assets/m-light-out.svg)}
+}
+.links a[aria-disabled]{cursor:default;color:inherit}.links a[aria-disabled] i{transform:none}
