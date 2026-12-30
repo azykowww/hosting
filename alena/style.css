@@ -33,7 +33,7 @@ nav a,.js nav .cv{display:flex;min-height:44px;align-items:center;gap:4px}
 .brand{font-size:34px}
 .bar a[aria-current]{color:#b51d14}
 .morph h1{opacity:0}
-.career{display:grid;grid-template-columns:28.7% 1fr;gap:min(2.22vw,36px);margin-top:62px;scroll-margin-top:24px}
+.career{display:grid;grid-template-columns:1fr 28.7%;gap:min(2.22vw,36px);margin-top:62px;scroll-margin-top:24px}
 .company{border-top:1px solid #15141480;display:flex;align-items:center;gap:14px;padding-top:10px;margin-bottom:22px;min-height:68px}
 .company h2{font:600 28px/32px var(--mono);letter-spacing:-.06em}
 .company p,.career small{color:var(--soft);font:500 12px/17px var(--mono);letter-spacing:-.02em;display:block;margin-top:1px}
@@ -137,7 +137,7 @@ footer .links a i{background-image:url(assets/up.svg)}
   .lead img{object-position:67% center}
   .roundtable p{display:none}
   .company h2{font-size:24px}
-  .career{gap:20px;grid-template-columns:29% 1fr}
+  .career{gap:20px;grid-template-columns:1fr 29%}
   .career article p{font-size:14px;line-height:20px}
   .career h3{font-size:15px}
   .years section{padding-right:14px}
